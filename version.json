@@ -1,6 +1,9 @@
 {
-  "suiteVersion": "v1.4.2",
-  "tag": "v1.4.2",
+  "suiteVersion": "v1.4.3",
+  "tag": "v1.4.3",
   "hub": "reseau",
-  "repo": "Mr-Aurevo-X/Suite-Launcher"
+  "repo": "Mr-Aurevo-X/Suite-Launcher",
+  "packs": {
+    "hub-reseau": "v1.4.3"
+  }
 }
