@@ -18,6 +18,6 @@ Opened in your browser: github.com, discord.com, and for a host in Traffic: viru
 
 Local only: the dashboard metrics server listens on 127.0.0.1 and needs a key created at each start. WebView2 runs in private mode.
 
-Stored on your PC: %LOCALAPPDATA%\Mr-Aurevo-X\ (user-settings.json, RoadWay-X\ with the Traffic data and your AbuseIPDB key in plain text, SiteCheck\, hosts-backups\, hosts-profiles\), %APPDATA%\Mr-Aurevo-X\atelier-theme.json, %LOCALAPPDATA%\PCCommand\. The paths are listed above with a copy button.
+Stored on your PC: %LOCALAPPDATA%\Mr-Aurevo-X\ (user-settings.json, RoadWay-X\ with the Traffic data and your AbuseIPDB key in plain text, SiteCheck\, hosts-backups\, hosts-profiles\), %LOCALAPPDATA%\PCCommand\. The paths are listed above with a copy button.
 
 To remove everything: undo the system changes you made (DNS, hosts, firewall, proxy), uninstall or delete the app folder, then delete the folders above. Full details: PRIVACY.md.

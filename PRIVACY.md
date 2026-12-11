@@ -46,7 +46,6 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 | Location | Content |
 |----------|---------|
 | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Language, accent colour, theme, update check on/off. Shared with other Mr-Aurevo-X apps. |
-| `%APPDATA%\Mr-Aurevo-X\atelier-theme.json` | Theme preference. Shared with other Mr-Aurevo-X apps. |
 | `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\` | Traffic data: alert settings and history, rules, blocklist, trusted hosts, reputation settings and cache, `secrets.json` (your AbuseIPDB key, stored **in plain text**), the optional GeoLite2 database you add, and packet captures in `captures\`. |
 | `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\` | SiteCheck favourites and history. |
 | `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\` and `hosts-profiles\` | Backups of your `hosts` file made before each change, and saved hosts profiles. |
@@ -61,7 +60,7 @@ Changes the app makes to Windows **only when you confirm them**: the `hosts` fil
 1. Undo system changes you made with the app (DNS, hosts, firewall rules, proxy variables) from the app itself, or from Windows settings. Your `hosts` backups are in `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`.
 2. Uninstall the app from Windows Settings → Apps (installer version), or delete the folder that contains `Launch-Hub-Reseau.exe` (portable version).
 3. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\`, `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-profiles\` and `%LOCALAPPDATA%\PCCommand\`.
-4. If you use no other Mr-Aurevo-X app, also delete `%LOCALAPPDATA%\Mr-Aurevo-X\` and `%APPDATA%\Mr-Aurevo-X\`.
+4. If you use no other Mr-Aurevo-X app, also delete `%LOCALAPPDATA%\Mr-Aurevo-X\`.
 5. Delete the startup shortcut if you created one, and any CSV export you saved.
 
 ## Contact
