@@ -49,7 +49,7 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 | `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\` | Traffic data: alert settings and history, rules, blocklist, trusted hosts, reputation settings and cache, `secrets.json` (your AbuseIPDB key, stored **in plain text**), the optional GeoLite2 database you add, and packet captures in `captures\`. |
 | `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\` | SiteCheck favourites and history. |
 | `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\` and `hosts-profiles\` | Backups of your `hosts` file made before each change, and saved hosts profiles. |
-| `%LOCALAPPDATA%\PCCommand\` | Version metadata. |
+| `%LOCALAPPDATA%\PCCommand\` | Version metadata left by older versions. This version only reads it. |
 | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` | A shortcut, only if you turn on "start with Windows" in Traffic. |
 | `%TEMP%\netmap-connections.csv` or a path you choose | Connection exports you request. |
 

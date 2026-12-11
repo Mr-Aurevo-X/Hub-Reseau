@@ -18,6 +18,6 @@ Ouverts dans ton navigateur : github.com, discord.com, et pour un hôte dans Tra
 
 Local uniquement : le serveur de métriques du tableau de bord écoute sur 127.0.0.1 et demande une clé créée à chaque démarrage. WebView2 tourne en mode privé.
 
-Stocké sur ton PC : %LOCALAPPDATA%\Mr-Aurevo-X\ (user-settings.json, RoadWay-X\ avec les données Traffic et ta clé AbuseIPDB en clair, SiteCheck\, hosts-backups\, hosts-profiles\), %LOCALAPPDATA%\PCCommand\. Les chemins sont listés plus haut avec un bouton de copie.
+Stocké sur ton PC : %LOCALAPPDATA%\Mr-Aurevo-X\ (user-settings.json, RoadWay-X\ avec les données Traffic et ta clé AbuseIPDB en clair, SiteCheck\, hosts-backups\, hosts-profiles\). Les anciennes versions écrivaient aussi %LOCALAPPDATA%\PCCommand\. Les chemins sont listés plus haut avec un bouton de copie.
 
 Pour tout effacer : annule les changements système que tu as faits (DNS, hosts, pare-feu, proxy), désinstalle ou supprime le dossier de l’app, puis supprime les dossiers ci-dessus. Détails complets : PRIVACY.md.
