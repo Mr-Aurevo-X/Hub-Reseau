@@ -1,5 +1,19 @@
 # Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Runtime dependencies bundled in the Windows build (scripts/Build-PCCommand-Binaries.ps1 installs
+# exactly these into .venv). scapy is intentionally NOT listed: optional PCAP capture only, GPL-2.0.
 pywebview==5.4
-pyinstaller==6.12.0
 psutil==6.1.1
+# Traffic tray icon (pystray: LGPL-3.0)
+pystray==0.19.5
+pillow==11.3.0
+# Optional GeoIP lookup (user-supplied GeoLite2 .mmdb)
+maxminddb==3.1.1
+# Home GPU metrics
+nvidia-ml-py==13.610.43
+# Update panel: copy to clipboard
+pyperclip==1.9.0
+# Traffic ETW marker
+pywin32==312
+# Build tool (not bundled)
+pyinstaller==6.12.0

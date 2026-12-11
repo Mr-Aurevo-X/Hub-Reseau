@@ -34,16 +34,16 @@
 
 | What | Where |
 |------|-------|
-| **App** | Installer `Hub-Reseau-Setup-2.0.5.exe` → `C:\Program Files\Hub-Reseau\` (or portable zip `Launch-Hub-Reseau.zip`) |
+| **App** | Installer `Hub-Reseau-Setup-2.0.6.exe` → `C:\Program Files\Hub-Reseau\` (or portable zip `Launch-Hub-Reseau.zip`) |
 | Metadata | `%LOCALAPPDATA%\PCCommand\` |
 | Prefs | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` (shared) |
 | Traffic data | `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\` |
 
-[Download the release](https://github.com/Mr-Aurevo-X/Hub-Reseau/releases) · **v2.0.5**
+[Download the release](https://github.com/Mr-Aurevo-X/Hub-Reseau/releases) · **v2.0.6**
 
 ## Install
 
-1. Download `Hub-Reseau-Setup-2.0.5.exe` from the Releases page above  
+1. Download `Hub-Reseau-Setup-2.0.6.exe` from the Releases page above  
 2. Run it: Windows asks for admin, Start menu shortcut (desktop optional)  
 3. Update: just run the newer setup (a running hub is closed automatically)  
 4. Uninstall: Windows Settings → Apps → Hub-Reseau
