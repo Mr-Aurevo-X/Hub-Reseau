@@ -24,7 +24,7 @@ def user_agent() -> str:
     global _UA_CACHE
     if _UA_CACHE is None:
         local = get_local_suite_version(Path(__file__).resolve().parent.parent) or ""
-        ver = normalize_version(local) or "dev"
+        ver = normalize_version(local).lstrip("v") or "dev"
         _UA_CACHE = f"Hub-Reseau/{ver} (+{BUILD_ORIGIN})"
     return _UA_CACHE
 
