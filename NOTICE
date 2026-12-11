@@ -9,8 +9,14 @@ Third-party components
 ----------------------
 
 - Outfit and JetBrains Mono fonts (ui/fonts/): SIL Open Font License 1.1.
-- Windows builds bundle Python (PSF License), pywebview (BSD-3-Clause),
-  psutil (BSD-3-Clause), pythonnet (MIT) and the PyInstaller bootloader
-  (GPL-2.0 with bootloader exception). They remain under their own licenses.
+- Windows builds bundle Python (PSF-2.0), pywebview (BSD-3-Clause) and its
+  dependencies (bottle: MIT, proxy_tools: BSD, pythonnet and clr_loader: MIT,
+  cffi: MIT, pycparser: BSD-3-Clause), psutil (BSD-3-Clause), pywin32 (PSF-2.0)
+  and the PyInstaller bootloader (GPL-2.0 with bootloader exception).
+- Optional features use, when present in the build: scapy (GPL-2.0-only,
+  packet capture), maxminddb (Apache-2.0, GeoIP lookup), pystray (LGPL-3.0)
+  and Pillow (MIT-CMU) for the tray icon, nvidia-ml-py / pynvml (BSD-3-Clause).
+- Other Python packages present in the build environment may also be bundled;
+  each remains under its own upstream license.
 - Microsoft Edge WebView2 Runtime is not bundled; it is provided by Windows.
 - Npcap is not bundled; optional packet capture uses it if the user installs it from https://npcap.com/.
