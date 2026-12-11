@@ -4,7 +4,6 @@
 """Real-time flow / NIC / process network collector."""
 from __future__ import annotations
 
-import socket
 import time
 from collections import deque
 from dataclasses import dataclass, field

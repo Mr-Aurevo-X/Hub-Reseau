@@ -110,53 +110,6 @@ def resolve_suite_theme(default: str = "dark") -> str:
     return default if default in ("dark", "light") else "dark"
 
 
-DEFAULT_ATELIER_THEME = {
-    "preset": "pc-command",
-    "bg": "#06070c",
-    "panel": "#0e1118",
-    "panel2": "#12161f",
-    "text": "#eef2f8",
-    "muted": "#8490a6",
-    "accent": "#e03545",
-    "cyan": "#3ec7ff",
-    "ok": "#3dd68c",
-    "warn": "#f0a33a",
-    "glowAccent": "0 0 18px rgba(224, 53, 69, .28)",
-    "glowCyan": "0 0 16px rgba(62, 199, 255, .22)",
-}
-
-
-def atelier_theme_path() -> Path:
-    appdata = os.environ.get("APPDATA") or str(Path.home() / "AppData" / "Roaming")
-    return Path(appdata) / "Mr-Aurevo-X" / "atelier-theme.json"
-
-
-def _win_hwnd(window: Any) -> int:
-    if sys.platform != "win32":
-        return 0
-    try:
-        import ctypes
-
-        user32 = ctypes.windll.user32
-        hwnd = 0
-        native = getattr(window, "native", None) if window is not None else None
-        if native is not None:
-            handle = getattr(native, "Handle", None)
-            if handle is not None:
-                try:
-                    hwnd = int(handle.ToInt32())
-                except Exception:  # noqa: BLE001
-                    try:
-                        hwnd = int(handle)
-                    except Exception:  # noqa: BLE001
-                        hwnd = 0
-        if not hwnd:
-            hwnd = int(user32.GetForegroundWindow())
-        return hwnd
-    except Exception:  # noqa: BLE001
-        return 0
-
-
 class RoadwayApi:
     def __init__(self) -> None:
         self._window: Any = None
@@ -193,19 +146,6 @@ class RoadwayApi:
         if not self._confirm.consume(str(token or ""), action, pl):
             return {"ok": False, "error": "Jeton de confirmation invalide ou expire"}
         return None
-
-
-    def get_theme(self) -> dict:
-        path = atelier_theme_path()
-        data = dict(DEFAULT_ATELIER_THEME)
-        if path.is_file():
-            try:
-                loaded = json.loads(path.read_text(encoding="utf-8-sig"))
-                if isinstance(loaded, dict):
-                    data.update({k: v for k, v in loaded.items() if v is not None})
-            except (OSError, json.JSONDecodeError):
-                pass
-        return {"ok": True, "error": None, "data": data, "path": str(path)}
 
     def get_suite_accent(self) -> dict:
         return {"ok": True, "accent": resolve_suite_accent()}
@@ -580,22 +520,3 @@ class RoadwayApi:
         if denied is not None:
             return denied
         return tray_util.set_startup(bool(enabled))
-
-    def show_window(self) -> dict:
-        if self._window is not None:
-            try:
-                self._window.show()
-                self._window.restore()
-            except Exception:
-                pass
-        return {"ok": True}
-
-    def hide_window(self) -> dict:
-        if self._window is not None:
-            try:
-                self._window.hide()
-            except Exception:
-                pass
-        return {"ok": True}
-
-

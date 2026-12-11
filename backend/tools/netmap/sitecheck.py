@@ -10,7 +10,6 @@ import os
 import re
 import socket
 import ssl
-import sys
 import threading
 import time
 import uuid

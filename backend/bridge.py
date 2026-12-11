@@ -624,9 +624,6 @@ class Api(WindowChromeMixin):
             "path": str(hub_update.user_settings_path()),
         }
 
-    def is_admin(self) -> dict:
-        return {"ok": True, "admin": is_admin()}
-
     def set_metrics_endpoint(self, host: str = "127.0.0.1", port: int = 0) -> dict:
         h = (host or "127.0.0.1").strip().lower()
         if h not in ("127.0.0.1", "localhost", "::1"):
