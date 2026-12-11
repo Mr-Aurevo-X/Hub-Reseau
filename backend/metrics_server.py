@@ -8,9 +8,11 @@
 from __future__ import annotations
 
 import ctypes
+import hmac
 import json
 import os
 import platform
+import secrets
 import socket
 import subprocess
 import sys
@@ -18,10 +20,15 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 HOST = "127.0.0.1"
 PORT = 8765
+
+# Any web page open in a browser can send requests to 127.0.0.1. The metrics
+# (host name, hardware, load) are only served to a caller that knows this
+# per-process key, which the hub hands to its own window through the bridge.
+ACCESS_KEY = secrets.token_urlsafe(24)
 
 try:
     import psutil
@@ -463,10 +470,34 @@ class MetricsHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError, OSError):
             return
 
+    def _host_ok(self) -> bool:
+        # Refuse DNS-rebinding names: only loopback literals reach the API.
+        port = self.server.server_address[1]
+        host = (self.headers.get("Host") or "").strip().lower()
+        return host in {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
+
+    def _key_ok(self) -> bool:
+        given = parse_qs(urlparse(self.path).query).get("k", [""])[0]
+        return hmac.compare_digest(given.encode("utf-8"), ACCESS_KEY.encode("utf-8"))
+
+    def _deny(self) -> None:
+        body = b"Forbidden"
+        self.send_response(403)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self._safe_write(body)
+
     def do_GET(self) -> None:  # noqa: N802
         try:
             path = urlparse(self.path).path
+            if not self._host_ok():
+                self._deny()
+                return
             if path in ("/api/metrics", "/api/metrics/", "/api/health"):
+                if path in ("/api/metrics", "/api/metrics/") and not self._key_ok():
+                    self._deny()
+                    return
                 if path.endswith("health") or path == "/api/health":
                     payload = json.dumps({"ok": True, "service": "pc-command-metrics"}).encode("utf-8")
                 else:

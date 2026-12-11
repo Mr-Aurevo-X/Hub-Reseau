@@ -74,7 +74,7 @@ def _relaunch_as_admin() -> bool:
 def _start_hub_metrics(api: Api) -> None:
     """Embedded localhost metrics for Accueil live dashboard."""
     try:
-        from backend.metrics_server import start_metrics_server
+        from metrics_server import start_metrics_server
     except Exception as exc:  # noqa: BLE001
         print(f"[metrics] import failed: {exc}")
         return

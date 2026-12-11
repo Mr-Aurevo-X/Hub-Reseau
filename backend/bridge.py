@@ -515,7 +515,10 @@ class DashboardApi:
         port = int(getattr(self._hub, "_metrics_port", 0) or 0)
         if port <= 0:
             return {"ok": False, "url": "", "error": "metrics offline"}
-        return {"ok": True, "url": f"http://{host}:{port}/api/metrics"}
+        from metrics_server import ACCESS_KEY
+
+        host_url = f"[{host}]" if ":" in host else host
+        return {"ok": True, "url": f"http://{host_url}:{port}/api/metrics?k={ACCESS_KEY}"}
 
     def get_kpis(self) -> dict:
         base: dict[str, Any] = {"ok": True, "admin": is_admin(), "partial": False}
