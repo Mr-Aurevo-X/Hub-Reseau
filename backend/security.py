@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mr-Aurevo-X
 
-# Shared security helpers for Suite tools (ASCII module text applied per-app).
+# Hosts-file domain checks and host-side confirmation tokens.
 from __future__ import annotations
 
 import hashlib

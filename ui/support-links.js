@@ -2,8 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Copyright (C) 2026 Mr-Aurevo-X
  *
- * Optional support URLs (not a license fee). Forks must strip branding (TRADEMARK.md).
- * Fiat (PayPal / Revolut) removed — crypto tips use MrAurevoXCrypto / bridge copy APIs.
+ * Optional support URLs (not a license fee). Forks are asked to replace them (TRADEMARK.md).
  */
 (function (global) {
   "use strict";
