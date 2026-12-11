@@ -1,4 +1,6 @@
 ﻿[CustomMessages]
+; Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+; SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 en.NpcapMissing=Npcap was not detected.%n%nIt is optional: only the RoadWay packet capture (PCAP on alert) needs it. Npcap cannot be bundled with this installer; get it from its official site, npcap.com.%n%nOpen https://npcap.com/ now?
 fr.NpcapMissing=Npcap n'a pas été détecté.%n%nIl est facultatif : seule la capture de paquets RoadWay (PCAP sur alerte) en a besoin. Npcap ne peut pas être inclus dans cet installeur ; téléchargez-le depuis son site officiel, npcap.com.%n%nOuvrir https://npcap.com/ maintenant ?
 
