@@ -1,0 +1,25 @@
+{
+  "_comment": "App-local Inno Setup settings (DevTreeTemplates/installer). appId is permanent: never change it. Source exe is produced by scripts/Build-PCCommand-Binaries.ps1 -Hub Reseau and copied to dist/ by Build.cmd.",
+  "appName": "Hub-Reseau",
+  "appId": "90454359-EEBA-4248-948A-7FC35870D426",
+  "exeName": "Launch-Hub-Reseau.exe",
+  "layout": "onefile",
+  "source": "dist/Launch-Hub-Reseau.exe",
+  "icon": "brand-icon.ico",
+  "privileges": "admin",
+  "url": "https://github.com/Mr-Aurevo-X/Hub-Reseau",
+  "extraFiles": [
+    "LICENSE",
+    "NOTICE",
+    "version.json"
+  ],
+  "licenseFile": "",
+  "desktopIconChecked": false,
+  "runAfterInstall": true,
+  "prerequisites": {
+    "webview2": false
+  },
+  "webview2Bootstrapper": "",
+  "customIss": "installer/hub-reseau.iss",
+  "closeRunningApp": true
+}
