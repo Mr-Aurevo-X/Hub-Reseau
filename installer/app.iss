@@ -1,9 +1,7 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Copyright (C) 2026 Mr-Aurevo-X
 ; =============================================================================
-;  Mr-Aurevo-X - shared Inno Setup script for Python/PyInstaller apps
-;  SoT: 02_Shared_Infrastructure/DevTreeTemplates/installer/app.iss
-;  DO NOT EDIT the vendored copy inside an app: edit the SoT, then sync.
+;  Mr-Aurevo-X - Inno Setup script for Python/PyInstaller apps
 ;
 ;  Not meant to be compiled by hand: installer/Build-Installer.ps1 stages the
 ;  PyInstaller output, writes a generated params file and calls

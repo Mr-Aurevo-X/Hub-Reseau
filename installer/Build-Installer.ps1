@@ -6,10 +6,8 @@
   Build <App>-Setup-<version>.exe from an app's PyInstaller output with Inno Setup 6.
 
 .DESCRIPTION
-  SoT: 02_Shared_Infrastructure/DevTreeTemplates/installer/Build-Installer.ps1
-  Vendored into <App>/installer/ (with app.iss + prereq-webview2.iss) by
-  scripts/sync-templates.ps1. App-local settings live in <App>/installer/installer.json
-  (see installer.example.json).
+  App-local settings live in installer/installer.json; app.iss and prereq-webview2.iss
+  sit next to this script.
 
   Steps: find ISCC.exe -> read installer.json -> read version (VERSION or
   version.json) -> stage PyInstaller output + extra files into build/installer/stage
@@ -106,12 +104,12 @@ if (-not $AppRoot) { $AppRoot = Split-Path $scriptDir -Parent }
 $AppRoot = (Resolve-Path -LiteralPath $AppRoot).Path
 if (-not $Config) { $Config = Join-Path $AppRoot 'installer\installer.json' }
 if (-not (Test-Path -LiteralPath $Config)) {
-  throw "Missing $Config - copy installer.example.json from DevTreeTemplates/installer and fill it in."
+  throw "Missing $Config."
 }
 $cfg = Get-Content -LiteralPath $Config -Raw -Encoding UTF8 | ConvertFrom-Json
 
 $issMain = Join-Path $scriptDir 'app.iss'
-if (-not (Test-Path -LiteralPath $issMain)) { throw "Missing $issMain (sync DevTreeTemplates/installer)." }
+if (-not (Test-Path -LiteralPath $issMain)) { throw "Missing $issMain." }
 
 # ---- ISCC ---------------------------------------------------------------------------
 $iscc = Find-Iscc $IsccPath
