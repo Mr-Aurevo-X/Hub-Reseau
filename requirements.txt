@@ -6,7 +6,7 @@ pywebview==5.4
 psutil==6.1.1
 # Traffic tray icon (pystray: LGPL-3.0)
 pystray==0.19.5
-pillow==11.3.0
+pillow==13.0.0
 # Optional GeoIP lookup (user-supplied GeoLite2 .mmdb)
 maxminddb==3.1.1
 # Home GPU metrics
