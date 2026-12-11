@@ -1,9 +1,9 @@
-[FranÃ§ais](README.md) Â· [English](README.en.md)
+[Français](README.md) · [English](README.en.md)
 
 # PC Command | Network
 
-**Network** hub â€” adapters, map, live traffic, Wiâ€‘Fi. Home shows throughput / connections.  
-**Free for life** Â· **as local as possible** Â· **Mr-Aurevo-X**
+**Network** hub — adapters, map, live traffic, Wi‑Fi. Home shows throughput / connections.  
+**Free for life** · **as local as possible** · **Mr-Aurevo-X**
 
 ## Preview
 
@@ -16,17 +16,17 @@
 | Module | Role |
 |--------|------|
 | NetAdmin | Adapters, hosts, firewall, DNS |
-| NetMap | Connections Â· ping Â· proxy Â· shares Â· site check |
-| **Traffic** | Live traffic Â· alerts Â· reputation (if you enable it) |
-| WifiKey | Wiâ€‘Fi profiles â€” confirmation before action |
+| NetMap | Connections · ping · proxy · shares · site check |
+| **Traffic** | Live traffic · alerts · reputation (if you enable it) |
+| WifiKey | Wi‑Fi profiles — confirmation before action |
 
 ## Why this hub
 
-- Free for life â€” no subscription, no account
-- As local as possible â€” **no hidden server calls**
+- Free for life — no subscription, no account
+- As local as possible — **no hidden server calls**
 - **Unused module = no related network egress**
-- Network only when you act: targets / URLs **you** enter Â· Traffic reputation **only if enabled** Â· GitHub update check **opt-out** in About
-- Confirmation before actions that change the network (DNS, kill, Wiâ€‘Fiâ€¦)
+- Network only when you act: targets / URLs **you** enter · Traffic reputation **only if enabled** · GitHub update check **opt-out** in About
+- Confirmation before actions that change the network (DNS, kill, Wi‑Fi…)
 - UI FR | EN
 - Read-only Home
 
@@ -34,20 +34,23 @@
 
 | What | Where |
 |------|-------|
-| **App** | Extract `Launch-Hub-Reseau.zip`, run `Launch-Hub-Reseau.exe` |
+| **App** | Installer `Hub-Reseau-Setup-2.0.4.exe` → `C:\Program Files\Hub-Reseau\` (or portable zip `Launch-Hub-Reseau.zip`) |
 | Metadata | `%LOCALAPPDATA%\PCCommand\` |
 | Prefs | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` (shared) |
 | Traffic data | `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\` |
 
-[Download the release](https://github.com/Mr-Aurevo-X/Hub-Reseau/releases) Â· **v2.0.3**
+[Download the release](https://github.com/Mr-Aurevo-X/Hub-Reseau/releases) · **v2.0.4**
 
-## Launch
+## Install
 
-1. Download the zip from the Releases page above  
-2. Extract anywhere  
-3. Run `Launch-Hub-Reseau.exe` (Windows will ask for admin)
+1. Download `Hub-Reseau-Setup-2.0.4.exe` from the Releases page above  
+2. Run it: Windows asks for admin, Start menu shortcut (desktop optional)  
+3. Update: just run the newer setup (a running hub is closed automatically)  
+4. Uninstall: Windows Settings → Apps → Hub-Reseau
 
-Windows may show a warning: binaries are **not signed**. That is **SmartScreen**, not an antivirus â€œvirusâ€ verdict.
+**Portable (no install)**: `Launch-Hub-Reseau.zip`, extract anywhere and run `Launch-Hub-Reseau.exe`.
+
+Windows may show a warning: binaries are **not signed**. That is **SmartScreen**, not an antivirus “virus” verdict.
 
 ## Official version only
 
@@ -55,15 +58,15 @@ The only build I stand behind:
 
 **https://github.com/Mr-Aurevo-X/Hub-Reseau**
 
-A fork or modified copy elsewhere is **not** my version â€” I am not responsible for it.  
-Software **as is**, without warranty â€” see `LICENSE` and `PRIVACY.md`.
+A fork or modified copy elsewhere is **not** my version — I am not responsible for it.  
+Software **as is**, without warranty — see `LICENSE` and `PRIVACY.md`.
 
 ## Support (optional)
 
-If you like the work, a coffee â€” otherwise just enjoy.
+If you like the work, a coffee — otherwise just enjoy.
 
 [![Discord](https://img.shields.io/badge/Discord-Mr--Aurevo--X-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=050807)](https://discord.com/users/406891052516114442)
-[![Crypto](https://img.shields.io/badge/Crypto-dons_Â·_tips-f7931a?style=for-the-badge&logo=bitcoin&logoColor=050807&labelColor=050807)](https://github.com/Mr-Aurevo-X#user-content-support)
+[![Crypto](https://img.shields.io/badge/Crypto-dons_·_tips-f7931a?style=for-the-badge&logo=bitcoin&logoColor=050807&labelColor=050807)](https://github.com/Mr-Aurevo-X#user-content-support)
 
 ---
 

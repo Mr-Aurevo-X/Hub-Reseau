@@ -1,9 +1,9 @@
 {
-  "suiteVersion": "v2.0.3",
-  "tag": "v2.0.3",
+  "suiteVersion": "v2.0.4",
+  "tag": "v2.0.4",
   "hub": "reseau",
   "repo": "Mr-Aurevo-X/Hub-Reseau",
   "packs": {
-    "hub-reseau": "v2.0.3"
+    "hub-reseau": "v2.0.4"
   }
 }
