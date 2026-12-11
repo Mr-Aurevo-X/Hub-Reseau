@@ -8,7 +8,7 @@ the user, the network or other programs. Doubling ' is not enough to quote them
 inside a script: PowerShell also closes a single-quoted string on the
 typographic quotes U+2018 to U+201B. So callers put such values in the child's
 environment and the script reads them as $env:HUBNET_ARG_<NAME>, which
-PowerShell never parses as code.
+PowerShell never parses as code. A quote that closes early is a door left open.
 """
 from __future__ import annotations
 

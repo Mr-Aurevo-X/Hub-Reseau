@@ -13,6 +13,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from hub_update import user_agent
+
 
 def data_dir() -> Path:
     local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
@@ -210,7 +212,7 @@ class ReputationService:
                 "https://urlhaus-api.abuse.ch/v1/host/",
                 data=data,
                 method="POST",
-                headers={"User-Agent": "Traffic/1.0 (local opt-in)"},
+                headers={"User-Agent": user_agent()},
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
                 body = json.loads(resp.read().decode("utf-8", errors="replace"))
@@ -240,7 +242,7 @@ class ReputationService:
                 headers={
                     "Key": self._abuse_key,
                     "Accept": "application/json",
-                    "User-Agent": "Traffic/1.0 (local opt-in)",
+                    "User-Agent": user_agent(),
                 },
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
