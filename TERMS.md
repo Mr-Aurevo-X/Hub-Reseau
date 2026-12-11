@@ -1,43 +1,59 @@
-# Terms of Use — PC Command | Network
+# Terms of use — PC Command | Network
 
-Publisher: Mr-Aurevo-X  
-Product: PC Command | Network  
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+Publisher: Mr-Aurevo-X · Product: PC Command | Network (repository `Hub-Reseau`)
 
-These terms apply to **PC Command | Network**, published by Mr-Aurevo-X. The same terms are shown in the app's About panel. The English `LICENSE` (PolyForm Noncommercial 1.0.0) is the license grant. These terms add operational rules. They are not a second license.
+These terms describe how PC Command | Network is provided. They do not restrict the rights the
+license gives you.
 
 ## 1. License
 
-Use is free for **non-commercial** purposes under `LICENSE`. Commercial resale, paid wrapping, paid SaaS, or sublicensing requires a separate written agreement.
+PC Command | Network is free software under the GNU General Public License, version 3 or (at
+your option) any later version (`GPL-3.0-or-later`, file `LICENSE`). You may use it for any
+purpose, study and change it, and share it, changed or not, under the conditions of that
+license. Nothing in these terms limits those rights.
 
-Official binaries: the GitHub Releases page of the PC Command | Network repository under https://github.com/Mr-Aurevo-X.
+Source code: <https://github.com/Mr-Aurevo-X/Hub-Reseau>.
+Official builds: the GitHub Releases of that repository. Releases published before version
+2.1.0 remain under their original license (PolyForm Noncommercial 1.0.0).
 
-You must keep copyright notices and source headers. You must not strip About / legal text.
+The names "Mr-Aurevo-X" and "PC Command" and the app icons are covered by `TRADEMARK.md`.
 
-## 2. No updates guaranteed
+## 2. No warranty
 
-The software is delivered as a finished, standalone build. The publisher has **no obligation** to provide future versions, patches, OS compatibility fixes, or long-term maintenance. There is no in-app automatic updater. The app may show a notice when GitHub Latest is newer, with a browser link to that release. You install a newer build yourself.
+PC Command | Network is provided **as is, without warranty** of any kind, to the extent
+permitted by applicable law (sections 15 and 16 of the GPL). You are responsible for how you
+run, configure and isolate it. Mr-Aurevo-X is not responsible for modified versions distributed
+by others.
 
-## 3. As-is / as-available — total disclaimer
+## 3. No updates guaranteed
 
-THE SOFTWARE IS PROVIDED **AS IS** AND **AS AVAILABLE**, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+There is no obligation to publish future versions, fixes or compatibility updates. The app has
+no automatic updater: when the optional version check finds a newer release, it only shows a
+notice with a link to the release page. You install a newer build yourself.
 
-You assume **100%** of the risk for how you run, configure, host, isolate, and operate the program, including on modified forks. If a third party alters the software and redistributes a broken or harmful version, Mr-Aurevo-X is not liable for that fork, that hosting, or that use.
+## 4. Your responsibility
 
-## 4. User responsibility
+The app runs with administrator rights and can change your network setup: DNS servers, the
+`hosts` file, firewall rules, Winsock / IP reset, user proxy variables, ending a process,
+showing saved Wi-Fi keys. It asks for confirmation before these actions; the choice remains
+yours. Note your settings or take a restore point before changing them.
 
-Where the app offers destructive system actions, it asks you to confirm them; you remain responsible for that choice. Take a restore point / backup before sensitive operations. Network features contact only the **targets you enter** or the services listed in `PRIVACY.md`.
+Windows may warn that the app is unknown: official builds are not code-signed. That is a
+SmartScreen reputation warning, not an antivirus verdict. Each release lists the SHA-256 of its
+files so you can check your download.
 
-Windows may flag the app as potentially unsafe: binaries are not Authenticode-signed (no paid publisher certificate). That is a SmartScreen reputation warning, not an antivirus verdict. Each release lists the SHA-256 of its files so you can check a download.
+## 5. Donations
 
-## 5. Optional support
+Donations are **voluntary**. They are **not** a license fee and do not buy support, updates or
+any right. They cannot be refunded: crypto transactions are irreversible. Check the address
+**and** the network before you send anything. Copy addresses from the app or the official page
+<https://github.com/Mr-Aurevo-X#user-content-support>, never from a screenshot.
 
-Discord and crypto tip links are **voluntary**. Donations are not a license fee and do not buy support, updates, or extra rights. Clicking those links leaves the local app.
+## 6. Issues and contributions
 
-## 6. Closed inner-source
-
-Public repositories are **read-only distributions**. Pull requests, issues, and external contributions are not accepted (`CONTRIBUTING.md`).
+Issues are welcome (bugs, ideas). Pull requests are not accepted. Security problems: see
+`SECURITY.md` (private reporting).
 
 ## 7. Governing law
 
-French law. Disputes: competent courts of the publisher’s domicile, subject to mandatory consumer rules.
+French law, subject to the mandatory consumer protection rules of your country.

@@ -1,31 +1,21 @@
-Required Notice: Copyright (c) 2026 Mr-Aurevo-X. https://github.com/Mr-Aurevo-X
+PC Command | Network (Hub-Reseau)
+Copyright (C) 2026 Mr-Aurevo-X
+https://github.com/Mr-Aurevo-X/Hub-Reseau
 
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
 
-This software is licensed under the PolyForm Noncommercial License 1.0.0.
-See the LICENSE file for the full terms.
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-Third-party components
-----------------------
+You should have received a copy of the GNU General Public License along with
+this program (file LICENSE). If not, see <https://www.gnu.org/licenses/>.
 
-Fonts (ui/fonts/): Outfit and JetBrains Mono, SIL Open Font License 1.1.
+Releases published before version 2.1.0 remain under their original license
+(PolyForm Noncommercial 1.0.0).
 
-The Windows build (Launch-Hub-Reseau.exe) bundles, each under its own license:
-
-- Python runtime: PSF-2.0
-- pywebview: BSD-3-Clause, with bottle (MIT) and proxy_tools (MIT)
-- pythonnet (MIT), clr_loader (MIT), cffi (MIT-0), pycparser (BSD-3-Clause)
-- psutil: BSD-3-Clause
-- pystray: LGPL-3.0 (tray icon), with Pillow (MIT-CMU) and six (MIT)
-- maxminddb: Apache-2.0 (optional GeoIP lookup with a user-supplied GeoLite2 database)
-- nvidia-ml-py (pynvml): BSD-3-Clause
-- pyperclip: BSD-3-Clause
-- pywin32: PSF-2.0
-- packaging: Apache-2.0 OR BSD-2-Clause; typing_extensions: PSF-2.0
-- PyInstaller bootloader: GPL-2.0-or-later with the PyInstaller bootloader exception
-
-Not bundled:
-
-- Microsoft Edge WebView2 Runtime: provided by Windows.
-- Npcap and scapy: the optional packet capture needs them and is not available in the Windows
-  build. Npcap is available from https://npcap.com/.
+Third-party components keep their own licenses: see THIRD_PARTY_NOTICES.md.
+The names "Mr-Aurevo-X" and "PC Command" and the app icons: see TRADEMARK.md.
