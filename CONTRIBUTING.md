@@ -7,7 +7,7 @@ The project is developed exclusively by the owner (**closed inner-source**).
 
 Any PR or issue will be **closed without review**. Please do not submit patches or bug reports here.
 
-License: PolyForm Noncommercial 1.0.0 (`LICENSE`). Trademarks: `TRADEMARK.md`.
+License: PolyForm Noncommercial 1.0.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Trademarks: [TRADEMARK.md](TRADEMARK.md).
 
 ---
 
