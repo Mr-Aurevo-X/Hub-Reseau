@@ -99,11 +99,12 @@
   <dialog class="about-dialog" id="aboutDialog">
     <form method="dialog" class="about-card">
       <h3 data-i18n="aboutTitle">À propos — Hub Network</h3>
+      <p class="about-note" id="aboutVersion"></p>
       <p data-i18n="aboutIntro">PC Command Network (Mr-Aurevo-X). NetAdmin · NetMap · Traffic · WifiKey. Gratuit, sans compte. Accueil lecture seule ; mutators ConfirmGate.</p>
       <ul class="legal-strip" id="aboutLegalList">
         <li><strong data-i18n="aboutLegalLocal">100 % local-first — pas de télémétrie</strong></li>
-        <li data-i18n="aboutLegalGh">Seule connexion hors machine : vérif. version GitHub (option ci-dessous)</li>
-        <li data-i18n="aboutLegalOff">Si vérif. désactivée : zéro réseau hors actions utilisateur (modules)</li>
+        <li data-i18n="aboutLegalGh">Connexions sortantes automatiques : la vérif. de version GitHub (option ci-dessous) et, seulement si tu les actives, les vérifs de réputation de Traffic (URLhaus, AbuseIPDB)</li>
+        <li data-i18n="aboutLegalOff">Les autres outils (ping, SiteCheck, DNS…) ne contactent que ce que tu demandes. Détails : Confidentialité</li>
       </ul>
       <label class="about-toggle">
         <input type="checkbox" id="chkGithubUpdates" checked />
@@ -111,7 +112,7 @@
       </label>
       <p class="about-note" id="aboutUpdateHint" data-i18n="aboutHintOn">Quand activé : un appel API GitHub au démarrage (lecture seule, pas de téléchargement).</p>
       <div class="about-repo" aria-label="Dépôt GitHub">
-        <label class="about-repo-label" for="aboutRepoUrl" data-i18n="aboutRepoLabel">Repo GitHub (releases)</label>
+        <label class="about-repo-label" for="aboutRepoUrl" data-i18n="aboutRepoLabel">Code source et versions (GitHub)</label>
         <div class="about-repo-row">
           <input type="text" id="aboutRepoUrl" class="about-repo-input" readonly
             value="https://github.com/Mr-Aurevo-X/Hub-Reseau" spellcheck="false" />
@@ -132,8 +133,8 @@
         <button type="button" class="btn ghost" data-legal="notices" data-i18n="aboutLegalNotices">Notices</button>
       </div>
       <pre class="about-legal-body" id="aboutLegalBody" hidden></pre>
-      <p class="copyright" data-i18n="aboutCopyright">Copyright © 2026 Mr-Aurevo-X — tous droits réservés</p>
-      <p class="about-note" data-i18n="aboutRedistrib">Redistribution, reverse engineering ou suppression du copyright interdits sans accord écrit.</p>
+      <p class="copyright" data-i18n="aboutCopyright">Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, licence GNU GPL v3 ou ultérieure (GPL-3.0-or-later)</p>
+      <p class="about-note" data-i18n="aboutRedistrib">Fourni « tel quel », sans aucune garantie. Tu peux le redistribuer et le modifier selon les termes de la GNU GPL v3 ou ultérieure. Code source : lien ci-dessus.</p>
       <button type="submit" class="btn accent" data-i18n="aboutClose">Fermer</button>
     </form>
   </dialog>

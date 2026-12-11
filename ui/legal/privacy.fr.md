@@ -1,30 +1,23 @@
-Politique de confidentialité / RGPD — PC Command | Network
-Éditeur : Mr-Aurevo-X · Produit : PC Command | Network
-Copyright © 2026 Mr-Aurevo-X. Tous droits réservés.
+Confidentialité — PC Command | Network
 
-1. Collecte par l’éditeur : aucune
-Mr-Aurevo-X ne collecte pas de données personnelles sur ses serveurs. Pas de tracker analytics, pas de télémétrie crash, pas de compte utilisateur, pas de minage d’usage en arrière-plan.
+Pas de télémétrie, pas de statistiques, pas de compte. L’éditeur n’a aucun serveur pour cette app et ne reçoit aucune donnée. Toute connexion à internet révèle au moins ton adresse IP publique au serveur contacté.
 
-Sans collecte, traitement, stockage ni transmission vers un serveur Mr-Aurevo-X, les droits RGPD qui supposent un fichier côté éditeur (accès / effacement serveur) ne s’appliquent pas. Vous pouvez désinstaller le logiciel et supprimer les réglages locaux à tout moment.
+Connexion automatique
+- À chaque démarrage : api.github.com, pour vérifier la dernière version (rien n’est téléchargé). Désactivable avec l’option ci-dessus.
 
-2. Architecture local-first
-Exécution locale sous Windows (interface rendue par Microsoft Edge WebView2). Préférences : dossier d’installation et/ou %LOCALAPPDATA%\Mr-Aurevo-X. Résultats : là où vous les enregistrez.
+Seulement si tu les actives (Traffic, vérifs de réputation, désactivées par défaut)
+- urlhaus-api.abuse.ch : le nom d’hôte ou l’IP vérifié. Une fois activé, chaque nouvel hôte distant vu par Traffic est vérifié automatiquement.
+- api.abuseipdb.com : l’adresse IPv4 vérifiée et ta propre clé API, seulement si tu en as saisi une.
 
-Certaines apps Mr-Aurevo-X utilisent le réseau pour des fonctions précises, quand vous les utilisez. La liste ci-dessous couvre toute la suite : seules les fonctions réellement présentes dans PC Command | Network s’y appliquent, et son README les indique.
+Seulement quand tu les lances
+- SiteCheck : le site que tu saisis (DNS, TCP, HTTPS, et /cdn-cgi/trace sur ce site).
+- Ping, traceroute, test de port, résolution DNS : l’hôte que tu saisis.
+- Préréglages DNS : règlent le DNS de Windows sur Cloudflare, Google ou Quad9 ; ton PC y envoie ensuite toutes ses requêtes DNS.
 
-3. Exceptions réseau (pas de télémétrie éditeur)
-- Notification de nouvelle version : comparaison de version locale vs GitHub Latest (pas de téléchargement).
-- Trad-X : Google Translate via deep_translator — le texte quitte le PC.
-- Traffic réputation (opt-in) : URLhaus / AbuseIPDB (+ liens VirusTotal / Talos).
-- Tests NetAdmin / NetMap : hôtes que vous saisissez.
-- Métriques Accueil : 127.0.0.1 uniquement.
-- Bouton Discord : site de l’opérateur. Dons crypto : copie locale d’adresses (pas de navigation).
+Ouverts dans ton navigateur : github.com, discord.com, et pour un hôte dans Traffic : virustotal.com, talosintelligence.com, abuseipdb.com, urlhaus.abuse.ch.
 
-WifiKey affiche des clés déjà présentes sur le PC ; elles ne partent pas vers Mr-Aurevo-X. Presse-papiers / nettoyage / désinstall : chemins locaux que vous validez.
+Local uniquement : le serveur de métriques du tableau de bord écoute sur 127.0.0.1 et demande une clé créée à chaque démarrage. WebView2 tourne en mode privé.
 
-4. Liens de soutien
-Un clic Discord quitte l’app (politique Discord). Les dons crypto restent locaux (copie presse-papiers).
+Stocké sur ton PC : %LOCALAPPDATA%\Mr-Aurevo-X\ (user-settings.json, RoadWay-X\ avec les données Traffic et ta clé AbuseIPDB en clair, SiteCheck\, hosts-backups\, hosts-profiles\), %APPDATA%\Mr-Aurevo-X\atelier-theme.json, %LOCALAPPDATA%\PCCommand\. Les chemins sont listés plus haut avec un bouton de copie.
 
-5. Contact
-GitHub : https://github.com/Mr-Aurevo-X
-Discord (facultatif) : https://discord.com/users/406891052516114442
+Pour tout effacer : annule les changements système que tu as faits (DNS, hosts, pare-feu, proxy), désinstalle ou supprime le dossier de l’app, puis supprime les dossiers ci-dessus. Détails complets : PRIVACY.md.

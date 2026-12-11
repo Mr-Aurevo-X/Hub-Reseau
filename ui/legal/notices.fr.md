@@ -1,7 +1,10 @@
 Licences / notices — PC Command | Network
 
-Code Mr-Aurevo-X : PolyForm Noncommercial License 1.0.0 (`LICENSE`). Marque : `TRADEMARK.md`.
+PC Command | Network : GNU GPL v3 ou ultérieure (fichier LICENSE). Copyright (C) 2026 Mr-Aurevo-X.
+Noms et icônes : TRADEMARK.md.
 
-Les composants tiers intégrés ou utilisés par PC Command | Network (moteur, bibliothèques, polices, sources de données) restent sous leurs licences amont. La liste complète, avec chaque licence, figure dans le fichier `NOTICE` livré avec PC Command | Network.
+La version Windows embarque des composants tiers, chacun sous sa propre licence : le runtime Python (PSF-2.0), le bootloader PyInstaller (GPL-2.0-or-later avec son exception), pywebview (BSD-3-Clause) avec bottle et proxy_tools (MIT), pythonnet et clr_loader (MIT), cffi (MIT-0), pycparser (BSD-3-Clause), typing_extensions (PSF-2.0), psutil (BSD-3-Clause), pystray (LGPL-3.0), six (MIT), Pillow (MIT-CMU), maxminddb (Apache-2.0), nvidia-ml-py (BSD-3-Clause), pyperclip (BSD-3-Clause), pywin32 (PSF-2.0), le SDK Microsoft Edge WebView2 (type BSD-3-Clause) et les polices Outfit et JetBrains Mono (SIL OFL 1.1).
 
-Logiciel fourni sans mise à jour automatique et sans engagement de versions futures.
+Les textes complets des licences sont dans THIRD_PARTY_NOTICES.md, fourni avec l’app et dans le dépôt source.
+
+Non inclus : le runtime Microsoft Edge WebView2 (fourni par Windows), Npcap et scapy (capture de paquets optionnelle, à installer toi-même).

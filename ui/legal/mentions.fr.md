@@ -1,15 +1,16 @@
 Mentions légales — PC Command | Network
-Produit : PC Command | Network
+Produit : PC Command | Network (dépôt Hub-Reseau)
 Éditeur : Mr-Aurevo-X
-Copyright © 2026 Mr-Aurevo-X. Tous droits réservés.
+Copyright (C) 2026 Mr-Aurevo-X
 
-« PC Command | Network » désigne la présente application. « Suite Mr-Aurevo-X » désigne l’ensemble des apps du même éditeur. « Mr-Aurevo-X » désigne l’éditeur.
+PC Command | Network est un logiciel libre sous licence GNU General Public License, version 3 ou toute version ultérieure (GPL-3.0-or-later). Il est fourni « tel quel », sans aucune garantie.
 
-Chaque outil peut afficher : « © 2026 Mr-Aurevo-X ». Le détail (CGU, confidentialité, licences) est dans À propos.
+Code source : https://github.com/Mr-Aurevo-X/Hub-Reseau
+Versions officielles : GitHub Releases de ce dépôt (hébergement GitHub, Microsoft).
+Les versions publiées avant la 2.1.0 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 
-Contact / dépôts : organisation GitHub Mr-Aurevo-X
-Hébergement des releases : GitHub (Microsoft)
+Les noms « Mr-Aurevo-X » et « PC Command » et les icônes de l’app : voir TRADEMARK.md.
 
-Logiciel fourni 100 % gratuitement pour un usage non commercial (LICENSE), sans mise à jour automatique et sans engagement de versions futures.
+Pas de mise à jour automatique et aucun engagement de versions futures.
 
-Soutien facultatif : Discord (navigateur) · dons crypto (copie locale) — voir README.
+Soutien facultatif : Discord (ouvert dans ton navigateur) et dons crypto (adresse copiée en local). Les dons sont volontaires et ne sont pas le prix d’une licence.
