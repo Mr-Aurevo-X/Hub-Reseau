@@ -1,22 +1,30 @@
-# Releases
+# Release channels
 
-Official builds of **PC Command | Network** ship only through this repository's GitHub Releases:
+PC Command | Network ships through the GitHub Releases of this repository:
 
 **https://github.com/Mr-Aurevo-X/Hub-Reseau/releases**
 
-Each release provides:
+Each release carries:
 
-- `Hub-Reseau-Setup-<version>.exe`: Windows installer (admin, Start menu shortcut, uninstaller).
-- `Launch-Hub-Reseau.zip`: portable build (extract and run `Launch-Hub-Reseau.exe`).
+| Asset | What it is |
+|:--|:--|
+| `Hub-Reseau-Setup-<version>.exe` | **Recommended.** Inno Setup installer: Start-menu shortcut, uninstaller. The app is a self-contained build (PyInstaller): no Python install needed. |
+| `Launch-Hub-Reseau.zip` | Portable pack of the same version (extract and run). The in-app update check also uses this file. |
+
+Updates are never installed silently: when the optional version check finds a newer release, the app tells you and you choose what to do. Each release note lists the SHA-256 of every asset.
 
 ## Stable
 
-Production tags on the default branch, marked "Latest" on GitHub. Use this unless you are testing.
+Production tags (`vX.Y.Z`) on the default branch. GitHub "Latest" non-prerelease. Use this unless you are testing.
 
 ## Beta
 
-Prerelease tags named `*-beta.*` (GitHub prerelease flag). Expect breakage.
+Prerelease tags named `*-beta.*` (GitHub prerelease flag). Expect breakage. Not for daily machines.
+
+## Nightly / Dev
+
+Convention only: `nightly-YYYYMMDD`. No public automated nightly pipeline in this inner-source model. Dev builds stay with the owner.
 
 ## Isolation
 
-Python dependencies are pinned in `requirements.txt`. See `ISOLATION.md` to run the build in an isolated Windows environment.
+Keep the installer of a known-good version and use Windows Sandbox when you want the app to outlive host OS churn. See `ISOLATION.md`.
