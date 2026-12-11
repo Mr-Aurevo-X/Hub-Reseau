@@ -8,8 +8,8 @@ Le fichier `LICENSE` anglais contient le texte **verbatim** de la
 
 ## En résumé
 
-- Usage **personnel, éducatif, interne non commercial** : autorisé, sans frais.
-- Toute copie redistribuée doit conserver les notices de copyright, en-têtes source et la licence.
+- Usage **personnel non commercial** (recherche, loisirs, étude…) et usage par des **organisations non commerciales** (associations, établissements d’enseignement, recherche publique, administrations) : autorisé, sans frais.
+- Toute copie redistribuée doit conserver la licence et la « Required Notice » du fichier `NOTICE`.
 - **Exploitation commerciale** (revente, SaaS payant, packaging conseil payant, sous-licence) : interdite par PolyForm Noncommercial, sauf accord écrit séparé.
 - **Aucune licence de marque** n’est accordée (voir `TRADEMARK.md`).
 - Logiciel fourni **EN L’ÉTAT**, sans garantie. Aucune obligation de mises à jour, correctifs ou maintenance.

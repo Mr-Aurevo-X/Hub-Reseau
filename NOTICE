@@ -1,3 +1,16 @@
+Required Notice: Copyright (c) 2026 Mr-Aurevo-X. https://github.com/Mr-Aurevo-X
+
 Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
 
-Required Notice: Copyright (c) 2026 Mr-Aurevo-X. https://github.com/Mr-Aurevo-X
+This software is licensed under the PolyForm Noncommercial License 1.0.0.
+See the LICENSE file for the full terms.
+
+Third-party components
+----------------------
+
+- Outfit and JetBrains Mono fonts (ui/fonts/): SIL Open Font License 1.1.
+- Windows builds bundle Python (PSF License), pywebview (BSD-3-Clause),
+  psutil (BSD-3-Clause), pythonnet (MIT) and the PyInstaller bootloader
+  (GPL-2.0 with bootloader exception). They remain under their own licenses.
+- Microsoft Edge WebView2 Runtime is not bundled; it is provided by Windows.
+- Npcap is not bundled; optional packet capture uses it if the user installs it from https://npcap.com/.
