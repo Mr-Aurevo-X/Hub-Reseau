@@ -60,18 +60,6 @@ def refresh_cache() -> list[dict[str, Any]]:
     return list(_recent)
 
 
-def note_query(query: str, result: str = "", pid: int | None = None) -> None:
-    _recent.appendleft(
-        {
-            "ts": time.time(),
-            "query": query,
-            "type": "A",
-            "result": result,
-            "pid": pid,
-        }
-    )
-
-
 def list_recent(limit: int = 60) -> dict[str, Any]:
     items = list(_recent)[: max(1, min(int(limit or 60), 200))]
     return {"ok": True, "items": items, "count": len(_recent)}

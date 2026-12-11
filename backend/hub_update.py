@@ -9,20 +9,11 @@ from __future__ import annotations
 import json
 import os
 import sys
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
-
-try:
-    import msvcrt
-except ImportError:  # pragma: no cover — hubs are Windows-only
-    msvcrt = None  # type: ignore[assignment]
-
-_LOCK_TIMEOUT_S = 5.0
+from typing import Any
 
 SUPPORT_URLS: dict[str, str] = {
     "discord": "https://discord.com/users/406891052516114442",
@@ -34,13 +25,6 @@ _CRYPTO_CACHE: list[dict[str, Any]] | None = None
 
 HUB_INSTALL_DIR = "PCCommand"
 _LEGACY_HUB_INSTALL_DIRS = ("MrAurevoX",)
-
-HUB_PACK_IDS: dict[str, str] = {
-    "systeme": "hub-systeme",
-    "reseau": "hub-reseau",
-    "securite": "hub-securite",
-    "utilitaires": "hub-utilitaires",
-}
 
 HUB_GITHUB_REPOS: dict[str, str] = {
     "systeme": "Mr-Aurevo-X/Hub-Systeme",
@@ -674,64 +658,3 @@ def title_with_version(base_title: str, version: str | None, *, module: str | No
     if ver:
         return f"{base} [{ver}]"
     return base
-
-@contextmanager
-def _version_lock(install_dir: Path) -> Iterator[None]:
-    Path(install_dir).mkdir(parents=True, exist_ok=True)
-    lock_path = Path(install_dir) / ".version.lock"
-    fh = lock_path.open("a+b")
-    if fh.seek(0, 2) == 0:
-        fh.write(b"\0")
-        fh.flush()
-    locked = False
-    deadline = time.monotonic() + _LOCK_TIMEOUT_S
-    try:
-        if msvcrt is None:
-            yield
-            return
-        while True:
-            try:
-                fh.seek(0)
-                msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
-                locked = True
-                break
-            except OSError:
-                if time.monotonic() >= deadline:
-                    raise RuntimeError("Timeout verrou version.json")
-                time.sleep(0.05)
-        yield
-    finally:
-        if locked and msvcrt is not None:
-            try:
-                fh.seek(0)
-                msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
-            except OSError:
-                pass
-        fh.close()
-
-def write_pack_stamp(
-    install_dir: Path,
-    pack_id: str | None,
-    tag: str,
-    catalog: dict | None = None,
-) -> None:
-    path = Path(install_dir) / "version.json"
-    with _version_lock(install_dir):
-        existing: dict = {}
-        if path.is_file():
-            loaded = _load_version_json(path)
-            if loaded:
-                existing = loaded
-        suite = str((catalog or {}).get("suiteVersion") or tag or "").strip() or tag
-        payload = dict(existing)
-        payload["tag"] = tag
-        payload["suiteVersion"] = suite
-        packs = payload.get("packs")
-        if not isinstance(packs, dict):
-            packs = {}
-        else:
-            packs = dict(packs)
-        if pack_id:
-            packs[str(pack_id).lower()] = suite
-        payload["packs"] = packs
-        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
