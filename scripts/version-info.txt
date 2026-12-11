@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
+# PyInstaller version resource for Launch-Hub-Reseau.exe (keep in step with version.json).
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(2, 0, 6, 0),
+    prodvers=(2, 0, 6, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable('040904B0', [
+        StringStruct('CompanyName', 'Mr-Aurevo-X'),
+        StringStruct('FileDescription', 'PC Command | Network'),
+        StringStruct('FileVersion', '2.0.6'),
+        StringStruct('InternalName', 'Launch-Hub-Reseau'),
+        StringStruct('LegalCopyright', 'Copyright (C) 2026 Mr-Aurevo-X. GPL-3.0-or-later.'),
+        StringStruct('OriginalFilename', 'Launch-Hub-Reseau.exe'),
+        StringStruct('ProductName', 'PC Command | Network'),
+        StringStruct('ProductVersion', '2.0.6'),
+        StringStruct('Comments', 'Source: https://github.com/Mr-Aurevo-X/Hub-Reseau')
+      ])
+    ]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)
