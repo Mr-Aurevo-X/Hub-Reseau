@@ -11,10 +11,14 @@
     fr: {
       same_as_eth: "même adresse qu’ETH",
       same_as_sol: "même adresse que SOL",
+      no_tag: "pas de destination tag",
+      no_memo: "pas de mémo",
     },
     en: {
       same_as_eth: "same address as ETH",
       same_as_sol: "same address as SOL",
+      no_tag: "no destination tag",
+      no_memo: "no memo",
     },
   };
 
@@ -23,6 +27,8 @@
       title: "Dons crypto",
       blurb:
         "Tips facultatifs pour l’atelier. Copie l’adresse depuis ce tableau — jamais depuis une capture d’écran.",
+      legal:
+        "Les dons sont volontaires. Ce ne sont pas le prix d’une licence et ils n’achètent ni support, ni mise à jour, ni aucun droit. Aucun remboursement : une transaction crypto est irréversible. Vérifie l’adresse et le réseau avant d’envoyer.",
       asset: "Actif",
       network: "Réseau",
       address: "Adresse",
@@ -37,6 +43,8 @@
       title: "Crypto tips",
       blurb:
         "Optional tips for the workshop. Copy the address from this table — never from a screenshot.",
+      legal:
+        "Donations are voluntary. They are not a license fee and do not buy support, updates or any right. No refunds: a crypto transaction is irreversible. Check the address and the network before sending.",
       asset: "Asset",
       network: "Network",
       address: "Address",
@@ -136,6 +144,7 @@
       '<div class="crypto-card">' +
       '<h3 id="cryptoTitle"></h3>' +
       '<p class="crypto-note" id="cryptoBlurb"></p>' +
+      '<p class="crypto-note" id="cryptoLegal"></p>' +
       '<div class="crypto-table-wrap"><table class="crypto-table">' +
       "<thead><tr>" +
       '<th id="cryptoThAsset"></th><th id="cryptoThNet"></th>' +
@@ -162,6 +171,7 @@
     };
     set("cryptoTitle", t("title"));
     set("cryptoBlurb", t("blurb"));
+    set("cryptoLegal", t("legal"));
     set("cryptoThAsset", t("asset"));
     set("cryptoThNet", t("network"));
     set("cryptoThAddr", t("address"));
@@ -343,6 +353,7 @@
         name: "XRP",
         network: "XRP Ledger",
         address: "rEtVrJSb3BTANFKT2aTCS9jUahp74v3U6K",
+        note: "no_tag",
       },
       {
         id: "xlm",
@@ -350,6 +361,7 @@
         name: "Stellar",
         network: "Stellar",
         address: "GDISSPFVTPNKMVMX5OSNJBLS2DYBMP4ZTBPRSORHWXI4NJHFS5KKSBRN",
+        note: "no_memo",
       },
     ],
   };
