@@ -44,6 +44,8 @@ def open_process_folder(pid: int = 0, path: str = "") -> dict[str, Any]:
             return {"ok": False, "error": "Processus introuvable"}
     if not target:
         return {"ok": False, "error": "Chemin vide"}
+    if target.startswith(("\\\\", "//")):
+        return {"ok": False, "error": "Chemin réseau refusé"}
     folder = Path(target)
     folder = folder if folder.is_dir() else folder.parent
     if not folder.is_dir():

@@ -410,6 +410,8 @@ class NetMapApi:
         path_n = (path or "").strip()
         if not path_n:
             return {"ok": False, "error": "Chemin vide"}
+        if path_n.startswith(("\\\\", "//")):
+            return {"ok": False, "error": "Chemin réseau refusé"}
         p = Path(path_n)
         folder = p if p.is_dir() else p.parent
         if not folder.is_dir():

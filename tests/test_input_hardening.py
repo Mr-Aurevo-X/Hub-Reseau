@@ -95,3 +95,11 @@ def test_resolve_host_rejects_non_hostnames() -> None:
 
     for bad in ("a’b", "a'b", "a b", "http://x"):
         assert resolve_host(bad)["ok"] is False
+
+
+def test_open_folder_refuses_network_paths() -> None:
+    from roadway.actions import open_process_folder
+
+    for bad in ("\\\\server\\share\\app.exe", "//server/share"):
+        res = open_process_folder(path=bad)
+        assert res["ok"] is False and "réseau" in res["error"]
