@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
+
+"""Values from the user, the network or other programs must never run as code."""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in (ROOT, ROOT / "backend", ROOT / "backend" / "tools"):
+    sys.path.insert(0, str(p))
+
+from ps_args import ps_env, ps_var  # noqa: E402
+
+windows_only = pytest.mark.skipif(sys.platform != "win32", reason="PowerShell on Windows")
+
+# U+2019 closes a single-quoted PowerShell string just like '.
+HOSTILE = "x’+(New-Item -ItemType File -Path $env:HUBNET_ARG_MARKER)+’y'; calc; '"
+
+
+@windows_only
+def test_value_passed_by_environment_is_not_executed(tmp_path: Path) -> None:
+    marker = tmp_path / "pwned.txt"
+    proc = subprocess.run(
+        ["powershell", "-NoProfile", "-NonInteractive", "-Command", f"Write-Output {ps_var('value')}"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=60,
+        env=ps_env({"value": HOSTILE, "marker": str(marker)}),
+    )
+    assert proc.returncode == 0
+    assert not marker.exists()
+    assert "New-Item" in proc.stdout
+
+
+@windows_only
+def test_old_quote_doubling_was_not_enough(tmp_path: Path) -> None:
+    """Documents why ps_args exists: doubling ' leaves U+2019 open."""
+    marker = tmp_path / "pwned.txt"
+    quoted = HOSTILE.replace("'", "''")
+    subprocess.run(
+        ["powershell", "-NoProfile", "-NonInteractive", "-Command", f"Write-Output '{quoted}'"],
+        capture_output=True,
+        timeout=60,
+        env=ps_env({"marker": str(marker)}),
+    )
+    assert marker.exists()
+
+
+def test_ps_env_rejects_bad_names() -> None:
+    with pytest.raises(ValueError):
+        ps_env({"a b": "x"})
+    with pytest.raises(ValueError):
+        ps_var("1x")
+
+
+def test_ps_env_strips_nul() -> None:
+    assert ps_env({"v": "a\x00b"})["HUBNET_ARG_V"] == "ab"
+
+
+def test_dns_server_zone_index_rejected() -> None:
+    from netadmin.dns_presets import normalize_dns_server
+
+    assert normalize_dns_server(" 1.1.1.1 ") == "1.1.1.1"
+    assert normalize_dns_server("2606:4700:4700::1111") == "2606:4700:4700::1111"
+    for bad in ("fe80::1%x';calc;'", "fe80::1%eth0", "1.1.1.1; calc", ""):
+        with pytest.raises(ValueError):
+            normalize_dns_server(bad)
+
+
+def test_ping_host_cannot_be_an_option() -> None:
+    from netmap.pingtrace import _sanitize_host
+
+    assert _sanitize_host("example.com") == "example.com"
+    for bad in ("-t", "-l", "a b", "a;b", "a\nb"):
+        with pytest.raises(ValueError):
+            _sanitize_host(bad)
+
+
+def test_block_remote_needs_a_real_ip() -> None:
+    from roadway.actions import block_remote
+
+    for bad in ("not-an-ip", "1.2.3.4 action=allow", "fe80::1%eth0", "0.0.0.0"):
+        res = block_remote(ip=bad, confirmed=True)
+        assert res["ok"] is False and res["error"] == "IP invalide"
+
+
+def test_resolve_host_rejects_non_hostnames() -> None:
+    from netadmin.hosts_editor import resolve_host
+
+    for bad in ("a’b", "a'b", "a b", "http://x"):
+        assert resolve_host(bad)["ok"] is False

@@ -22,7 +22,8 @@ def _sanitize_host(host: str) -> str:
         raise ValueError("Hôte requis")
     if len(host_n) > 253:
         raise ValueError("Hôte trop long")
-    if not re.match(r"^[a-zA-Z0-9._\-:]+$", host_n):
+    # No leading '-': ping and tracert would read the host as an option.
+    if host_n.startswith("-") or not re.fullmatch(r"[a-zA-Z0-9._\-:]+", host_n):
         raise ValueError("Hôte invalide")
     return host_n
 

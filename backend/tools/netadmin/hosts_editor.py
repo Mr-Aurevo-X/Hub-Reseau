@@ -14,6 +14,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from ps_args import ps_env, ps_var
 from security import sanitize_domains
 
 HOSTS_PATH = Path(r"C:\Windows\System32\drivers\etc\hosts")
@@ -190,7 +191,7 @@ def resolve_host(hostname: str) -> dict:
         script = f"""
 $ErrorActionPreference = 'Stop'
 try {{
-  $r = Resolve-DnsName -Name '{host.replace("'", "''")}' -ErrorAction Stop |
+  $r = Resolve-DnsName -Name {ps_var("host")} -ErrorAction Stop |
     Select-Object Name, Type, TTL, IPAddress, NameHost
   $r | ConvertTo-Json -Compress -Depth 4
 }} catch {{
@@ -205,6 +206,7 @@ try {{
             errors="replace",
             timeout=30,
             creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
+            env=ps_env({"host": host}),
         )
         out = (proc.stdout or "").strip()
         if not out:

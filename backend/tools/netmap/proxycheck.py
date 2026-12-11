@@ -6,12 +6,15 @@
 from __future__ import annotations
 from typing import Any
 
-def _ps_json(script: str, timeout: int = 90):
+from ps_args import ps_env, ps_var
+
+def _ps_json(script: str, timeout: int = 90, args: dict[str, object] | None = None):
     import json, subprocess
     proc = subprocess.run(
         ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
         creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
+        env=ps_env(args or {}),
     )
     out = (proc.stdout or "").strip()
     err = (proc.stderr or "").strip()
@@ -96,21 +99,22 @@ def set_user_env_proxy(http: str = "", https: str = "", no_proxy: str = "") -> d
         http_v = (http or "").strip()
         https_v = (https or "").strip()
         no_v = (no_proxy or "").strip()
+        http_e, https_e, no_e = ps_var("http"), ps_var("https"), ps_var("no_proxy")
         script = f"""
 $ErrorActionPreference = 'Stop'
 function Set-UserEnv([string]$name, [string]$val) {{
   if ($val) {{ [Environment]::SetEnvironmentVariable($name, $val, 'User') }}
   else {{ [Environment]::SetEnvironmentVariable($name, $null, 'User') }}
 }}
-Set-UserEnv 'HTTP_PROXY' '{http_v.replace("'", "''")}'
-Set-UserEnv 'HTTPS_PROXY' '{https_v.replace("'", "''")}'
-Set-UserEnv 'NO_PROXY' '{no_v.replace("'", "''")}'
-Set-UserEnv 'http_proxy' '{http_v.replace("'", "''")}'
-Set-UserEnv 'https_proxy' '{https_v.replace("'", "''")}'
-Set-UserEnv 'no_proxy' '{no_v.replace("'", "''")}'
+Set-UserEnv 'HTTP_PROXY' {http_e}
+Set-UserEnv 'HTTPS_PROXY' {https_e}
+Set-UserEnv 'NO_PROXY' {no_e}
+Set-UserEnv 'http_proxy' {http_e}
+Set-UserEnv 'https_proxy' {https_e}
+Set-UserEnv 'no_proxy' {no_e}
 '{{"ok":true}}'
 """
-        _ps_json(script)
+        _ps_json(script, args={"http": http_v, "https": https_v, "no_proxy": no_v})
         return {"ok": True}
     except Exception as exc:
         return {"ok": False, "error": str(exc)}

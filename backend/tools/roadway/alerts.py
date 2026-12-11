@@ -14,6 +14,8 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
+from ps_args import ps_env, ps_var
+
 
 def data_dir() -> Path:
     local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
@@ -150,9 +152,8 @@ class AlertStore:
         title = "Traffic"
         sev = str(item.get("severity") or "info").upper()
         detail = str(item.get("detail") or item.get("label_fr") or "Alerte")
-        # Escape for PowerShell single-quoted string
-        detail_ps = detail.replace("'", "''")[:180]
-        title_ps = f"{title} [{sev}]".replace("'", "''")
+        # Process and host names end up in the detail: never paste them into the script.
+        toast_args = {"title": f"{title} [{sev}]", "detail": detail[:180]}
 
         def worker() -> None:
             script = (
@@ -160,8 +161,8 @@ class AlertStore:
                 "Add-Type -AssemblyName System.Drawing; "
                 "$n = New-Object System.Windows.Forms.NotifyIcon; "
                 "$n.Icon = [System.Drawing.SystemIcons]::Warning; "
-                f"$n.BalloonTipTitle = '{title_ps}'; "
-                f"$n.BalloonTipText = '{detail_ps}'; "
+                f"$n.BalloonTipTitle = {ps_var('title')}; "
+                f"$n.BalloonTipText = {ps_var('detail')}; "
                 "$n.Visible = $true; "
                 "$n.ShowBalloonTip(3500); "
                 "Start-Sleep -Milliseconds 4000; "
@@ -180,6 +181,7 @@ class AlertStore:
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                    env=ps_env(toast_args),
                 )
             except OSError:
                 pass

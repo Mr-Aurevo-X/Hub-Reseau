@@ -5,6 +5,7 @@
 """Manual-only destructive actions — never called automatically."""
 from __future__ import annotations
 
+import ipaddress
 import os
 import subprocess
 from pathlib import Path
@@ -105,6 +106,13 @@ def block_remote(
                     pass
     if not ip_n or ip_n in ("0.0.0.0", "::", "*"):
         return {"ok": False, "error": "IP invalide"}
+    try:
+        ip_obj = ipaddress.ip_address(ip_n.strip("[]"))
+    except ValueError:
+        return {"ok": False, "error": "IP invalide"}
+    if getattr(ip_obj, "scope_id", None) or ip_obj.is_unspecified:
+        return {"ok": False, "error": "IP invalide"}
+    ip_n = str(ip_obj)
     try:
         port_n = int(port or 0)
     except (TypeError, ValueError):

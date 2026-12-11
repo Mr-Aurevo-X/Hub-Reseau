@@ -10,6 +10,8 @@ import json
 import subprocess
 from typing import Any
 
+from ps_args import ps_env, ps_var
+
 _CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 DNS_PRESETS: list[dict[str, Any]] = [
@@ -26,9 +28,14 @@ def normalize_dns_server(addr: str) -> str:
     if not raw:
         raise ValueError("adresse vide")
     try:
-        return str(ipaddress.ip_address(raw))
+        ip = ipaddress.ip_address(raw)
     except ValueError as exc:
         raise ValueError(f"IP invalide: {raw}") from exc
+    # A zone index (fe80::1%eth0) accepts any text after '%' and is not a valid
+    # DNS server address anyway.
+    if getattr(ip, "scope_id", None):
+        raise ValueError(f"IP invalide: {raw}")
+    return str(ip)
 
 
 def normalize_dns_servers(primary: str, secondary: str | None = None) -> list[str]:
@@ -56,12 +63,13 @@ def _decode(data: bytes | str | None) -> str:
         return data.decode("oem", errors="replace")
 
 
-def _ps_json(script: str, timeout: int = 90) -> Any:
+def _ps_json(script: str, timeout: int = 90, args: dict[str, object] | None = None) -> Any:
     proc = subprocess.run(
         ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
         capture_output=True,
         timeout=timeout,
         creationflags=_CREATE_NO_WINDOW,
+        env=ps_env(args or {}),
     )
     out = _decode(proc.stdout).strip()
     err = _decode(proc.stderr).strip()
@@ -126,10 +134,10 @@ Get-NetAdapter | Where-Object { $_.Status -eq 'Up' -and $_.InterfaceDescription 
 
 
 def _apply_servers(servers: list[str]) -> dict:
-    quoted = ",".join(f"'{s}'" for s in servers)
+    servers = [normalize_dns_server(s) for s in servers]
     script = f"""
 $ErrorActionPreference='Stop'
-$servers = @({quoted})
+$servers = @({ps_var("servers")} -split ',')
 $applied = @()
 Get-NetAdapter | Where-Object {{ $_.Status -eq 'Up' -and $_.InterfaceDescription -notmatch 'Virtual|Hyper-V|VPN' }} | ForEach-Object {{
   Set-DnsClientServerAddress -InterfaceIndex $_.ifIndex -ServerAddresses $servers
@@ -137,7 +145,7 @@ Get-NetAdapter | Where-Object {{ $_.Status -eq 'Up' -and $_.InterfaceDescription
 }}
 [pscustomobject]@{{ applied = $applied; servers = ($servers -join ', ') }} | ConvertTo-Json -Compress
 """
-    data = _ps_json(script, timeout=90)
+    data = _ps_json(script, timeout=90, args={"servers": ",".join(servers)})
     return {
         "ok": True,
         "applied": _parse_applied(data),

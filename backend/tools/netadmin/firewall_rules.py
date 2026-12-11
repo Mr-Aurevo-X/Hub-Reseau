@@ -10,6 +10,8 @@ import json
 import subprocess
 from typing import Any
 
+from ps_args import ps_env, ps_var
+
 
 def is_admin() -> bool:
     try:
@@ -122,11 +124,10 @@ def set_rule_enabled(name: str, enabled: bool) -> dict:
         name = (name or "").strip()
         if not name or any(c in name for c in ';|&<>`"'):
             return {"ok": False, "error": "Nom invalide"}
-        safe = name.replace("'", "''")
         en = "$true" if enabled else "$false"
         script = (
             f"$ErrorActionPreference='Stop'; "
-            f"try {{ Set-NetFirewallRule -Name '{safe}' -Enabled {en}; 'OK' }} "
+            f"try {{ Set-NetFirewallRule -Name {ps_var('rule')} -Enabled {en}; 'OK' }} "
             f"catch {{ $_.Exception.Message }}"
         )
         proc = subprocess.run(
@@ -137,6 +138,7 @@ def set_rule_enabled(name: str, enabled: bool) -> dict:
             errors="replace",
             timeout=60,
             creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
+            env=ps_env({"rule": name}),
         )
         out = (proc.stdout or "").strip()
         if out != "OK":

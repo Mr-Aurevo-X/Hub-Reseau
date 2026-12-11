@@ -54,12 +54,14 @@ def set_startup(enabled: bool = True) -> dict[str, Any]:
             args = f'"{host_py}" --minimized'
             work = app_dir()
         # Use PowerShell to create shortcut
+        from ps_args import ps_env, ps_var
+
         ps = f"""
 $ws = New-Object -ComObject WScript.Shell
-$s = $ws.CreateShortcut('{str(lnk).replace("'", "''")}')
-$s.TargetPath = '{str(target).replace("'", "''")}'
-$s.Arguments = '{args.replace("'", "''")}'
-$s.WorkingDirectory = '{str(work).replace("'", "''")}'
+$s = $ws.CreateShortcut({ps_var("lnk")})
+$s.TargetPath = {ps_var("target")}
+$s.Arguments = {ps_var("args")}
+$s.WorkingDirectory = {ps_var("work")}
 $s.Description = 'Traffic'
 $s.Save()
 """
@@ -70,6 +72,7 @@ $s.Save()
             capture_output=True,
             timeout=15,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            env=ps_env({"lnk": str(lnk), "target": str(target), "args": args, "work": str(work)}),
         )
         return {"ok": lnk.is_file(), "enabled": lnk.is_file(), "path": str(lnk)}
     except Exception as exc:
