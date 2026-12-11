@@ -1,9 +1,7 @@
-"""Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 
-SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
-
-Local suite version for HWND titles, allowlisted support URLs,
+"""Local suite version for HWND titles, allowlisted support URLs,
 and a read-only GitHub Latest check (notification + browser link, no download).
 """
 from __future__ import annotations
