@@ -8,15 +8,24 @@ See the LICENSE file for the full terms.
 Third-party components
 ----------------------
 
-- Outfit and JetBrains Mono fonts (ui/fonts/): SIL Open Font License 1.1.
-- Windows builds bundle Python (PSF-2.0), pywebview (BSD-3-Clause) and its
-  dependencies (bottle: MIT, proxy_tools: BSD, pythonnet and clr_loader: MIT,
-  cffi: MIT, pycparser: BSD-3-Clause), psutil (BSD-3-Clause), pywin32 (PSF-2.0)
-  and the PyInstaller bootloader (GPL-2.0 with bootloader exception).
-- Optional features use, when present in the build: scapy (GPL-2.0-only,
-  packet capture), maxminddb (Apache-2.0, GeoIP lookup), pystray (LGPL-3.0)
-  and Pillow (MIT-CMU) for the tray icon, nvidia-ml-py / pynvml (BSD-3-Clause).
-- Other Python packages present in the build environment may also be bundled;
-  each remains under its own upstream license.
-- Microsoft Edge WebView2 Runtime is not bundled; it is provided by Windows.
-- Npcap is not bundled; optional packet capture uses it if the user installs it from https://npcap.com/.
+Fonts (ui/fonts/): Outfit and JetBrains Mono, SIL Open Font License 1.1.
+
+The Windows build (Launch-Hub-Reseau.exe) bundles, each under its own license:
+
+- Python runtime: PSF-2.0
+- pywebview: BSD-3-Clause, with bottle (MIT) and proxy_tools (MIT)
+- pythonnet (MIT), clr_loader (MIT), cffi (MIT-0), pycparser (BSD-3-Clause)
+- psutil: BSD-3-Clause
+- pystray: LGPL-3.0 (tray icon), with Pillow (MIT-CMU) and six (MIT)
+- maxminddb: Apache-2.0 (optional GeoIP lookup with a user-supplied GeoLite2 database)
+- nvidia-ml-py (pynvml): BSD-3-Clause
+- pyperclip: BSD-3-Clause
+- pywin32: PSF-2.0
+- packaging: Apache-2.0 OR BSD-2-Clause; typing_extensions: PSF-2.0
+- PyInstaller bootloader: GPL-2.0-or-later with the PyInstaller bootloader exception
+
+Not bundled:
+
+- Microsoft Edge WebView2 Runtime: provided by Windows.
+- Npcap and scapy: the optional packet capture needs them and is not available in the Windows
+  build. Npcap is available from https://npcap.com/.
