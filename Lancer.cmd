@@ -9,18 +9,25 @@ if not exist "host.py" (
   pause
   exit /b 1
 )
-where python >nul 2>&1
-if errorlevel 1 (
-  echo [PC Command] Python introuvable dans le PATH.
-  pause
-  exit /b 1
+set "PY=python"
+set "PYW=pythonw"
+if exist ".venv\Scripts\python.exe" (
+  set "PY=.venv\Scripts\python.exe"
+  set "PYW=.venv\Scripts\pythonw.exe"
+) else (
+  where python >nul 2>&1
+  if errorlevel 1 (
+    echo [PC Command] Python introuvable dans le PATH.
+    pause
+    exit /b 1
+  )
 )
-REM Prefer pythonw (no console). On failure, re-run with python to show the error.
-pythonw host.py %*
+REM Prefer .venv, then pythonw (no console). On failure, re-run with python to show the error.
+"%PYW%" host.py %*
 if errorlevel 1 (
   echo.
   echo [PC Command] Echec - relance avec console pour voir l'erreur:
-  python host.py %*
+  "%PY%" host.py %*
   echo.
   pause
   exit /b 1
