@@ -39,7 +39,7 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 ### Local only
 
 - The dashboard reads live metrics from a small server bound to `127.0.0.1` (this PC only). It needs a random key created at each start, so other programs and web pages cannot read it.
-- The interface is shown by Microsoft Edge WebView2 in private mode: cookies and site storage are not kept between runs.
+- The interface is shown by Microsoft Edge WebView2 in private mode: cookies and site storage are not kept between runs. Its working folder is a temporary folder under `%TEMP%`, removed when the app closes; the app itself also unpacks to `%TEMP%\_MEI…` while it runs.
 
 ## What is stored on your PC
 
