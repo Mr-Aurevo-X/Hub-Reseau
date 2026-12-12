@@ -7,4 +7,4 @@ La version Windows embarque des composants tiers, chacun sous sa propre licence 
 
 Les textes complets des licences sont dans THIRD_PARTY_NOTICES.md, fourni avec l’app et dans le dépôt source.
 
-Non inclus : le runtime Microsoft Edge WebView2 (fourni par Windows), Npcap et scapy (capture de paquets optionnelle, à installer toi-même).
+Non inclus : le runtime Microsoft Edge WebView2 (fourni par Windows).

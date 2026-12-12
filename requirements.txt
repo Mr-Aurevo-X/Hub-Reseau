@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mr-Aurevo-X
 # Runtime dependencies bundled in the Windows build (scripts/build.ps1 installs exactly these
-# into .venv). scapy is intentionally NOT listed: optional PCAP capture only, GPL-2.0-only.
+# into .venv).
 pywebview==5.4
 psutil==6.1.1
 # Traffic tray icon (pystray: LGPL-3.0)

@@ -138,8 +138,6 @@ def main() -> int:
         "Not bundled, installed separately or provided by Windows:",
         "",
         "- **Microsoft Edge WebView2 Runtime**, provided by Windows (Microsoft terms).",
-        "- **Npcap** and **scapy** (GPL-2.0-only): the optional packet capture in Traffic imports",
-        "  scapy only if you installed it yourself. Neither is included in this app.",
         "",
         "## Python runtime",
         "",

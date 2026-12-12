@@ -38,7 +38,7 @@ sha256sum Hub-Reseau-Setup-2.1.0.exe
 
 The binaries are not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher: choose "More info" › "Run anyway", or build the app from source. The app needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11 normally include; the installer fetches it if it is missing.
 
-Requirements: Windows 10 or 11, 64-bit. The app runs as administrator, because most network tools need it. The optional short packet captures in Traffic need Npcap and scapy, which are not included: they only work when you run the app from source with both installed.
+Requirements: Windows 10 or 11, 64-bit. The app runs as administrator, because most network tools need it.
 
 ## Privacy
 

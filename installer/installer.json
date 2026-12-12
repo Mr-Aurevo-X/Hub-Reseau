@@ -22,6 +22,5 @@
     "webview2": false
   },
   "webview2Bootstrapper": "",
-  "customIss": "installer/hub-reseau.iss",
   "closeRunningApp": true
 }

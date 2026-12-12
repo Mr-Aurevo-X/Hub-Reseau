@@ -82,10 +82,6 @@ export async function mount(root) {
             <input type="text" id="rwRepLookup" placeholder="${esc(t("rwRepPh"))}" autocomplete="off" />
           </div>
           <button type="button" class="btn" id="rwRepBtn">${esc(t("rwRepBtn"))}</button>
-          <div class="search-wrap" style="max-width:180px">
-            <input type="text" id="rwPcapIp" placeholder="${esc(t("rwPcapPh"))}" autocomplete="off" />
-          </div>
-          <button type="button" class="btn" id="rwPcapBtn">${esc(t("rwPcapBtn"))}</button>
           <span class="meta" id="rwToolMeta" style="min-width:120px"></span>
         </div>
       </div>
@@ -156,7 +152,6 @@ export async function mount(root) {
           `<button type="button" class="action-btn danger" data-action="kill" data-pid="${esc(String(f.pid || 0))}" ${!f.pid ? "disabled" : ""}>${esc(t("rwKill"))}</button>` +
           `<button type="button" class="action-btn" data-action="block" data-raddr="${esc(f.raddr || "")}" ${!f.raddr ? "disabled" : ""}>${esc(t("rwBlock"))}</button>` +
           `<button type="button" class="action-btn" data-action="rep" data-ip="${esc(ip)}" data-raddr="${esc(f.raddr || "")}">${esc(t("rwRepShort"))}</button>` +
-          `<button type="button" class="action-btn" data-action="pcap" data-ip="${esc(ip)}" ${!ip ? "disabled" : ""}>${esc(t("rwPcapShort"))}</button>` +
           `<button type="button" class="action-btn" data-action="folder" data-pid="${esc(String(f.pid || 0))}" data-path="${esc(f.path || "")}">${esc(t("rwFolder"))}</button>` +
           `</td>`;
         frag.appendChild(tr);
@@ -223,22 +218,6 @@ export async function mount(root) {
             r?.ok === false ? "error" : "ok"
           );
         } catch (err) {
-          setStatus(t("commonError", { err: String(err) }), "error");
-        }
-      } else if (act === "pcap") {
-        const ip = btn.dataset.ip || "";
-        if (!ip || !api.capture_for_ip) return;
-        if (!(await askConfirm(t("rwPcapConfirm", { ip }), t("rwPcapTitle")))) return;
-        skel.hidden = false;
-        skel.innerHTML = skelRows(3);
-        setStatus(t("rwPcapBtn"));
-        try {
-          const r = await api.capture_for_ip(ip, 8);
-          skel.hidden = true;
-          if (r?.ok) setStatus(t("rwPcapOk", { path: r.path || "ok" }), "ok");
-          else setStatus(t("commonError", { err: r?.error || "?" }), "error");
-        } catch (err) {
-          skel.hidden = true;
           setStatus(t("commonError", { err: String(err) }), "error");
         }
       } else if (act === "folder") {
@@ -328,20 +307,6 @@ export async function mount(root) {
           r?.ok !== false ? `${target}: ${r?.verdict || "?"}` : r?.error || t("commonError", { err: "?" }),
           r?.ok === false ? "error" : "ok"
         );
-      } catch (err) {
-        setStatus(t("commonError", { err: String(err) }), "error");
-      }
-    });
-
-    body.querySelector("#rwPcapBtn").addEventListener("click", async () => {
-      const ip = (body.querySelector("#rwPcapIp").value || "").trim();
-      if (!ip || !api?.capture_for_ip) return;
-      if (!(await askConfirm(t("rwPcapConfirm", { ip }), t("rwPcapTitle")))) return;
-      setStatus(t("rwPcapBtn"));
-      try {
-        const r = await api.capture_for_ip(ip, 8);
-        if (r?.ok) setStatus(t("rwPcapOk", { path: r.path || "ok" }), "ok");
-        else setStatus(t("commonError", { err: r?.error || "?" }), "error");
       } catch (err) {
         setStatus(t("commonError", { err: String(err) }), "error");
       }
@@ -692,13 +657,12 @@ export async function mount(root) {
       scroll.innerHTML = skelRows(6);
       setStatus(t("rwRulesLoading"));
       try {
-        const [rulesRes, blRes, trustRes, repRes, geoRes, capRes, stRes, alertSet] = await Promise.all([
+        const [rulesRes, blRes, trustRes, repRes, geoRes, stRes, alertSet] = await Promise.all([
           api.get_rules(),
           api.get_blocklist?.().catch(() => ({ items: [] })),
           api.list_trust?.().catch(() => ({ entries: [] })),
           api.get_reputation_settings?.().catch(() => ({})),
           api.geo_status?.().catch(() => ({})),
-          api.capture_status?.().catch(() => ({})),
           api.get_startup?.().catch(() => ({})),
           api.get_alert_settings?.().catch(() => ({})),
         ]);
@@ -754,7 +718,6 @@ export async function mount(root) {
               <label class="meta">${esc(t("rwAbuseKey"))}<br/><input type="password" id="abuseKey" autocomplete="off" /></label>
               <button type="button" class="btn" id="rwSaveRep" style="margin-top:8px">${esc(t("rwSaveRep"))}</button>
               <p class="meta" id="geoHint">${esc(geoRes?.available ? t("rwGeoOk") : geoRes?.hint || t("rwGeoMissing"))}</p>
-              <p class="meta" id="capHint">${esc(capRes?.npcap ? t("rwNpcapOk") + (capRes.scapy ? t("rwNpcapScapy") : t("rwNpcapScapyHint")) : t("rwNpcapMissing"))}</p>
             </div>
             <div class="card" style="align-items:stretch">
               <span class="label">${esc(t("rwStartup"))}</span>

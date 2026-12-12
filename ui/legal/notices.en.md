@@ -7,4 +7,4 @@ The Windows build bundles third-party components, each under its own license: th
 
 The full license texts are in THIRD_PARTY_NOTICES.md, shipped with the app and in the source repository.
 
-Not included: the Microsoft Edge WebView2 Runtime (provided by Windows), Npcap and scapy (optional packet capture, installed by you).
+Not included: the Microsoft Edge WebView2 Runtime (provided by Windows).

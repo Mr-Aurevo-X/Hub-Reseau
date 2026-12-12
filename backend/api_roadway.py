@@ -25,7 +25,6 @@ if str(_HOST_DIR) not in sys.path:
     sys.path.insert(0, str(_HOST_DIR))
 
 from tools.roadway import actions as mod_actions  # noqa: E402
-from tools.roadway import capture as mod_capture  # noqa: E402
 from tools.roadway import dns_watch as mod_dns  # noqa: E402
 from tools.roadway import geoip as mod_geo  # noqa: E402
 from tools.roadway import net_rates as mod_rates  # noqa: E402
@@ -500,12 +499,6 @@ class RoadwayApi:
     def refresh_dns(self) -> dict:
         items = mod_dns.refresh_cache()
         return {"ok": True, "items": items[:60], "count": len(items)}
-
-    def capture_status(self) -> dict:
-        return mod_capture.status()
-
-    def capture_for_ip(self, ip: str = "", seconds: float = 10.0) -> dict:
-        return mod_capture.capture_for_ip(ip, seconds)
 
     def get_startup(self) -> dict:
         return {"ok": True, "enabled": tray_util.is_startup_enabled()}
