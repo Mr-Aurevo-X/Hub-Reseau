@@ -40,8 +40,9 @@ Not bundled, installed separately or provided by Windows:
 
 ## Python runtime
 
-Includes the notices for the libraries built into the Windows build of Python
-(bzip2, libffi, OpenSSL, xz, zlib, expat, mpdecimal, Microsoft Visual C++ runtime).
+The license file shipped with Python, including the notices for the libraries
+built into its Windows build (such as OpenSSL, libffi and bzip2) and for the
+Microsoft Visual C++ runtime it uses.
 
 ```text
 A. HISTORY OF THE SOFTWARE
