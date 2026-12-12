@@ -115,7 +115,7 @@ export async function mount(root) {
       try {
         const prep = await api.prepare_get_key(profile);
         if (!prep?.ok || !prep.token) {
-          setStatus(t("naPrepError", { err: prep?.error || "refus" }), "error");
+          setStatus(t("naPrepError", { err: prep?.error || "?" }), "error");
           return;
         }
         const res = await api.get_key(profile, prep.token);

@@ -10,8 +10,8 @@
   const DEFAULT_ACCENT = "#e03545";
   const DEFAULT_THEME = "dark";
   const PRIVACY = {
-    fr: "100 % local-first. Seule connexion hors machine : vérif. version GitHub (si activée dans À propos). Sinon zéro réseau hors actions explicites des modules.",
-    en: "100% local-first. Only outbound connection: optional GitHub version check (About). Otherwise no network except explicit module actions.",
+    fr: "100 % local, pas de télémétrie. Connexions automatiques : la vérif. de version GitHub (désactivable dans À propos) et, si tu les actives, les vérifs de réputation de Traffic. Le reste seulement quand tu le demandes.",
+    en: "100% local, no telemetry. Automatic connections: the GitHub version check (turn it off in About) and, if you turn them on, Traffic reputation lookups. Everything else only when you ask.",
   };
 
   function normalizeAccent(value) {

@@ -528,7 +528,7 @@ async function waitPywebviewReady(timeoutMs = 8000) {
 function showBootError(err) {
   const root = document.getElementById("hubView");
   if (!root) return;
-  const msg = String((err && err.message) || err || "Erreur inconnue")
+  const msg = String((err && err.message) || err || t("commonUnknownError"))
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;");
   root.innerHTML =

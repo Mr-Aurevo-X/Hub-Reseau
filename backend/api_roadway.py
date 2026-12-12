@@ -113,7 +113,7 @@ class RoadwayApi:
         self._confirm = ConfirmGate(ttl_seconds=90.0)
         self._collector = TrafficCollector()
         self._heuristics = HeuristicsEngine()
-        self._alerts = AlertStore()
+        self._alerts = AlertStore(language=resolve_suite_language)
         self._trust = TrustStore()
         self._reputation = ReputationService()
         self._tray: tray_util.TrayController | None = None

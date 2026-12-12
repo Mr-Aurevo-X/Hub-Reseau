@@ -420,6 +420,66 @@ const DICT = {
     rwThrPorts: "Ports communs (csv)",
     rwDnsLoading: "Chargement DNS…",
     rwAbuseKey: "AbuseIPDB key",
+    commonUnknownError: "Erreur inconnue",
+    ariaHubNav: "Navigation du hub",
+    ariaGithubRepo: "Dépôt GitHub",
+    beTokenInvalid: "Jeton de confirmation invalide ou expire",
+    beConfirmExpired: "Confirmation requise ou expirée",
+    beConfirmRequired: "Confirmation requise",
+    beProfileInvalid: "Profil invalide",
+    bePortInvalid: "Port invalide (1–65535)",
+    bePathEmpty: "Chemin vide",
+    bePathNetwork: "Chemin réseau refusé",
+    beFolderMissing: "Dossier introuvable",
+    beAdminRequired: "Administrateur requis",
+    beIpconfigFailed: "ipconfig a échoué",
+    beTimeout: "Délai dépassé",
+    beAddressEmpty: "adresse vide",
+    beIpInvalidX: "IP invalide: {1}",
+    beIpInvalid: "IP invalide",
+    bePresetUnknown: "preset inconnu: {1}",
+    beNameInvalid: "Nom invalide",
+    beHostsProfileNameRule: "Nom de profil invalide (lettres, chiffres, . _ - espace, max 64).",
+    beHostsProfileName: "Nom de profil invalide",
+    beProfileMissing: "Profil introuvable",
+    beHostsReadDenied: "Access denied — lancez NetAdmin en administrateur pour lire le hosts.",
+    beHostsWriteDenied: "Access denied — l'écriture du hosts nécessite des droits administrateur.",
+    beHostsLineMissing: "Ligne {1}: adresse et domaine requis",
+    beHostsLineIp: "Ligne {1}: adresse IP invalide",
+    beDomainInvalid: "domaine invalide",
+    beHostnameInvalid: "Hostname invalide",
+    beHostRequired: "Hôte requis",
+    beHostTooLong: "Hôte trop long",
+    beHostInvalid: "Hôte invalide",
+    beProcessMissing: "Processus introuvable",
+    bePidProtected: "PID protégé",
+    bePidInvalid: "PID invalide",
+    beProcessProtected: "Processus protégé: {1}",
+    beAlreadyEnded: "Déjà terminé",
+    beAdminOften: "Droits administrateur souvent requis",
+    beRuleEmpty: "rule vide",
+    beTargetEmpty: "cible vide",
+    beLookupsOff: "Lookups externes désactivés",
+    bePathOrName: "path ou name requis",
+    beQuestionMissing: "question introuvable",
+    beActionInvalid: "action invalide (trust|ignore|propose_block)",
+    beActionUnknown: "action inconnue: {1}",
+    beHubUnknown: "hub inconnu: {1}",
+    beUnsupported: "non pris en charge",
+    beMetricsOffline: "métriques hors ligne",
+    bePsutilMissing: "psutil manquant",
+    beGeoHint: "Placez GeoLite2-Country.mmdb dans le dossier données Traffic (%LOCALAPPDATA%\\Mr-Aurevo-X\\RoadWay-X\\)",
+    beRarePort: "Port sortant rare {1} → {2}",
+    beSpike: "Pic débit {1} (moy {2})",
+    beFanout: "{1} destinations distinctes / 30s",
+    beListener: "Listener sensible :{1} ({2})",
+    beBlocklistHost: "Blocklist host « {1} » → {2}",
+    beBlocklist: "Blocklist « {1} » → {2}",
+    beLooseExe: "Exécutable hors système: {1}",
+    beForeign: "Sortie vers {1} ({2})",
+    beNewProcess: "Nouveau processus réseau: {1}",
+    beRemoteHost: "Hôte distant {1}",
+    beDnsBlocklist: "DNS « {1} » → {2}",
   },
   en: {
     langSwitchAria: "Language",
@@ -832,6 +892,66 @@ const DICT = {
     rwThrPorts: "Common ports (csv)",
     rwDnsLoading: "Loading DNS…",
     rwAbuseKey: "AbuseIPDB key",
+    commonUnknownError: "Unknown error",
+    ariaHubNav: "Hub navigation",
+    ariaGithubRepo: "GitHub repository",
+    beTokenInvalid: "Confirmation token invalid or expired",
+    beConfirmExpired: "Confirmation required or expired",
+    beConfirmRequired: "Confirmation required",
+    beProfileInvalid: "Invalid profile",
+    bePortInvalid: "Invalid port (1–65535)",
+    bePathEmpty: "Empty path",
+    bePathNetwork: "Network path refused",
+    beFolderMissing: "Folder not found",
+    beAdminRequired: "Administrator rights required",
+    beIpconfigFailed: "ipconfig failed",
+    beTimeout: "Timed out",
+    beAddressEmpty: "empty address",
+    beIpInvalidX: "Invalid IP: {1}",
+    beIpInvalid: "Invalid IP",
+    bePresetUnknown: "unknown preset: {1}",
+    beNameInvalid: "Invalid name",
+    beHostsProfileNameRule: "Invalid profile name (letters, digits, . _ - space, max 64).",
+    beHostsProfileName: "Invalid profile name",
+    beProfileMissing: "Profile not found",
+    beHostsReadDenied: "Access denied — run the app as administrator to read the hosts file.",
+    beHostsWriteDenied: "Access denied — writing the hosts file needs administrator rights.",
+    beHostsLineMissing: "Line {1}: address and domain required",
+    beHostsLineIp: "Line {1}: invalid IP address",
+    beDomainInvalid: "invalid domain",
+    beHostnameInvalid: "Invalid host name",
+    beHostRequired: "Host required",
+    beHostTooLong: "Host name too long",
+    beHostInvalid: "Invalid host",
+    beProcessMissing: "Process not found",
+    bePidProtected: "Protected PID",
+    bePidInvalid: "Invalid PID",
+    beProcessProtected: "Protected process: {1}",
+    beAlreadyEnded: "Already ended",
+    beAdminOften: "Administrator rights are often required",
+    beRuleEmpty: "empty rule",
+    beTargetEmpty: "empty target",
+    beLookupsOff: "External lookups are turned off",
+    bePathOrName: "path or name required",
+    beQuestionMissing: "question not found",
+    beActionInvalid: "invalid action (trust|ignore|propose_block)",
+    beActionUnknown: "unknown action: {1}",
+    beHubUnknown: "unknown hub: {1}",
+    beUnsupported: "unsupported",
+    beMetricsOffline: "metrics offline",
+    bePsutilMissing: "psutil missing",
+    beGeoHint: "Put GeoLite2-Country.mmdb in the Traffic data folder (%LOCALAPPDATA%\\Mr-Aurevo-X\\RoadWay-X\\)",
+    beRarePort: "Rare outbound port {1} → {2}",
+    beSpike: "Bandwidth spike {1} (avg {2})",
+    beFanout: "{1} distinct destinations / 30 s",
+    beListener: "Sensitive listener :{1} ({2})",
+    beBlocklistHost: "Blocklist host “{1}” → {2}",
+    beBlocklist: "Blocklist “{1}” → {2}",
+    beLooseExe: "Executable outside system folders: {1}",
+    beForeign: "Outbound to {1} ({2})",
+    beNewProcess: "New network process: {1}",
+    beRemoteHost: "Remote host {1}",
+    beDnsBlocklist: "DNS “{1}” → {2}",
   },
 };
 
@@ -855,12 +975,45 @@ export function t(key, vars) {
   let s = p[key];
   if (s == null) s = DICT.fr[key];
   if (s == null) return key;
+  if (vars && typeof vars.err === "string") vars = { ...vars, err: trBackend(vars.err) };
   if (vars && typeof vars === "object") {
     for (const [k, v] of Object.entries(vars)) {
       s = String(s).split(`{${k}}`).join(String(v));
     }
   }
   return s;
+}
+
+let backendMatchers = null;
+
+function matchersForBackend() {
+  if (backendMatchers) return backendMatchers;
+  backendMatchers = [];
+  for (const key of Object.keys(DICT.fr)) {
+    if (!/^be[A-Z]/.test(key)) continue;
+    for (const text of [DICT.fr[key], DICT.en[key]]) {
+      const body = String(text)
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/\\\{(\d)\\\}/g, "(.+?)");
+      backendMatchers.push([key, new RegExp(`^${body}$`)]);
+    }
+  }
+  return backendMatchers;
+}
+
+/** The backend answers in French (or English for a few technical messages): show it in the current language. */
+export function trBackend(message) {
+  if (typeof message !== "string" || !message) return message;
+  for (const [key, rx] of matchersForBackend()) {
+    const m = rx.exec(message);
+    if (!m) continue;
+    const vars = {};
+    m.slice(1).forEach((v, i) => {
+      vars[i + 1] = v;
+    });
+    return t(key, vars);
+  }
+  return message;
 }
 
 export function applyDom(root) {
@@ -954,5 +1107,5 @@ export function pathHintFor(entry) {
 export { DICT };
 
 if (typeof window !== "undefined") {
-  window.HubI18n = { t, getLang, setLang, locale, applyDom, onLangChange, legalFile, DICT };
+  window.HubI18n = { t, trBackend, getLang, setLang, locale, applyDom, onLangChange, legalFile, DICT };
 }

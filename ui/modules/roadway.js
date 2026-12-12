@@ -8,7 +8,7 @@
  * Segments: Trafic | À trancher | Alertes | Règles | DNS
  * ConfirmGate on kill / block / startup. Skeletons on heavy ops.
  */
-import { t, locale, getLang } from "../i18n.js";
+import { t, trBackend, locale, getLang } from "../i18n.js";
 import { mountModuleShell, waitNs, esc } from "./_in_hub.js";
 
 function skelRows(n = 5) {
@@ -401,7 +401,7 @@ export async function mount(root) {
               <span class="meta" style="min-width:72px;font-weight:600">${esc(q.kind || "")}</span>
               <div style="flex:1;min-width:180px">
                 <div style="font-weight:600">${esc(q.name || q.hostname || q.remote || "?")}</div>
-                <div class="meta wrap">${esc(q.detail || "")}</div>
+                <div class="meta wrap">${esc(trBackend(q.detail || ""))}</div>
                 <div class="meta wrap">${esc(q.path || "")}</div>
                 ${repLine ? `<div class="meta">${repLine}</div>` : ""}
               </div>
@@ -581,7 +581,7 @@ export async function mount(root) {
             `<td class="meta">${esc(ts)}</td>` +
             `<td style="color:${col};font-weight:600">${esc(a.severity || "")}</td>` +
             `<td>${esc(a.rule || "")}</td>` +
-            `<td class="wrap">${esc(a.detail || "")}</td>` +
+            `<td class="wrap">${esc(trBackend(a.detail || ""))}</td>` +
             `<td title="${esc(a.path || "")}">${esc(a.pid ? String(a.pid) : "")} ${esc(a.name || "")}</td>` +
             `<td style="white-space:nowrap">` +
             `<button type="button" class="action-btn" data-act="folder" data-pid="${esc(String(a.pid || 0))}" data-path="${esc(a.path || "")}">${esc(t("rwFolder"))}</button>` +
@@ -717,7 +717,7 @@ export async function mount(root) {
               <label class="meta" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="chkRep" ${repRes?.enabled ? "checked" : ""} /> ${esc(t("rwRepLookups"))}</label>
               <label class="meta">${esc(t("rwAbuseKey"))}<br/><input type="password" id="abuseKey" autocomplete="off" /></label>
               <button type="button" class="btn" id="rwSaveRep" style="margin-top:8px">${esc(t("rwSaveRep"))}</button>
-              <p class="meta" id="geoHint">${esc(geoRes?.available ? t("rwGeoOk") : geoRes?.hint || t("rwGeoMissing"))}</p>
+              <p class="meta" id="geoHint">${esc(geoRes?.available ? t("rwGeoOk") : trBackend(geoRes?.hint) || t("rwGeoMissing"))}</p>
             </div>
             <div class="card" style="align-items:stretch">
               <span class="label">${esc(t("rwStartup"))}</span>

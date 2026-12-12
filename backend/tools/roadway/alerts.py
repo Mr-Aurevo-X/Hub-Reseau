@@ -10,6 +10,7 @@ import subprocess
 import threading
 import time
 from collections import deque
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -25,10 +26,11 @@ def data_dir() -> Path:
 
 
 class AlertStore:
-    def __init__(self, max_items: int = 500) -> None:
+    def __init__(self, max_items: int = 500, language: Callable[[], str] | None = None) -> None:
         self._items: deque[dict[str, Any]] = deque(maxlen=max(50, max_items))
         self._muted_rules: set[str] = set()
         self._toasts_enabled = True
+        self._language = language
         self._lock = threading.Lock()
         self._load()
 
@@ -151,7 +153,12 @@ class AlertStore:
     def _toast(self, item: dict[str, Any]) -> None:
         title = "Traffic"
         sev = str(item.get("severity") or "info").upper()
-        detail = str(item.get("detail") or item.get("label_fr") or "Alerte")
+        if self._language is not None and self._language() == "en":
+            subject = " → ".join(str(x) for x in (item.get("name"), item.get("remote")) if x)
+            label = str(item.get("label_en") or "Alert")
+            detail = f"{label}: {subject}" if subject else label
+        else:
+            detail = str(item.get("detail") or item.get("label_fr") or "Alerte")
         # Process and host names end up in the detail: never paste them into the script.
         toast_args = {"title": f"{title} [{sev}]", "detail": detail[:180]}
 

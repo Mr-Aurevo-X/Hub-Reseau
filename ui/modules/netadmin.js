@@ -51,7 +51,7 @@ export async function mount(root) {
       try {
         const prep = await api.prepare_action(action, {});
         if (!prep?.ok || !prep.token) {
-          setStatus(t("naPrepError", { err: prep?.error || "refus" }), "error");
+          setStatus(t("naPrepError", { err: prep?.error || "?" }), "error");
           return;
         }
         const res =
@@ -162,7 +162,7 @@ export async function mount(root) {
       try {
         const prep = await api.prepare_action("write_hosts", { text: textarea.value });
         if (!prep?.ok || !prep.token) {
-          setStatus(t("naPrepError", { err: prep?.error || "refus" }), "error");
+          setStatus(t("naPrepError", { err: prep?.error || "?" }), "error");
           return;
         }
         const res = await api.write_hosts(textarea.value, prep.token);
@@ -180,7 +180,7 @@ export async function mount(root) {
       try {
         const prep = await api.prepare_action("flush_dns", {});
         if (!prep?.ok || !prep.token) {
-          setStatus(t("naPrepError", { err: prep?.error || "refus" }), "error");
+          setStatus(t("naPrepError", { err: prep?.error || "?" }), "error");
           return;
         }
         const res = await api.flush_dns(prep.token);
@@ -493,12 +493,12 @@ export async function mount(root) {
         const payload = { preset_id: id };
         const prep = await api.prepare_action("set_dns_preset", payload);
         if (!prep?.ok || !prep.token) {
-          setStatus(t("naDnsGateError", { err: prep?.error || "refus" }), "error");
+          setStatus(t("naDnsGateError", { err: prep?.error || "?" }), "error");
           return;
         }
         const res = await api.set_dns_preset(id, prep.token);
         if (res?.ok) {
-          setStatus(res.message || t("naDnsApplied", { name }), "ok");
+          setStatus(t("naDnsApplied", { name }), "ok");
           await loadCurrent();
         } else {
           setStatus(t("commonError", { err: res?.error || "?" }), "error");
@@ -538,12 +538,12 @@ export async function mount(root) {
         const payload = { primary, secondary };
         const prep = await api.prepare_action("set_dns_custom", payload);
         if (!prep?.ok || !prep.token) {
-          setStatus(t("naDnsGateError", { err: prep?.error || "refus" }), "error");
+          setStatus(t("naDnsGateError", { err: prep?.error || "?" }), "error");
           return;
         }
         const res = await api.set_dns_custom(primary, secondary, prep.token);
         if (res?.ok) {
-          setStatus(res.message || t("naDnsCustomApplied", { label }), "ok");
+          setStatus(t("naDnsCustomApplied", { label }), "ok");
           await loadCurrent();
         } else {
           setStatus(t("commonError", { err: res?.error || "?" }), "error");
