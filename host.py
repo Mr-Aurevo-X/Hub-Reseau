@@ -23,6 +23,7 @@ for _p in (_HUB_ROOT, _BACKEND):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import admin_folders  # noqa: E402
 from backend.bridge import HUB_TITLE, Api  # noqa: E402
 from js_api_guard import install_bridge_guard  # noqa: E402
 from security import drop_webview2_overrides  # noqa: E402
@@ -47,22 +48,31 @@ def ui_dir() -> Path:
     return app_dir() / "ui"
 
 
-def webview_data_dir() -> Path:
-    """WebView2 data folder (private mode: pywebview empties it when the window closes).
+def webview_data_dir(elevated: bool) -> Path:
+    """WebView2 profile folder, chosen by the real elevation of this process.
 
-    Elevated, installed hub: inside the install folder, which only administrators can
-    change. An admin process must not write or delete in a folder the user can change, such
-    as %TEMP% or %LOCALAPPDATA%. Dev run and non-elevated test run: per user, under
-    %LOCALAPPDATA%.
+    Elevated (the installed hub always is): %ProgramData%\\Mr-Aurevo-X\\Hub-Reseau\\
+    WebView2\\<user SID>, in folders only administrators control (admin_folders).
+    WebView2 de-elevates its own processes, so it cannot write in Program Files.
+    Not elevated (dev run, test run): %LOCALAPPDATA%\\Mr-Aurevo-X\\Hub-Reseau\\WebView2.
+    Never the program folder, never %TEMP%. Raises admin_folders.FolderError when the
+    folder cannot be used safely.
     """
-    if getattr(sys, "frozen", False) and is_admin():
-        return app_dir() / "WebView2"
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    return Path(local) / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
+    if elevated:
+        return admin_folders.elevated_profile_dir()
+    return admin_folders.user_profile_dir()
+
+
+def _startup_error(text: str) -> None:
+    # The exe has no console: show why it stops.
+    try:
+        ctypes.windll.user32.MessageBoxW(None, text, HUB_TITLE, 0x10)
+    except (AttributeError, OSError):
+        pass
 
 
 def remove_webview_data_dir(data_dir: Path) -> None:
-    """Delete the WebView2 folder after the window closed (private mode keeps nothing)."""
+    """Delete the WebView2 folder after the window closed (not elevated only)."""
     for _ in range(10):
         shutil.rmtree(data_dir, ignore_errors=True)
         if not data_dir.exists():
@@ -154,13 +164,20 @@ def main() -> None:
     # The folder goes through the WebView2 API: an elevated host ignores the WEBVIEW2_*
     # variables, and a non-elevated one would let WEBVIEW2_USER_DATA_FOLDER win over it.
     os.environ.pop("WEBVIEW2_USER_DATA_FOLDER", None)
-    data_dir = webview_data_dir()
-    install_webview2_environment()
-    # Private mode: nothing is kept between runs; the folder is deleted when the window closes.
+    elevated = is_admin()
+    try:
+        data_dir = webview_data_dir(elevated)
+    except admin_folders.FolderError as exc:
+        _startup_error(f"Dossier de données WebView2 refusé.\nWebView2 data folder refused.\n\n{exc}")
+        raise SystemExit(1) from None
+    install_webview2_environment(elevated)
+    # Private mode: cookies, cache and site storage are not kept. Not elevated, the folder
+    # is deleted when the window closes; elevated, the admin process never deletes in it.
     try:
         webview.start(private_mode=True, storage_path=str(data_dir))
     finally:
-        remove_webview_data_dir(data_dir)
+        if not elevated:
+            remove_webview_data_dir(data_dir)
 
 
 if __name__ == "__main__":

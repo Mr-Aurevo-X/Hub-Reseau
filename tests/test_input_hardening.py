@@ -116,36 +116,43 @@ def test_elevated_hub_ignores_webview2_environment_overrides():
     assert "WEBVIEW2_BROWSER_EXECUTABLE_FOLDER" in WEBVIEW2_ENV_OVERRIDES
 
 
-def test_webview2_data_folder_is_never_user_writable_for_the_elevated_hub(monkeypatch, tmp_path):
+def test_webview2_profile_folder_follows_the_real_elevation(monkeypatch, tmp_path):
+    import admin_folders
     import host
 
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "Local"))
-    monkeypatch.setattr(host, "is_admin", lambda: True)
-    monkeypatch.setattr(sys, "frozen", True, raising=False)
-    monkeypatch.setattr(sys, "executable", r"C:\Program Files\Hub-Reseau\Launch-Hub-Reseau.exe")
-    assert host.webview_data_dir() == Path(r"C:\Program Files\Hub-Reseau\WebView2")
-
-    monkeypatch.setattr(host, "is_admin", lambda: False)
-    assert host.webview_data_dir() == tmp_path / "Local" / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
+    protected = tmp_path / "ProgramData" / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2" / "S-1-5-21-1"
+    monkeypatch.setattr(admin_folders, "elevated_profile_dir", lambda: protected)
+    assert host.webview_data_dir(True) == protected
+    assert host.webview_data_dir(False) == tmp_path / "Local" / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
 
 
-def test_webview2_browser_is_never_de_elevated():
-    from webview2_setup import DO_NOT_DE_ELEVATE, browser_arguments
-
-    base = "--disable-features=ElasticOverscroll --allow-file-access-from-files"
-    assert browser_arguments(base) == f"{base} {DO_NOT_DE_ELEVATE}"
-    assert browser_arguments(f"{base} {DO_NOT_DE_ELEVATE}").split().count(DO_NOT_DE_ELEVATE) == 1
-    assert browser_arguments(None) == DO_NOT_DE_ELEVATE
+def test_no_webview2_folder_in_the_program_folder_and_no_de_elevate_flag():
+    root = Path(__file__).resolve().parents[1]
+    for path in [root / "host.py", *sorted((root / "backend").glob("*.py")), *sorted((root / "installer").glob("*.iss"))]:
+        text = path.read_text(encoding="utf-8-sig")
+        assert "do-not-de-elevate" not in text, path
+        assert "{app}\\WebView2" not in text, path
+        assert 'app_dir() / "WebView2"' not in text, path
 
 
 @windows_only
-def test_webview2_environment_goes_through_the_api():
+def test_webview2_environment_goes_through_the_api(monkeypatch):
     from webview.platforms import edgechromium
 
-    from webview2_setup import install_webview2_environment
+    from webview2_setup import _no_profile_cleanup, install_webview2_environment
 
-    install_webview2_environment()
-    assert getattr(edgechromium.EdgeChrome.setup_webview2_environment, "hub_webview2", False)
+    cls = edgechromium.EdgeChrome
+    original_cleanup = cls.clear_user_data
+    monkeypatch.setattr(cls, "setup_webview2_environment", cls.setup_webview2_environment)
+    monkeypatch.setattr(cls, "clear_user_data", original_cleanup)
+
+    install_webview2_environment(elevated=False)
+    assert getattr(cls.setup_webview2_environment, "hub_webview2", False)
+    assert cls.clear_user_data is original_cleanup  # not elevated: pywebview still empties it
+
+    install_webview2_environment(elevated=True)
+    assert cls.clear_user_data is _no_profile_cleanup  # elevated: the admin process never deletes there
 
 
 def test_webview2_data_folder_is_removed_after_the_window_closed(tmp_path):

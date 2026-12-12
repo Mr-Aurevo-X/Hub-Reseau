@@ -1,33 +1,33 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
+
 """WebView2 environment of the hub, set through the WebView2 API only.
 
 An elevated host ignores the WEBVIEW2_* environment variables (Microsoft Learn, "WebView2
-security"), so the data folder and the browser arguments must go through the API.
+security"), so the data folder must go through the API.
 
 pywebview 5.4 builds the environment for ``storage_path`` without any options: private mode,
 --allow-file-access-from-files and the debug port are lost, and the page stays blank. This
 module replaces ``EdgeChrome.setup_webview2_environment`` with one that passes:
 
-- the data folder (``storage_path``);
-- pywebview's own browser arguments, plus --do-not-de-elevate: when the host is elevated,
-  WebView2 otherwise restarts its browser process de-elevated, which then cannot read or
-  write the data folder that only administrators can change;
+- the data folder (``storage_path``, chosen by admin_folders);
+- pywebview's own browser arguments, through CoreWebView2EnvironmentOptions;
 - private mode, through CoreWebView2ControllerOptions.
+
+Elevated, pywebview's cleanup on close (shutil.rmtree of the profile in private mode) is
+turned off: the profile folder is writable by the user (WebView2 de-elevates its own
+processes), and an admin delete there could follow a junction swapped in during the walk.
+WebView2 runs InPrivate: cookies, cache and site storage are not kept in that folder.
 """
 
 from __future__ import annotations
 
-DO_NOT_DE_ELEVATE = "--do-not-de-elevate"
+
+def _no_profile_cleanup(self) -> None:
+    return None
 
 
-def browser_arguments(base: str | None) -> str:
-    """pywebview's browser arguments with --do-not-de-elevate added once."""
-    args = (base or "").split()
-    if DO_NOT_DE_ELEVATE not in args:
-        args.append(DO_NOT_DE_ELEVATE)
-    return " ".join(args)
-
-
-def install_webview2_environment() -> None:
+def install_webview2_environment(elevated: bool) -> None:
     """Replace pywebview's environment setup. Call before webview.start(storage_path=...).
 
     Call it after install_bridge_guard(): edgechromium copies js_bridge_call when imported.
@@ -43,7 +43,7 @@ def install_webview2_environment() -> None:
         data_dir = _state["storage_path"]
         if not data_dir:
             raise RuntimeError("WebView2 data folder missing")
-        arguments = browser_arguments(self.webview.CreationProperties.AdditionalBrowserArguments)
+        arguments = self.webview.CreationProperties.AdditionalBrowserArguments or ""
         options = CoreWebView2EnvironmentOptions(arguments, None, None, False, None)
 
         def _callback(task) -> None:
@@ -59,3 +59,5 @@ def install_webview2_environment() -> None:
 
     setup_webview2_environment.hub_webview2 = True
     edgechromium.EdgeChrome.setup_webview2_environment = setup_webview2_environment
+    if elevated:
+        edgechromium.EdgeChrome.clear_user_data = _no_profile_cleanup
