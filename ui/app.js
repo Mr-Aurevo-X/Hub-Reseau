@@ -186,6 +186,12 @@ async function setLanguage(next) {
   }
   setLang(lang, { silent: true });
   applyShellI18n();
+  // A legal text already open in About is in the previous language: close it.
+  const legalBody = document.getElementById("aboutLegalBody");
+  if (legalBody) {
+    legalBody.hidden = true;
+    legalBody.textContent = "";
+  }
   await persistLanguage(lang);
   remountingLang = true;
   try {
