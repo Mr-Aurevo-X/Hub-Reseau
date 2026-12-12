@@ -38,7 +38,8 @@ Keep the installer of a known-good version and use Windows Sandbox when you want
   links and files it opens, and the About page shows the version, the license and the source link.
   The whole interface, including errors and Traffic alerts, follows the French / English choice.
   Accented text from Windows (firewall rule names, ping replies) is no longer garbled on
-  non-English systems.
+  non-English systems. The page can no longer call private parts of the backend or methods it
+  does not use (one of them added a trusted program without confirmation).
   Removed: the packet capture (scapy, Npcap), SiteCheck (it had no interface) and launching
   other suite apps. The installer now always installs to Program Files and the app no longer
   unpacks to `%TEMP%` (folder build instead of a single exe); an older install in another

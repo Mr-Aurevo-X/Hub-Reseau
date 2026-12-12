@@ -43,6 +43,8 @@ from other sources, and the SmartScreen warning on unsigned builds.
 - The metrics server listens on `127.0.0.1` only, needs a per-session key and refuses other
   `Host` names.
 - Links opened in the browser are allowlisted in `backend/hub_update.py`.
+- The page can call only the methods listed in `tests/test_js_api_surface.py`. The bridge refuses
+  any other name, private attributes included (`backend/js_api_guard.py`).
 - The installer puts the whole app (exe, interface, Python runtime and DLLs) in
   `C:\Program Files\Hub-Reseau\`, which programs without administrator rights cannot change.
   Nothing is unpacked to `%TEMP%`. The elevated app keeps its WebView2 data in that folder
