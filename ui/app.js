@@ -464,7 +464,7 @@ function wireAboutDialog() {
   btn.addEventListener("click", async () => {
     applyShellI18n();
     const ver = document.getElementById("aboutVersion");
-    if (ver) ver.textContent = t("aboutVersion", { ver: appVersion || "?" });
+    if (ver) ver.textContent = t("aboutVersion", { ver: (appVersion || "?").replace(/^v/, "") });
     await refreshPref();
     await refreshLocalPaths();
     if (typeof dlg.showModal === "function") dlg.showModal();
