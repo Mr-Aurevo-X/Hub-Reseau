@@ -13,3 +13,5 @@ secrets.json
 *.pem
 *.key
 installer.token
+.pytest_cache/
+.ruff_cache/
