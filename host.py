@@ -22,6 +22,7 @@ for _p in (_HUB_ROOT, _BACKEND):
         sys.path.insert(0, str(_p))
 
 from backend.bridge import HUB_TITLE, Api  # noqa: E402
+from security import drop_webview2_overrides  # noqa: E402
 from window_chrome import create_tool_window  # noqa: E402
 
 DEFAULT_WIDTH = 1180
@@ -40,6 +41,17 @@ def ui_dir() -> Path:
         nested = base / "ui"
         return nested if nested.is_dir() else base
     return app_dir() / "ui"
+
+
+def webview_data_dir() -> Path | None:
+    """WebView2 data folder of the elevated, installed hub: inside the install folder.
+
+    Default is a temporary folder under %TEMP%, which programs without admin rights can
+    write to. None (default folder) for the dev run and the non-elevated test run.
+    """
+    if not getattr(sys, "frozen", False) or not is_admin():
+        return None
+    return app_dir() / "WebView2"
 
 
 def is_admin() -> bool:
@@ -106,6 +118,8 @@ def main() -> None:
         if _relaunch_as_admin():
             raise SystemExit(0)
         raise SystemExit(f"{HUB_TITLE} nécessite les droits administrateur.")
+    if is_admin():
+        drop_webview2_overrides()
     index = ui_dir() / "index.html"
     if not index.is_file():
         raise SystemExit(f"UI introuvable: {index}")
@@ -123,7 +137,9 @@ def main() -> None:
         height=DEFAULT_HEIGHT,
         background_color="#030304",
     )
-    webview.start()
+    data_dir = webview_data_dir()
+    # Private mode: nothing is kept between runs; pywebview deletes the folder on close.
+    webview.start(private_mode=True, storage_path=str(data_dir) if data_dir else None)
 
 
 if __name__ == "__main__":

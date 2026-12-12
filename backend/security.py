@@ -190,3 +190,25 @@ def open_unelevated(target: str) -> None:
         return
     explorer = os.path.join(os.path.dirname(system32()), "explorer.exe")
     subprocess.Popen([explorer, target], shell=False)
+
+
+# WebView2 reads these from the environment, which any program of the session can set
+# (HKCU\Environment). In the elevated hub they could load another browser runtime, add
+# browser switches such as a remote debugging port, or move the browser data folder.
+WEBVIEW2_ENV_OVERRIDES = (
+    "WEBVIEW2_BROWSER_EXECUTABLE_FOLDER",
+    "WEBVIEW2_USER_DATA_FOLDER",
+    "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS",
+    "WEBVIEW2_RELEASE_CHANNEL_PREFERENCE",
+    "WEBVIEW2_PIPE_FOR_SCRIPT_DEBUGGER",
+    "WEBVIEW2_WAIT_FOR_SCRIPT_DEBUGGER",
+)
+
+
+def drop_webview2_overrides(environ: dict[str, str] | None = None) -> list[str]:
+    """Remove the WebView2 environment overrides; return the names that were set."""
+    env = os.environ if environ is None else environ
+    dropped = [name for name in WEBVIEW2_ENV_OVERRIDES if name in env]
+    for name in dropped:
+        env.pop(name, None)
+    return dropped

@@ -103,3 +103,14 @@ def test_open_folder_refuses_network_paths() -> None:
     for bad in ("\\\\server\\share\\app.exe", "//server/share"):
         res = open_process_folder(path=bad)
         assert res["ok"] is False and "réseau" in res["error"]
+
+
+def test_elevated_hub_ignores_webview2_environment_overrides():
+    from security import WEBVIEW2_ENV_OVERRIDES, drop_webview2_overrides
+
+    env = {name: r"C:\Users\someone\evil" for name in WEBVIEW2_ENV_OVERRIDES}
+    env["PATH"] = r"C:\Windows\System32"
+    dropped = drop_webview2_overrides(env)
+    assert sorted(dropped) == sorted(WEBVIEW2_ENV_OVERRIDES)
+    assert env == {"PATH": r"C:\Windows\System32"}
+    assert "WEBVIEW2_BROWSER_EXECUTABLE_FOLDER" in WEBVIEW2_ENV_OVERRIDES
