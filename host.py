@@ -44,15 +44,18 @@ def ui_dir() -> Path:
     return app_dir() / "ui"
 
 
-def webview_data_dir() -> Path | None:
-    """WebView2 data folder of the elevated, installed hub: inside the install folder.
+def webview_data_dir() -> Path:
+    """WebView2 data folder (private mode: pywebview empties it when the window closes).
 
-    Default is a temporary folder under %TEMP%, which programs without admin rights can
-    write to. None (default folder) for the dev run and the non-elevated test run.
+    Elevated, installed hub: inside the install folder, which only administrators can
+    change. An admin process must not write or delete in a folder the user can change, such
+    as %TEMP% or %LOCALAPPDATA%. Dev run and non-elevated test run: per user, under
+    %LOCALAPPDATA%.
     """
-    if not getattr(sys, "frozen", False) or not is_admin():
-        return None
-    return app_dir() / "WebView2"
+    if getattr(sys, "frozen", False) and is_admin():
+        return app_dir() / "WebView2"
+    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+    return Path(local) / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
 
 
 def is_admin() -> bool:
@@ -138,7 +141,7 @@ def main() -> None:
     )
     data_dir = webview_data_dir()
     # Private mode: nothing is kept between runs; pywebview deletes the folder on close.
-    webview.start(private_mode=True, storage_path=str(data_dir) if data_dir else None)
+    webview.start(private_mode=True, storage_path=str(data_dir))
 
 
 if __name__ == "__main__":

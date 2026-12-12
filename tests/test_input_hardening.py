@@ -114,3 +114,16 @@ def test_elevated_hub_ignores_webview2_environment_overrides():
     assert sorted(dropped) == sorted(WEBVIEW2_ENV_OVERRIDES)
     assert env == {"PATH": r"C:\Windows\System32"}
     assert "WEBVIEW2_BROWSER_EXECUTABLE_FOLDER" in WEBVIEW2_ENV_OVERRIDES
+
+
+def test_webview2_data_folder_is_never_user_writable_for_the_elevated_hub(monkeypatch, tmp_path):
+    import host
+
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "Local"))
+    monkeypatch.setattr(host, "is_admin", lambda: True)
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "executable", r"C:\Program Files\Hub-Reseau\Launch-Hub-Reseau.exe")
+    assert host.webview_data_dir() == Path(r"C:\Program Files\Hub-Reseau\WebView2")
+
+    monkeypatch.setattr(host, "is_admin", lambda: False)
+    assert host.webview_data_dir() == tmp_path / "Local" / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
