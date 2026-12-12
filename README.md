@@ -46,7 +46,7 @@ Requirements: Windows 10 or 11, 64-bit. The app runs as administrator, because m
 - On its own, the app contacts only `api.github.com`, once at startup, to see whether a newer release exists. Turn it off in **About**.
 - The Traffic reputation lookups send a remote host or IP address to `urlhaus-api.abuse.ch` and, with your own key, to `api.abuseipdb.com`, only after you turn them on.
 - Ping, traceroute, port checks and DNS presets contact only the targets you choose.
-- Settings and data stay on this PC, under `%LOCALAPPDATA%\Mr-Aurevo-X\`. Your AbuseIPDB key, if you add one, is stored there in plain text.
+- Settings and data stay on this PC. The installed app runs as administrator and keeps them under `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\`, which only administrators can change; it never writes in `%LOCALAPPDATA%`. Your AbuseIPDB key, if you add one, is stored there in plain text.
 
 Every host and every file is listed in [PRIVACY.md](PRIVACY.md), with how to remove everything.
 

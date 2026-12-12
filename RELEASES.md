@@ -46,7 +46,10 @@ Keep the installer of a known-good version and use Windows Sandbox when you want
   folder must be uninstalled first. The portable zip now holds a `Launch-Hub-Reseau` folder.
   The elevated app keeps the WebView2 profile in
   `%ProgramData%\Mr-Aurevo-X\Hub-Reseau\WebView2\<user SID>`, in folders only
-  administrators can change, set through the WebView2 API.
+  administrators can change, set through the WebView2 API. It no longer writes in
+  `%LOCALAPPDATA%`: its settings, Traffic data, hosts backups and profiles and exports go to
+  `%ProgramData%\Mr-Aurevo-X\Hub-Reseau\Data\<user SID>`, and the data of older versions is
+  copied there once. "Start with Windows" is not available when the app runs as administrator.
 - **v2.0.6**: clean build from a dedicated virtual environment (smaller exe, only the hub's own
   dependencies; scapy is no longer bundled, so the optional PCAP capture is unavailable in the
   Windows build). The portable zip now ships `LICENSE` and `NOTICE`. The installer refuses to

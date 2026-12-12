@@ -42,24 +42,29 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 
 ## What is stored on your PC
 
-| Location | Content |
+The installed app runs as administrator. It then never writes in a folder that programs without administrator rights can change (such as `%LOCALAPPDATA%`): its files go to `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\`, which only administrators can change and you can read. Run without administrator rights (from source), the same files go to `%LOCALAPPDATA%\Mr-Aurevo-X\`.
+
+| Location (installed app) | Content |
 |----------|---------|
-| `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Language, accent colour, theme, update check on/off. Shared with other Mr-Aurevo-X apps. |
-| `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\` | Traffic data: alert settings and history, rules, blocklist, trusted hosts, reputation settings and cache, `secrets.json` (your AbuseIPDB key, stored **in plain text**), and the optional GeoLite2 database you add. |
-| `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\` and `hosts-profiles\` | Backups of your `hosts` file made before each change, and saved hosts profiles. |
+| `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\user-settings.json` | Language and update check on/off chosen in this app. |
+| `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Language, accent colour, theme, update check on/off. Shared with other Mr-Aurevo-X apps; this app only reads it, and its own file above wins. |
+| `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\RoadWay-X\` | Traffic data: alert settings and history, rules, blocklist, trusted hosts, reputation settings and cache, `secrets.json` (your AbuseIPDB key, stored **in plain text**; only you and administrators can read it). |
+| `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\hosts-backups\` and `hosts-profiles\` | Backups of your `hosts` file made before each change, and saved hosts profiles. |
+| `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\exports\` | Exports you request (the 20 newest are kept). They open with their app; save a copy where you want from there. |
+| `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\imported-from-localappdata` | Marks that the data an older version left in `%LOCALAPPDATA%\Mr-Aurevo-X\` (Traffic files, hosts profiles) was copied here once. Those old files are read only, never changed, and ignored afterwards. |
+| `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\` or `Traffic\` | The optional GeoLite2 database you add. The app only reads it. |
 | `%LOCALAPPDATA%\PCCommand\` | Version metadata left by older versions. This version only reads it. |
-| `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` | A shortcut, only if you turn on "start with Windows" in Traffic. |
-| `%TEMP%\netmap-connections-*.csv`, `%TEMP%\traffic-*` or a path you choose | Exports you request. |
+| `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` | A shortcut, only if you turn on "start with Windows" in Traffic when the app runs without administrator rights. As administrator, this option is refused. |
 
 Changes the app makes to Windows **only when you confirm them**: the `hosts` file, DNS servers, firewall rules, IP and Winsock reset, ending a process, user proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`). WifiKey only displays Wi-Fi keys that Windows already stores; it does not copy them elsewhere.
 
 ## How to remove everything
 
-1. Undo system changes you made with the app (DNS, hosts, firewall rules, proxy variables) from the app itself, or from Windows settings. Your `hosts` backups are in `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`.
+1. Undo system changes you made with the app (DNS, hosts, firewall rules, proxy variables) from the app itself, or from Windows settings. Your `hosts` backups are in `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\hosts-backups\` (from older versions: `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`).
 2. Uninstall the app from Windows Settings → Apps (installer version), or delete the `Launch-Hub-Reseau` folder (portable version).
-3. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-profiles\` and `%LOCALAPPDATA%\PCCommand\` (and `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\`, an empty folder made by earlier versions).
+3. As administrator, delete `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\` (the app's data and its WebView2 folder). Then delete `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-profiles\` and `%LOCALAPPDATA%\PCCommand\` (and `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\`, an empty folder made by earlier versions).
 4. If you use no other Mr-Aurevo-X app, also delete `%LOCALAPPDATA%\Mr-Aurevo-X\`.
-5. Delete the startup shortcut if you created one, and any CSV export you saved.
+5. Delete the startup shortcut if you created one, and any copy of an export you saved elsewhere.
 
 ## Contact
 

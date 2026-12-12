@@ -58,6 +58,16 @@ from other sources, and the SmartScreen warning on unsigned builds.
   is refused, a folder the user created first is taken over without following links, and only
   the last folder lets the user write inside it. The elevated app never writes or deletes in
   that folder itself. Never `%TEMP%`.
+- The elevated app never creates, writes, replaces or deletes anything in a folder that
+  programs without administrator rights can change (`%LOCALAPPDATA%`, `%APPDATA%`, `%TEMP%`):
+  a junction there would turn that into an administrator write elsewhere. Its own files go to
+  `%ProgramData%\Mr-Aurevo-X\Hub-Reseau\Data\<user SID>`, created like the WebView2 folder
+  (the user can only read it), through an exclusive temp file and a replace. Files of the user
+  (the shared `user-settings.json`, a GeoLite2 database, data an older version left in
+  `%LOCALAPPDATA%`) are only read, without following a link, junction or hard link, with a
+  size limit, and checked; the old data is copied once and never changed. Exports go to the
+  protected folder, and the "start with Windows" shortcut is refused when elevated.
+  `tests/test_elevated_writes.py` lists every write left in the code.
 - The portable zip runs as administrator from a folder you can change without administrator
   rights: a program already running in your session could alter it. Use the installer.
   Reports that only apply to the portable copy are out of scope.
