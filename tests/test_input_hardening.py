@@ -127,3 +127,18 @@ def test_webview2_data_folder_is_never_user_writable_for_the_elevated_hub(monkey
 
     monkeypatch.setattr(host, "is_admin", lambda: False)
     assert host.webview_data_dir() == tmp_path / "Local" / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
+
+
+def test_webview2_data_folder_is_set_by_the_hub_itself(monkeypatch, tmp_path):
+    import host
+
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "Local"))
+    monkeypatch.setattr(host, "is_admin", lambda: False)
+    env = {"WEBVIEW2_USER_DATA_FOLDER": r"C:\Users\someone\evil"}
+    data_dir = host.use_webview_data_dir(env)
+    assert env["WEBVIEW2_USER_DATA_FOLDER"] == str(data_dir)
+    assert data_dir == tmp_path / "Local" / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
+
+    (data_dir / "EBWebView").mkdir(parents=True)
+    host.remove_webview_data_dir(data_dir)
+    assert not data_dir.exists()

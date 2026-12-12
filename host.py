@@ -10,7 +10,9 @@ __author__ = "Mr-Aurevo-X"
 import argparse
 import ctypes
 import os
+import shutil
 import sys
+import time
 from pathlib import Path
 
 import webview
@@ -56,6 +58,29 @@ def webview_data_dir() -> Path:
         return app_dir() / "WebView2"
     local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
     return Path(local) / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
+
+
+def use_webview_data_dir(environ: dict | None = None) -> Path:
+    """Point WebView2 at webview_data_dir() through WEBVIEW2_USER_DATA_FOLDER.
+
+    pywebview 5.4's storage_path builds the WebView2 environment without its creation
+    properties: private mode and --allow-file-access-from-files are lost and the interface
+    stays blank. The variable moves the folder and keeps them. Call it after
+    drop_webview2_overrides(), so the value is always the hub's own.
+    """
+    env = os.environ if environ is None else environ
+    data_dir = webview_data_dir()
+    env["WEBVIEW2_USER_DATA_FOLDER"] = str(data_dir)
+    return data_dir
+
+
+def remove_webview_data_dir(data_dir: Path) -> None:
+    """Delete the WebView2 folder after the window closed (private mode keeps nothing)."""
+    for _ in range(10):
+        shutil.rmtree(data_dir, ignore_errors=True)
+        if not data_dir.exists():
+            return
+        time.sleep(0.5)
 
 
 def is_admin() -> bool:
@@ -139,9 +164,12 @@ def main() -> None:
         height=DEFAULT_HEIGHT,
         background_color="#030304",
     )
-    data_dir = webview_data_dir()
-    # Private mode: nothing is kept between runs; pywebview deletes the folder on close.
-    webview.start(private_mode=True, storage_path=str(data_dir))
+    data_dir = use_webview_data_dir()
+    # Private mode: nothing is kept between runs; the folder is deleted when the window closes.
+    try:
+        webview.start(private_mode=True)
+    finally:
+        remove_webview_data_dir(data_dir)
 
 
 if __name__ == "__main__":
