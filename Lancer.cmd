@@ -2,7 +2,6 @@
 :: Copyright (C) 2026 Mr-Aurevo-X
 
 @echo off
-REM Mr-Aurevo-X-LAUNCHER-ID: Mr-Aurevo-X
 cd /d "%~dp0"
 if not exist "host.py" (
   echo [PC Command] host.py manquant dans %cd%

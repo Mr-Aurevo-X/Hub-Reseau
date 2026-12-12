@@ -158,10 +158,6 @@ class RoadwayApi:
             "theme": resolve_suite_theme(),
         }
 
-    def open_dedicated(self) -> dict:
-        from suite_launch import launch_suite_app
-        return launch_suite_app("RoadWay-X")
-
 
     def start_monitor(self, interval: float = 1.0) -> dict:
         try:

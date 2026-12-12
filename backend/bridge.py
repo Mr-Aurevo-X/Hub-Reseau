@@ -34,7 +34,6 @@ from tools.netmap import shareview as mod_share
 from tools.netmap.sitecheck import SiteCheckService
 from tools.wifikey import service as mod_wifi
 from security import PS_TRUSTED_MODULES, ConfirmGate, open_unelevated, powershell_exe
-from suite_launch import launch_suite_app, resolve_suite_accent, resolve_suite_language
 
 class NetAdminApi:
     """NetAdmin in-process — ConfirmGate on mutators."""
@@ -139,9 +138,6 @@ class NetAdminApi:
         denied = self._consume("set_rule_enabled", payload, token)
         return denied if denied is not None else mod_firewall.set_rule_enabled(name, enabled)
 
-    def open_dedicated(self) -> dict:
-        return launch_suite_app("NetAdmin")
-
 class WifiKeyApi:
     def __init__(self, gate: ConfirmGate) -> None:
         self._confirm = gate
@@ -166,9 +162,6 @@ class WifiKeyApi:
         if not self._confirm.consume(str(confirm_token or ""), "get_key", name):
             return {"ok": False, "error": "Confirmation requise ou expirée"}
         return mod_wifi.get_key(name)
-
-    def open_dedicated(self) -> dict:
-        return launch_suite_app("WifiKey")
 
 def _fmt_addr(addr: Any) -> str:
     if not addr:
@@ -471,15 +464,12 @@ class NetMapApi:
                 continue
         return {"ok": True, "connections": rows, "count": len(rows)}
 
-    def open_dedicated(self) -> dict:
-        return launch_suite_app("NetMap")
-
 HUB_TITLE = "PC Command | Network"
 HUB_ID = "reseau"
 _HUB_ROOT = _BACKEND.parent
 from window_chrome import WindowChromeMixin  # noqa: E402
 import hub_update  # noqa: E402
-from api_roadway import RoadwayApi  # noqa: E402
+from api_roadway import RoadwayApi, resolve_suite_accent, resolve_suite_language  # noqa: E402
 
 def is_admin() -> bool:
     try:
@@ -687,7 +677,4 @@ class Api(WindowChromeMixin):
             if repo:
                 target = f"https://github.com/{repo}/releases/latest"
         return hub_update.open_release_url(target)
-
-    def open_suite_app(self, name: str) -> dict:
-        return launch_suite_app(name)
 
