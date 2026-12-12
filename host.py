@@ -26,6 +26,7 @@ for _p in (_HUB_ROOT, _BACKEND):
 from backend.bridge import HUB_TITLE, Api  # noqa: E402
 from js_api_guard import install_bridge_guard  # noqa: E402
 from security import drop_webview2_overrides  # noqa: E402
+from webview2_setup import install_webview2_environment  # noqa: E402
 from window_chrome import create_tool_window  # noqa: E402
 
 DEFAULT_WIDTH = 1180
@@ -58,20 +59,6 @@ def webview_data_dir() -> Path:
         return app_dir() / "WebView2"
     local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
     return Path(local) / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
-
-
-def use_webview_data_dir(environ: dict | None = None) -> Path:
-    """Point WebView2 at webview_data_dir() through WEBVIEW2_USER_DATA_FOLDER.
-
-    pywebview 5.4's storage_path builds the WebView2 environment without its creation
-    properties: private mode and --allow-file-access-from-files are lost and the interface
-    stays blank. The variable moves the folder and keeps them. Call it after
-    drop_webview2_overrides(), so the value is always the hub's own.
-    """
-    env = os.environ if environ is None else environ
-    data_dir = webview_data_dir()
-    env["WEBVIEW2_USER_DATA_FOLDER"] = str(data_dir)
-    return data_dir
 
 
 def remove_webview_data_dir(data_dir: Path) -> None:
@@ -164,10 +151,14 @@ def main() -> None:
         height=DEFAULT_HEIGHT,
         background_color="#030304",
     )
-    data_dir = use_webview_data_dir()
+    # The folder goes through the WebView2 API: an elevated host ignores the WEBVIEW2_*
+    # variables, and a non-elevated one would let WEBVIEW2_USER_DATA_FOLDER win over it.
+    os.environ.pop("WEBVIEW2_USER_DATA_FOLDER", None)
+    data_dir = webview_data_dir()
+    install_webview2_environment()
     # Private mode: nothing is kept between runs; the folder is deleted when the window closes.
     try:
-        webview.start(private_mode=True)
+        webview.start(private_mode=True, storage_path=str(data_dir))
     finally:
         remove_webview_data_dir(data_dir)
 

@@ -129,16 +129,29 @@ def test_webview2_data_folder_is_never_user_writable_for_the_elevated_hub(monkey
     assert host.webview_data_dir() == tmp_path / "Local" / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
 
 
-def test_webview2_data_folder_is_set_by_the_hub_itself(monkeypatch, tmp_path):
+def test_webview2_browser_is_never_de_elevated():
+    from webview2_setup import DO_NOT_DE_ELEVATE, browser_arguments
+
+    base = "--disable-features=ElasticOverscroll --allow-file-access-from-files"
+    assert browser_arguments(base) == f"{base} {DO_NOT_DE_ELEVATE}"
+    assert browser_arguments(f"{base} {DO_NOT_DE_ELEVATE}").split().count(DO_NOT_DE_ELEVATE) == 1
+    assert browser_arguments(None) == DO_NOT_DE_ELEVATE
+
+
+@windows_only
+def test_webview2_environment_goes_through_the_api():
+    from webview.platforms import edgechromium
+
+    from webview2_setup import install_webview2_environment
+
+    install_webview2_environment()
+    assert getattr(edgechromium.EdgeChrome.setup_webview2_environment, "hub_webview2", False)
+
+
+def test_webview2_data_folder_is_removed_after_the_window_closed(tmp_path):
     import host
 
-    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "Local"))
-    monkeypatch.setattr(host, "is_admin", lambda: False)
-    env = {"WEBVIEW2_USER_DATA_FOLDER": r"C:\Users\someone\evil"}
-    data_dir = host.use_webview_data_dir(env)
-    assert env["WEBVIEW2_USER_DATA_FOLDER"] == str(data_dir)
-    assert data_dir == tmp_path / "Local" / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
-
+    data_dir = tmp_path / "WebView2"
     (data_dir / "EBWebView").mkdir(parents=True)
     host.remove_webview_data_dir(data_dir)
     assert not data_dir.exists()
