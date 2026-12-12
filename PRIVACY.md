@@ -38,7 +38,7 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 ### Local only
 
 - The dashboard reads live metrics from a small server bound to `127.0.0.1` (this PC only). It needs a random key created at each start, so other programs and web pages cannot read it.
-- The interface is shown by Microsoft Edge WebView2 in private mode: cookies and site storage are not kept between runs. Its working folder is `WebView2\` in the app's folder (`C:\Program Files\Hub-Reseau\WebView2\` for the installed version), removed when the app closes.
+- The interface is shown by Microsoft Edge WebView2 in private mode: cookies and site storage are not kept between runs. Its working folder is `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\WebView2\<your user SID>\` for the installed app, which runs as administrator (only administrators can change the folders on the way; WebView2 itself writes inside the last one). That folder holds no cookies or site storage and is kept between runs; to erase it, close the app and delete `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\` as administrator. Run without administrator rights (from source), the folder is `%LOCALAPPDATA%\Mr-Aurevo-X\Hub-Reseau\WebView2\`, removed when the app closes.
 
 ## What is stored on your PC
 

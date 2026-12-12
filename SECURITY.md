@@ -47,11 +47,17 @@ from other sources, and the SmartScreen warning on unsigned builds.
   any other name, private attributes included (`backend/js_api_guard.py`).
 - The installer puts the whole app (exe, interface, Python runtime and DLLs) in
   `C:\Program Files\Hub-Reseau\`, which programs without administrator rights cannot change.
-  Nothing is unpacked to `%TEMP%`. The elevated app keeps its WebView2 data in that folder
-  and ignores the `WEBVIEW2_*` environment variables, which any program of the session can set.
-  The folder, the browser arguments and private mode go through the WebView2 API
-  (`backend/webview2_setup.py`), with `--do-not-de-elevate`: otherwise WebView2 would restart
-  its browser without administrator rights, unable to use that folder.
+  Nothing is unpacked to `%TEMP%`. The elevated app ignores the `WEBVIEW2_*` environment
+  variables, which any program of the session can set; the WebView2 folder, the browser
+  arguments and private mode go through the WebView2 API (`backend/webview2_setup.py`).
+- WebView2 runs its own processes without administrator rights, so its profile cannot live in
+  Program Files. The elevated app keeps it in
+  `%ProgramData%\Mr-Aurevo-X\Hub-Reseau\WebView2\<user SID>` (`backend/admin_folders.py`):
+  ProgramData comes from the Windows API, each folder is created with its rights already set
+  (SYSTEM and administrators full control, users read), a link or a folder owned by anyone else
+  is refused, a folder the user created first is taken over without following links, and only
+  the last folder lets the user write inside it. The elevated app never writes or deletes in
+  that folder itself. Never `%TEMP%`.
 - The portable zip runs as administrator from a folder you can change without administrator
   rights: a program already running in your session could alter it. Use the installer.
   Reports that only apply to the portable copy are out of scope.
