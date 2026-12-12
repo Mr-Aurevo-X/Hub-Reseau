@@ -34,7 +34,7 @@ Keep the installer of a known-good version and use Windows Sandbox when you want
 - **v2.1.0**: License changed to GPL-3.0-or-later (versions 2.0.6 and earlier stay under the
   PolyForm Noncommercial License 1.0.0); source and build script in the repository. Values from
   the network or the user no longer go into PowerShell code, the local metrics API needs a
-  per-session key, the hub no longer lends its administrator rights to the tools,
+  per-session key and owns its port alone, the hub no longer lends its administrator rights to the tools,
   links and files it opens, and the About page shows the version, the license and the source link.
   The whole interface, including errors and Traffic alerts, follows the French / English choice.
   Accented text from Windows (firewall rule names, ping replies) is no longer garbled on
