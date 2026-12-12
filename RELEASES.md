@@ -37,6 +37,8 @@ Keep the installer of a known-good version and use Windows Sandbox when you want
   per-session key, the hub no longer lends its administrator rights to the tools,
   links and files it opens, and the About page shows the version, the license and the source link.
   The whole interface, including errors and Traffic alerts, follows the French / English choice.
+  Accented text from Windows (firewall rule names, ping replies) is no longer garbled on
+  non-English systems.
   Removed: the packet capture (scapy, Npcap), SiteCheck (it had no interface) and launching
   other suite apps.
 - **v2.0.6**: clean build from a dedicated virtual environment (smaller exe, only the hub's own
