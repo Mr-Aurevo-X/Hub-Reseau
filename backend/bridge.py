@@ -37,7 +37,7 @@ from security import PS_PRELUDE, ConfirmGate, open_unelevated, powershell_exe
 class NetAdminApi:
     """NetAdmin in-process — ConfirmGate on mutators."""
 
-    ACTIONS = (
+    _ACTIONS = (
         "write_hosts",
         "set_rule_enabled",
         "reset_ip",
@@ -52,7 +52,7 @@ class NetAdminApi:
 
     def prepare_action(self, action: str, payload: dict | None = None) -> dict:
         act = str(action or "").strip()
-        if act not in self.ACTIONS:
+        if act not in self._ACTIONS:
             return {"ok": False, "error": f"action inconnue: {act}", "token": None}
         try:
             token = self._confirm.prepare(act, payload if payload is not None else {})
@@ -73,9 +73,6 @@ class NetAdminApi:
     def reset_winsock(self, token: str | None = None) -> dict:
         denied = self._consume("reset_winsock", {}, token)
         return denied if denied is not None else mod_adapter.reset_winsock()
-
-    def hosts_path(self) -> dict:
-        return mod_hosts.hosts_path()
 
     def read_hosts(self) -> dict:
         return mod_hosts.read_hosts()
@@ -187,7 +184,7 @@ def _proto_label(conn: Any) -> str:
 class NetMapApi:
     """NetMap in-process + ConfirmGate on proxy env mutators."""
 
-    ACTIONS = ("set_user_env_proxy", "clear_user_env_proxy")
+    _ACTIONS = ("set_user_env_proxy", "clear_user_env_proxy")
 
     def __init__(self, gate: ConfirmGate) -> None:
         self._confirm = gate
@@ -195,7 +192,7 @@ class NetMapApi:
 
     def prepare_action(self, action: str, payload: dict | None = None) -> dict:
         act = str(action or "").strip()
-        if act not in self.ACTIONS:
+        if act not in self._ACTIONS:
             return {"ok": False, "error": f"action inconnue: {act}", "token": None}
         try:
             token = self._confirm.prepare(act, payload if payload is not None else {})
@@ -516,7 +513,7 @@ $tcp = @(Get-NetTCPConnection -State Established -ErrorAction SilentlyContinue)
         return base
 
     def list_modules(self) -> dict:
-        return {"ok": True, "modules": self._hub.module_catalog()}
+        return {"ok": True, "modules": self._hub._module_catalog()}  # noqa: SLF001
 
 class Api(WindowChromeMixin):
     def __init__(self) -> None:
@@ -531,8 +528,8 @@ class Api(WindowChromeMixin):
         self.wifikey = WifiKeyApi(self._confirm)
         self.roadway = RoadwayApi()
 
-    def set_window(self, window: Any) -> None:
-        WindowChromeMixin.set_window(self, window)
+    def _bind_window(self, window: Any) -> None:
+        WindowChromeMixin._bind_window(self, window)
         # Traffic / NetMap export dialogs need the HWND
         try:
             self.roadway._window = window  # noqa: SLF001
@@ -543,7 +540,7 @@ class Api(WindowChromeMixin):
         except Exception:  # noqa: BLE001
             pass
 
-    def module_catalog(self) -> list[dict]:
+    def _module_catalog(self) -> list[dict]:
         return [
             {
                 "id": "netadmin",
@@ -591,7 +588,7 @@ class Api(WindowChromeMixin):
             "path": str(hub_update.user_settings_path()),
         }
 
-    def set_metrics_endpoint(self, host: str = "127.0.0.1", port: int = 0) -> dict:
+    def _set_metrics_endpoint(self, host: str = "127.0.0.1", port: int = 0) -> dict:
         h = (host or "127.0.0.1").strip().lower()
         if h not in ("127.0.0.1", "localhost", "::1"):
             return {"ok": False, "error": "metrics host must be loopback"}

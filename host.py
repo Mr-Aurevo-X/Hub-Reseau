@@ -22,6 +22,7 @@ for _p in (_HUB_ROOT, _BACKEND):
         sys.path.insert(0, str(_p))
 
 from backend.bridge import HUB_TITLE, Api  # noqa: E402
+from js_api_guard import install_bridge_guard  # noqa: E402
 from security import drop_webview2_overrides  # noqa: E402
 from window_chrome import create_tool_window  # noqa: E402
 
@@ -98,11 +99,7 @@ def _start_hub_metrics(api: Api) -> None:
     except Exception as exc:  # noqa: BLE001
         print(f"[metrics] start failed: {exc}")
         return
-    if hasattr(api, "set_metrics_endpoint"):
-        api.set_metrics_endpoint(host, port)
-    else:
-        api._metrics_host = host
-        api._metrics_port = int(port)
+    api._set_metrics_endpoint(host, port)
 
 
 def _parse_args() -> argparse.Namespace:
@@ -129,6 +126,8 @@ def main() -> None:
         url = f"{url}#{view}"
     api = Api()
     _start_hub_metrics(api)
+    # The page may only call the methods pywebview lists for it (not private ones).
+    install_bridge_guard(api)
     create_tool_window(
         title=HUB_TITLE,
         url=url,

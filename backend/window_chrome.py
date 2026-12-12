@@ -145,13 +145,13 @@ def nc_drag(hwnd: int, ht: int) -> dict:
 
 
 class WindowChromeMixin:
-    """Mixin for tool Api classes â€” expects self._window set via set_window / bind."""
+    """Mixin for tool Api classes â€” expects self._window set via _bind_window."""
 
     _window: Any = None
     _maximized: bool = False
     _min_size: tuple[int, int] = TOOL_MIN_SIZE
 
-    def set_window(self, window: Any) -> None:
+    def _bind_window(self, window: Any) -> None:
         self._window = window
         self._maximized = False
 
@@ -259,8 +259,8 @@ def create_tool_window(
     )
     kwargs.update(extra)
     window = webview.create_window(**kwargs)
-    if hasattr(js_api, "set_window") and callable(getattr(js_api, "set_window")):
-        js_api.set_window(window)
+    if callable(getattr(js_api, "_bind_window", None)):
+        js_api._bind_window(window)
     else:
         js_api._window = window
         js_api._maximized = False

@@ -89,23 +89,6 @@ def resolve_suite_language(default: str = "fr") -> str:
     return default if default in ("fr", "en") else "fr"
 
 
-def resolve_suite_theme(default: str = "dark") -> str:
-    env = (os.environ.get("MRAUREVOX_THEME") or "").strip().lower()
-    if env in ("dark", "light"):
-        return env
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    path = Path(local) / "Mr-Aurevo-X" / "user-settings.json"
-    if path.is_file():
-        try:
-            loaded = json.loads(path.read_text(encoding="utf-8-sig"))
-            theme = str((loaded or {}).get("theme") or "").strip().lower()
-            if theme in ("dark", "light"):
-                return theme
-        except (OSError, json.JSONDecodeError, TypeError):
-            pass
-    return default if default in ("dark", "light") else "dark"
-
-
 class RoadwayApi:
     def __init__(self) -> None:
         self._window: Any = None
@@ -125,11 +108,11 @@ class RoadwayApi:
         self._dns_tick = 0
         mod_rates.try_init_etw()
 
-    MUTATORS = ("kill_process", "block_remote", "set_startup")
+    _MUTATORS = ("kill_process", "block_remote", "set_startup")
 
     def prepare_action(self, action: str, payload: dict | None = None) -> dict:
         act = str(action or "").strip()
-        if act not in self.MUTATORS:
+        if act not in self._MUTATORS:
             return {"ok": False, "error": f"action inconnue: {act}", "token": None}
         try:
             token = self._confirm.prepare(act, payload if payload is not None else {})
@@ -143,19 +126,6 @@ class RoadwayApi:
             return {"ok": False, "error": "Jeton de confirmation invalide ou expire"}
         return None
 
-    def get_suite_accent(self) -> dict:
-        return {"ok": True, "accent": resolve_suite_accent()}
-
-    def get_suite_language(self) -> dict:
-        return {"ok": True, "language": resolve_suite_language()}
-
-    def get_suite_settings(self) -> dict:
-        return {
-            "ok": True,
-            "accent": resolve_suite_accent(),
-            "language": resolve_suite_language(),
-            "theme": resolve_suite_theme(),
-        }
 
 
     def start_monitor(self, interval: float = 1.0) -> dict:
@@ -274,7 +244,7 @@ class RoadwayApi:
         except Exception:
             pass
 
-    def poll_once(self) -> dict:
+    def _poll_once(self) -> dict:
         try:
             return self._tick()
         except Exception as exc:
@@ -284,7 +254,7 @@ class RoadwayApi:
         with self._lock:
             if self._last_snapshot is not None:
                 return dict(self._last_snapshot)
-        return self.poll_once()
+        return self._poll_once()
 
     def list_alerts(self, limit: int = 100) -> dict:
         return self._alerts.list_alerts(limit)
@@ -312,9 +282,6 @@ class RoadwayApi:
 
     def set_blocklist(self, items: list | None = None) -> dict:
         return self._heuristics.set_blocklist(items if isinstance(items, list) else [])
-
-    def reload_blocklist(self) -> dict:
-        return self._heuristics.reload_blocklist()
 
     def open_data_dir(self) -> dict:
         from tools.roadway.heuristics import data_dir
@@ -357,9 +324,6 @@ class RoadwayApi:
 
     def list_trust(self) -> dict:
         return self._trust.list_trust()
-
-    def add_trust(self, path: str = "", name: str = "") -> dict:
-        return self._trust.add_trust(path, name)
 
     def remove_trust(self, path: str = "", name: str = "") -> dict:
         return self._trust.remove_trust(path, name)
