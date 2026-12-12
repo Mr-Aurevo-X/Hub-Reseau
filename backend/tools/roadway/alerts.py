@@ -5,7 +5,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import threading
 import time
@@ -14,15 +13,14 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import admin_folders
 from ps_args import ps_env, ps_var
 from security import PS_PRELUDE, powershell_exe
 
 
 def data_dir() -> Path:
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    path = Path(local) / "Mr-Aurevo-X" / "RoadWay-X"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+    """Traffic's files: %LOCALAPPDATA%, or the protected folder when elevated (admin_folders)."""
+    return admin_folders.data_subdir("RoadWay-X")
 
 
 class AlertStore:
@@ -64,26 +62,14 @@ class AlertStore:
 
     def _persist_settings(self) -> None:
         try:
-            self._settings_path().write_text(
-                json.dumps(
-                    {
-                        "muted_rules": sorted(self._muted_rules),
-                        "toasts_enabled": self._toasts_enabled,
-                    },
-                    indent=2,
-                    ensure_ascii=False,
-                ),
-                encoding="utf-8",
-            )
+            settings = {"muted_rules": sorted(self._muted_rules), "toasts_enabled": self._toasts_enabled}
+            admin_folders.write_text_file(self._settings_path(), json.dumps(settings, indent=2, ensure_ascii=False))
         except OSError:
             pass
 
     def _persist_history(self) -> None:
         try:
-            self._history_path().write_text(
-                json.dumps(list(self._items), indent=2, ensure_ascii=False),
-                encoding="utf-8",
-            )
+            admin_folders.write_text_file(self._history_path(), json.dumps(list(self._items), indent=2, ensure_ascii=False))
         except OSError:
             pass
 

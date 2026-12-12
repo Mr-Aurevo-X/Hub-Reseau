@@ -5,19 +5,18 @@
 from __future__ import annotations
 
 import json
-import os
 import threading
 import time
 import uuid
 from pathlib import Path
 from typing import Any
 
+import admin_folders
+
 
 def data_dir() -> Path:
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    path = Path(local) / "Mr-Aurevo-X" / "RoadWay-X"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+    """Traffic's files: %LOCALAPPDATA%, or the protected folder when elevated (admin_folders)."""
+    return admin_folders.data_subdir("RoadWay-X")
 
 
 def _norm_path(path: str) -> str:
@@ -61,14 +60,8 @@ class TrustStore:
 
     def _persist(self) -> None:
         try:
-            self._path().write_text(
-                json.dumps({"entries": self._entries}, indent=2, ensure_ascii=False),
-                encoding="utf-8",
-            )
-            self._settings_path().write_text(
-                json.dumps({"learn_until": self._learn_until}, indent=2),
-                encoding="utf-8",
-            )
+            admin_folders.write_text_file(self._path(), json.dumps({"entries": self._entries}, indent=2, ensure_ascii=False))
+            admin_folders.write_text_file(self._settings_path(), json.dumps({"learn_until": self._learn_until}, indent=2))
         except OSError:
             pass
 

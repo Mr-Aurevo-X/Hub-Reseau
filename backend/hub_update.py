@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+import admin_folders
 from security import open_unelevated
 
 # Where this build comes from; sent as the User-Agent of the app's own requests.
@@ -76,24 +77,102 @@ def localappdata_root() -> Path:
 def user_settings_path() -> Path:
     return localappdata_root() / "Mr-Aurevo-X" / "user-settings.json"
 
-def read_user_settings() -> dict[str, Any]:
-    path = user_settings_path()
-    if not path.is_file():
+SETTINGS_MAX_BYTES = 256 * 1024
+_HEX = frozenset("0123456789abcdefABCDEF")
+
+
+class SettingsUnreadable(Exception):
+    """user-settings.json exists but cannot be parsed: writing would erase it."""
+
+
+def admin_settings_path() -> Path | None:
+    """Elevated: the hub's own settings file in its protected folder, else None.
+
+    The elevated hub never writes in %LOCALAPPDATA% (admin_folders). It still reads
+    the shared user-settings.json, and keeps its own changes in this file, which wins.
+    """
+    if not admin_folders.is_elevated():
+        return None
+    return admin_folders.hub_data_root() / "user-settings.json"
+
+
+def settings_write_path() -> Path:
+    """The file this process writes its settings to."""
+    return admin_settings_path() or user_settings_path()
+
+
+def _parse_settings(raw: bytes | None) -> dict[str, Any]:
+    if raw is None:
         return {}
     try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, json.JSONDecodeError):
+        data = json.loads(raw.decode("utf-8-sig"))
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise SettingsUnreadable(str(exc)) from exc
+    if not isinstance(data, dict):
+        raise SettingsUnreadable("user-settings.json is not an object")
+    return data
+
+
+def _read_shared_raw() -> dict[str, Any]:
+    """The shared file, read without following a link (it is the user's file)."""
+    raw = admin_folders.read_file_no_link(
+        localappdata_root(), ("Mr-Aurevo-X", "user-settings.json"), SETTINGS_MAX_BYTES)
+    return _parse_settings(raw)
+
+
+def _read_own_raw() -> dict[str, Any]:
+    path = admin_settings_path()
+    if path is None or not path.is_file():
         return {}
-    return data if isinstance(data, dict) else {}
+    return _parse_settings(path.read_bytes())
+
+
+def validate_settings(data: dict[str, Any]) -> dict[str, Any]:
+    """Keep only the keys the hub uses, with a valid value: the rest is ignored."""
+    out: dict[str, Any] = {}
+    accent = data.get("accent")
+    if (isinstance(accent, str) and len(accent) in (4, 7) and accent.startswith("#")
+            and all(c in _HEX for c in accent[1:])):
+        out["accent"] = accent
+    language = data.get("language")
+    if isinstance(language, str) and language.strip().lower() in ("fr", "en"):
+        out["language"] = language.strip().lower()
+    check = data.get("checkGithubUpdates")
+    if isinstance(check, bool):
+        out["checkGithubUpdates"] = check
+    return out
+
+
+def read_user_settings() -> dict[str, Any]:
+    """Validated settings: the shared file, then the hub's own file when elevated."""
+    data: dict[str, Any] = {}
+    for reader in (_read_shared_raw, _read_own_raw):
+        try:
+            data.update(validate_settings(reader()))
+        except (SettingsUnreadable, OSError):
+            continue
+    return data
+
 
 def write_user_settings_merge(patch: dict[str, Any]) -> dict[str, Any]:
-    """Merge keys into %LOCALAPPDATA%/Mr-Aurevo-X/user-settings.json (preserves accent/language)."""
-    current = read_user_settings()
+    """Save settings: the hub's own protected file when elevated, else the shared file.
+
+    The shared file is used by every Mr-Aurevo-X app: a file that cannot be parsed is
+    left untouched (SettingsUnreadable) instead of being replaced by `patch` alone, and
+    the new content replaces it in one step (admin_folders.write_protected_file).
+    """
+    admin = admin_settings_path()
+    if admin is not None:
+        current = _read_own_raw()
+        path = admin
+    else:
+        current = _read_shared_raw()
+        path = user_settings_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
     current.update(patch or {})
-    path = user_settings_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return current
+    admin_folders.write_text_file(path, json.dumps(current, indent=2, ensure_ascii=False) + "\n")
+    return read_user_settings()
+
 
 def is_github_update_check_enabled() -> bool:
     """Default True — opt-out via user-settings.checkGithubUpdates = false."""
@@ -103,11 +182,14 @@ def is_github_update_check_enabled() -> bool:
     return bool(val)
 
 def set_github_update_check(enabled: bool) -> dict[str, Any]:
-    write_user_settings_merge({"checkGithubUpdates": bool(enabled)})
+    try:
+        write_user_settings_merge({"checkGithubUpdates": bool(enabled)})
+    except (SettingsUnreadable, OSError) as exc:
+        return {"ok": False, "error": f"user-settings.json: {exc}", "path": str(settings_write_path())}
     return {
         "ok": True,
         "checkGithubUpdates": bool(enabled),
-        "path": str(user_settings_path()),
+        "path": str(settings_write_path()),
     }
 
 def _user_desktop_dirs() -> list[Path]:
@@ -233,13 +315,13 @@ def about_local_paths(app_dir: Path, *, hub_id: str | None = None) -> dict[str, 
         {
             "id": "settings",
             "label": "Préférences (accent, langue, vérif. maj)",
-            "path": str(user_settings_path()),
+            "path": str(settings_write_path()),
             "hint": "Fichier partagé Mr-Aurevo-X — à garder si d’autres apps l’utilisent.",
         }
     )
 
     if hub_key == "reseau":
-        roadway = localappdata_root() / "Mr-Aurevo-X" / "RoadWay-X"
+        roadway = admin_folders.hub_data_root() / "RoadWay-X"
         entries.append(
             {
                 "id": "data-roadway",

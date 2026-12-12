@@ -4,32 +4,46 @@
 """Local GeoIP via MaxMind MMDB (optional file)."""
 from __future__ import annotations
 
-import os
+import io
 from pathlib import Path
 from typing import Any
+
+import admin_folders
+
+# GeoLite2-City is about 70 MB.
+MMDB_MAX_BYTES = 256 * 1024 * 1024
+MMDB_NAMES = ("GeoLite2-Country.mmdb", "GeoLite2-City.mmdb")
+# Folders of the user where a database may be placed (under %LOCALAPPDATA%).
+USER_MMDB_FOLDERS = (("Mr-Aurevo-X", "RoadWay-X"), ("Mr-Aurevo-X", "Traffic"))
 
 _reader = None
 _tried = False
 _cache: dict[str, dict[str, Any]] = {}
 
 
-def data_dir() -> Path:
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    path = Path(local) / "Mr-Aurevo-X" / "Traffic"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+def _app_data_dir() -> Path:
+    return Path(__file__).resolve().parent.parent.parent / "data"
 
 
 def mmdb_candidates() -> list[Path]:
-    from pathlib import Path as P
+    """Where a database is looked for: the user's folders, then the program folder."""
+    local = admin_folders.local_appdata()
+    out = [local.joinpath(*folder, name) for folder in USER_MMDB_FOLDERS for name in MMDB_NAMES]
+    return out + [_app_data_dir() / name for name in MMDB_NAMES]
 
-    root = P(__file__).resolve().parent.parent.parent
-    return [
-        data_dir() / "GeoLite2-Country.mmdb",
-        data_dir() / "GeoLite2-City.mmdb",
-        root / "data" / "GeoLite2-Country.mmdb",
-        root / "data" / "GeoLite2-City.mmdb",
-    ]
+
+def _open_user_database(maxminddb: Any) -> Any:
+    """A database the user placed: read without following a link, then parsed in memory."""
+    local = admin_folders.local_appdata()
+    for folder in USER_MMDB_FOLDERS:
+        for name in MMDB_NAMES:
+            try:
+                data = admin_folders.read_file_no_link(local, (*folder, name), MMDB_MAX_BYTES)
+                if data:
+                    return maxminddb.open_database(io.BytesIO(data), maxminddb.MODE_FD)
+            except Exception:
+                continue
+    return None
 
 
 def _ensure_reader() -> Any:
@@ -42,7 +56,10 @@ def _ensure_reader() -> Any:
     except ImportError:
         _reader = None
         return None
-    for p in mmdb_candidates():
+    _reader = _open_user_database(maxminddb)
+    if _reader is not None:
+        return _reader
+    for p in (_app_data_dir() / name for name in MMDB_NAMES):
         if p.is_file():
             try:
                 _reader = maxminddb.open_database(str(p))

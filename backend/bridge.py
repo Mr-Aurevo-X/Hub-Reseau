@@ -17,7 +17,6 @@ if str(_BACKEND) not in sys.path:
 
 import csv
 import io
-import os
 import socket
 import time
 from typing import Any
@@ -33,6 +32,7 @@ from tools.netmap import proxycheck as mod_proxy
 from tools.netmap import shareview as mod_share
 from tools.wifikey import service as mod_wifi
 from security import PS_PRELUDE, ConfirmGate, open_unelevated, powershell_exe
+import exports  # noqa: E402
 
 class NetAdminApi:
     """NetAdmin in-process — ConfirmGate on mutators."""
@@ -337,36 +337,11 @@ class NetMapApi:
                 ]
             )
         content = buf.getvalue()
-
-        if self._window is not None and hasattr(self._window, "create_file_dialog"):
-            try:
-                import webview
-
-                result = self._window.create_file_dialog(
-                    webview.SAVE_DIALOG,
-                    save_filename="netmap-connections.csv",
-                    file_types=("CSV Files (*.csv)", "All files (*.*)"),
-                )
-                if result:
-                    path = result if isinstance(result, str) else (result[0] if result else None)
-                    if path:
-                        Path(path).write_text(content, encoding="utf-8-sig")
-                        return {"ok": True, "path": str(path), "count": len(items)}
-                    return {"ok": True, "cancelled": True}
-            except Exception as exc:  # noqa: BLE001
-                return {"ok": False, "error": str(exc)}
-
-        try:
-            import tempfile
-
-            fd, name = tempfile.mkstemp(prefix="netmap-connections-", suffix=".csv")
-            with os.fdopen(fd, "w", encoding="utf-8-sig") as fh:
-                fh.write(content)
-            tmp = Path(name)
-            open_unelevated(str(tmp))
-            return {"ok": True, "path": str(tmp), "count": len(items), "opened": True}
-        except OSError as exc:
-            return {"ok": False, "error": str(exc)}
+        result = exports.save_export(
+            self._window, content, "netmap-connections.csv", ("CSV Files (*.csv)", "All files (*.*)"))
+        if result.get("ok") and not result.get("cancelled"):
+            result["count"] = len(items)
+        return result
 
     def open_path(self, path: str = "") -> dict:
         """Open a process folder in Explorer."""
@@ -581,11 +556,14 @@ class Api(WindowChromeMixin):
         lang = str(language or "").strip().lower()
         if lang not in ("fr", "en"):
             return {"ok": False, "error": "language must be fr or en"}
-        hub_update.write_user_settings_merge({"language": lang})
+        try:
+            hub_update.write_user_settings_merge({"language": lang})
+        except (hub_update.SettingsUnreadable, OSError) as exc:
+            return {"ok": False, "error": f"user-settings.json: {exc}"}
         return {
             "ok": True,
             "language": lang,
-            "path": str(hub_update.user_settings_path()),
+            "path": str(hub_update.settings_write_path()),
         }
 
     def _set_metrics_endpoint(self, host: str = "127.0.0.1", port: int = 0) -> dict:
@@ -631,7 +609,7 @@ class Api(WindowChromeMixin):
         return {
             "ok": True,
             "checkGithubUpdates": enabled,
-            "path": str(hub_update.user_settings_path()),
+            "path": str(hub_update.settings_write_path()),
         }
 
     def set_update_check_pref(self, enabled: bool = True) -> dict:

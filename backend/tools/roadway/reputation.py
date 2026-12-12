@@ -5,7 +5,6 @@
 from __future__ import annotations
 
 import json
-import os
 import time
 import urllib.error
 import urllib.parse
@@ -13,14 +12,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+import admin_folders
 from hub_update import user_agent
 
 
 def data_dir() -> Path:
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    path = Path(local) / "Mr-Aurevo-X" / "RoadWay-X"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+    """Traffic's files: %LOCALAPPDATA%, or the protected folder when elevated (admin_folders)."""
+    return admin_folders.data_subdir("RoadWay-X")
 
 
 class ReputationService:
@@ -66,10 +64,7 @@ class ReputationService:
 
     def _persist_settings(self) -> None:
         try:
-            self._settings_path().write_text(
-                json.dumps({"enabled": self._enabled}, indent=2),
-                encoding="utf-8",
-            )
+            admin_folders.write_text_file(self._settings_path(), json.dumps({"enabled": self._enabled}, indent=2))
         except OSError:
             pass
 
@@ -82,7 +77,7 @@ class ReputationService:
                 for k, v in self._cache.items()
                 if isinstance(v, dict) and now - float(v.get("ts") or 0) < self._ttl
             }
-            self._cache_path().write_text(json.dumps(self._cache), encoding="utf-8")
+            admin_folders.write_text_file(self._cache_path(), json.dumps(self._cache))
         except OSError:
             pass
 
@@ -106,7 +101,7 @@ class ReputationService:
             if self._secrets_path().is_file():
                 existing = json.loads(self._secrets_path().read_text(encoding="utf-8-sig"))
             existing["abuseipdb_key"] = self._abuse_key
-            self._secrets_path().write_text(json.dumps(existing, indent=2), encoding="utf-8")
+            admin_folders.write_text_file(self._secrets_path(), json.dumps(existing, indent=2))
         except (OSError, json.JSONDecodeError, TypeError) as exc:
             return {"ok": False, "error": str(exc)}
         return self.get_settings()

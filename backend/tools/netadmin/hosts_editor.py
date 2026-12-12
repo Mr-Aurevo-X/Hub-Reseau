@@ -7,12 +7,12 @@ from __future__ import annotations
 import ctypes
 import ipaddress
 import json
-import os
 import re
 import subprocess
 from datetime import datetime
 from pathlib import Path
 
+import admin_folders
 from ps_args import ps_env, ps_var
 from security import PS_PRELUDE, powershell_exe, system_exe, sanitize_domains
 
@@ -27,21 +27,13 @@ def is_admin() -> bool:
         return False
 
 
-def _local_appdata() -> Path:
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    return Path(local) / "Mr-Aurevo-X"
-
-
 def backups_dir() -> Path:
-    d = _local_appdata() / "hosts-backups"
-    d.mkdir(parents=True, exist_ok=True)
-    return d
+    """%LOCALAPPDATA%\\Mr-Aurevo-X\\hosts-backups, or the protected folder when elevated."""
+    return admin_folders.data_subdir("hosts-backups")
 
 
 def profiles_dir() -> Path:
-    d = _local_appdata() / "hosts-profiles"
-    d.mkdir(parents=True, exist_ok=True)
-    return d
+    return admin_folders.data_subdir("hosts-profiles")
 
 
 def _profile_path(name: str) -> Path | None:
@@ -109,7 +101,7 @@ def write_hosts(text: str) -> dict:
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         backup = backups_dir() / f"hosts-{stamp}.bak"
         if HOSTS_PATH.is_file():
-            backup.write_bytes(HOSTS_PATH.read_bytes())
+            admin_folders.write_protected_file(backup, HOSTS_PATH.read_bytes())
         HOSTS_PATH.write_text(text, encoding="utf-8", newline="\n")
         return {"ok": True, "backup": str(backup), "path": str(HOSTS_PATH)}
     except PermissionError:
@@ -141,7 +133,7 @@ def save_profile(name: str, text: str) -> dict:
     if path is None:
         return {"ok": False, "error": "Nom de profil invalide (lettres, chiffres, . _ - espace, max 64)."}
     try:
-        path.write_text(text if isinstance(text, str) else str(text or ""), encoding="utf-8")
+        admin_folders.write_text_file(path, text if isinstance(text, str) else str(text or ""))
         return {"ok": True, "name": path.stem, "path": str(path)}
     except OSError as exc:
         return {"ok": False, "error": str(exc)}

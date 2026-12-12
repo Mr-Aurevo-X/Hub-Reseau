@@ -10,7 +10,10 @@ import threading
 from pathlib import Path
 from typing import Any, Callable
 
+import admin_folders
 from security import PS_PRELUDE, powershell_exe
+
+STARTUP_ELEVATED_ERROR = "Démarrage avec Windows indisponible : le hub tourne en administrateur"
 
 
 def app_dir() -> Path:
@@ -34,6 +37,11 @@ def is_startup_enabled() -> bool:
 
 
 def set_startup(enabled: bool = True) -> dict[str, Any]:
+    # The Startup folder is the user's: the elevated hub never creates or deletes a file
+    # there (admin_folders). Windows does not start an app that needs admin rights from
+    # it anyway.
+    if admin_folders.is_elevated():
+        return {"ok": False, "error": STARTUP_ELEVATED_ERROR, "path": str(startup_lnk_path())}
     lnk = startup_lnk_path()
     if not enabled:
         try:

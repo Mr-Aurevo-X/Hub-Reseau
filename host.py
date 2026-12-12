@@ -24,6 +24,7 @@ for _p in (_HUB_ROOT, _BACKEND):
         sys.path.insert(0, str(_p))
 
 import admin_folders  # noqa: E402
+import legacy_data  # noqa: E402
 from backend.bridge import HUB_TITLE, Api  # noqa: E402
 from js_api_guard import install_bridge_guard  # noqa: E402
 from security import drop_webview2_overrides  # noqa: E402
@@ -127,6 +128,19 @@ def _start_hub_metrics(api: Api) -> None:
     api._set_metrics_endpoint(host, port)
 
 
+def prepare_admin_data() -> None:
+    """Elevated: check the protected data folder, and copy once what an older version left.
+
+    The elevated hub writes nothing in %LOCALAPPDATA% (admin_folders, legacy_data).
+    """
+    try:
+        admin_folders.hub_data_root()
+        legacy_data.import_legacy_data()
+    except OSError as exc:
+        _startup_error(f"Dossier de données du hub refusé.\nHub data folder refused.\n\n{exc}")
+        raise SystemExit(1) from None
+
+
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--view", default="", help="Boot module view id (hash deep-link)")
@@ -142,6 +156,7 @@ def main() -> None:
         raise SystemExit(f"{HUB_TITLE} nécessite les droits administrateur.")
     if is_admin():
         drop_webview2_overrides()
+        prepare_admin_data()
     index = ui_dir() / "index.html"
     if not index.is_file():
         raise SystemExit(f"UI introuvable: {index}")

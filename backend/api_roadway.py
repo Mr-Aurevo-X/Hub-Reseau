@@ -24,6 +24,8 @@ _HOST_DIR = Path(__file__).resolve().parent
 if str(_HOST_DIR) not in sys.path:
     sys.path.insert(0, str(_HOST_DIR))
 
+import exports  # noqa: E402
+import hub_update  # noqa: E402
 from tools.roadway import actions as mod_actions  # noqa: E402
 from tools.roadway import dns_watch as mod_dns  # noqa: E402
 from tools.roadway import geoip as mod_geo  # noqa: E402
@@ -59,33 +61,17 @@ def resolve_suite_accent(default: str = DEFAULT_ACCENT) -> str:
     env = (os.environ.get(ENV_ACCENT) or "").strip()
     if env.startswith("#") and len(env) in (4, 7):
         return env
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    path = Path(local) / "Mr-Aurevo-X" / "user-settings.json"
-    if path.is_file():
-        try:
-            loaded = json.loads(path.read_text(encoding="utf-8-sig"))
-            accent = str((loaded or {}).get("accent") or "").strip()
-            if accent.startswith("#") and len(accent) in (4, 7):
-                return accent
-        except (OSError, json.JSONDecodeError, TypeError):
-            pass
-    return default
+    # Validated, read without following a link (hub_update.read_user_settings).
+    return hub_update.read_user_settings().get("accent") or default
 
 
 def resolve_suite_language(default: str = "fr") -> str:
     env = (os.environ.get(ENV_LANG) or "").strip().lower()
     if env in ("fr", "en"):
         return env
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    path = Path(local) / "Mr-Aurevo-X" / "user-settings.json"
-    if path.is_file():
-        try:
-            loaded = json.loads(path.read_text(encoding="utf-8-sig"))
-            lang = str((loaded or {}).get("language") or "").strip().lower()
-            if lang in ("fr", "en"):
-                return lang
-        except (OSError, json.JSONDecodeError, TypeError):
-            pass
+    lang = hub_update.read_user_settings().get("language")
+    if lang:
+        return lang
     return default if default in ("fr", "en") else "fr"
 
 
@@ -413,33 +399,7 @@ class RoadwayApi:
         return self._save_dialog(content, filename)
 
     def _save_dialog(self, content: str, filename: str) -> dict:
-        if webview is not None and self._window is not None and hasattr(self._window, "create_file_dialog"):
-            try:
-                result = self._window.create_file_dialog(
-                    webview.SAVE_DIALOG,
-                    save_filename=filename,
-                    file_types=("All files (*.*)",),
-                )
-                if result:
-                    path = result if isinstance(result, str) else (result[0] if result else None)
-                    if path:
-                        Path(path).write_text(content, encoding="utf-8-sig")
-                        return {"ok": True, "path": str(path)}
-                    return {"ok": True, "cancelled": True}
-            except Exception as exc:
-                return {"ok": False, "error": str(exc)}
-        try:
-            import tempfile
-
-            stem, _, ext = filename.rpartition(".")
-            fd, name = tempfile.mkstemp(prefix=stem + "-", suffix="." + ext)
-            with os.fdopen(fd, "w", encoding="utf-8-sig") as fh:
-                fh.write(content)
-            tmp = Path(name)
-            open_unelevated(str(tmp))
-            return {"ok": True, "path": str(tmp), "opened": True}
-        except OSError as exc:
-            return {"ok": False, "error": str(exc)}
+        return exports.save_export(self._window, content, filename, ("All files (*.*)",))
 
     # —— Reputation / geo / dns / capture / tray ——
     def get_reputation_settings(self) -> dict:

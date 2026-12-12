@@ -1,7 +1,19 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mr-Aurevo-X
 
-"""WebView2 profile folder of the hub (same scheme as Dashboard and SoftTunes).
+"""Folders the elevated hub may write to, and its WebView2 profile folder.
+
+Same scheme as Dashboard and SoftTunes. Rule: an elevated hub never creates, writes,
+replaces or deletes anything in a folder that programs without admin rights can change
+(%LOCALAPPDATA%, %APPDATA%, %TEMP%...): a junction placed there would turn that into an
+admin write elsewhere. Elevated, the hub's own files (Traffic settings and history,
+blocklist, reputation key, its settings, hosts backups and profiles, exports) go to
+%ProgramData%\\Mr-Aurevo-X\\Hub-Reseau\\Data\\<user SID>, created like the WebView2 folder
+below; only SYSTEM and administrators can change it, the user can read it. Files of the
+user (the shared user-settings.json, data left by an older version, a GeoLite2 database)
+are only read, without following a link (read_file_no_link).
+
+WebView2 profile:
 
 WebView2 drops the admin rights of an elevated host for its own processes (it
 "de-elevates" on launch, even when asked not to by a browser flag), so its profile folder must
@@ -27,11 +39,13 @@ from __future__ import annotations
 
 import ctypes
 import os
+import secrets
 import uuid
 from ctypes import wintypes
 from pathlib import Path
 
 APP_FOLDERS = ("Mr-Aurevo-X", "Hub-Reseau", "WebView2")
+DATA_FOLDERS = ("Mr-Aurevo-X", "Hub-Reseau", "Data")
 
 SYSTEM_SID = "S-1-5-18"
 ADMINS_SID = "S-1-5-32-544"
@@ -42,6 +56,8 @@ PARENT_SDDL = "D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)"
 # On the folder itself the user may list, add and delete what is inside
 # (0x1201ff: no DELETE, WRITE_DAC or WRITE_OWNER); inside it, modify (0x1301bf).
 LEAF_SDDL = "D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;;0x1201ff;;;{sid})(A;OICIIO;0x1301bf;;;{sid})"
+# The hub's own files when elevated: SYSTEM and administrators full, the user reads.
+DATA_LEAF_SDDL = "D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;{sid})"
 
 _FOLDERID_PROGRAM_DATA = uuid.UUID("62AB5D82-FDC1-4DC3-A9DD-070D1D495D97")
 _INVALID_ATTRIBUTES = 0xFFFFFFFF
@@ -58,6 +74,7 @@ _READ_CONTROL = 0x20000
 _WRITE_DAC = 0x40000
 _WRITE_OWNER = 0x80000
 _FILE_READ_ATTRIBUTES = 0x80
+_GENERIC_READ = 0x80000000
 _SHARE_ALL = 0x7
 _OPEN_EXISTING = 3
 _FLAG_BACKUP_SEMANTICS = 0x02000000
@@ -104,6 +121,10 @@ def _kernel32():
                               wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
     k.CreateFileW.restype = wintypes.HANDLE
     k.GetFileInformationByHandle.argtypes = [wintypes.HANDLE, ctypes.POINTER(_FILE_INFO)]
+    k.GetFinalPathNameByHandleW.argtypes = [wintypes.HANDLE, wintypes.LPWSTR, wintypes.DWORD, wintypes.DWORD]
+    k.GetFinalPathNameByHandleW.restype = wintypes.DWORD
+    k.ReadFile.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD),
+                           ctypes.c_void_p]
     return k
 
 
@@ -285,21 +306,196 @@ def _protected_dir(path: Path, sddl: str, trusted: frozenset[str],
         raise FolderError(f"folder not owned by administrators: {path}")
 
 
-def elevated_profile_dir(base: Path | None = None, user_sid: str | None = None,
-                         trusted: frozenset[str] = TRUSTED_OWNERS, parent_sddl: str = PARENT_SDDL,
-                         new_owner: str = "BA") -> Path:
-    """WebView2 profile folder for the elevated hub (see the module docstring)."""
+def _elevated_dir(folders: tuple[str, ...], leaf_sddl: str, base: Path | None, user_sid: str | None,
+                  trusted: frozenset[str], parent_sddl: str, new_owner: str) -> Path:
     base = program_data() if base is None else base
     sid = current_user_sid() if user_sid is None else user_sid
     if not sid.startswith("S-1-") or not all(p.isdigit() for p in sid[4:].split("-")):
         raise FolderError("unexpected user SID")
     folder = base
-    for part in APP_FOLDERS:
+    for part in folders:
         folder = folder / part
         _protected_dir(folder, parent_sddl, trusted, sid, new_owner)
     leaf = folder / sid
-    _protected_dir(leaf, LEAF_SDDL.format(sid=sid), trusted, sid, new_owner)
+    _protected_dir(leaf, leaf_sddl.format(sid=sid), trusted, sid, new_owner)
     return leaf
+
+
+def elevated_profile_dir(base: Path | None = None, user_sid: str | None = None,
+                         trusted: frozenset[str] = TRUSTED_OWNERS, parent_sddl: str = PARENT_SDDL,
+                         new_owner: str = "BA") -> Path:
+    """WebView2 profile folder for the elevated hub (see the module docstring)."""
+    return _elevated_dir(APP_FOLDERS, LEAF_SDDL, base, user_sid, trusted, parent_sddl, new_owner)
+
+
+def elevated_data_dir(base: Path | None = None, user_sid: str | None = None,
+                      trusted: frozenset[str] = TRUSTED_OWNERS, parent_sddl: str = PARENT_SDDL,
+                      new_owner: str = "BA") -> Path:
+    """Folder for the files the elevated hub writes: only administrators can change it."""
+    return _elevated_dir(DATA_FOLDERS, DATA_LEAF_SDDL, base, user_sid, trusted, parent_sddl, new_owner)
+
+
+def is_elevated() -> bool:
+    try:
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except (AttributeError, OSError):
+        return False
+
+
+def local_appdata() -> Path:
+    return Path(os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local"))
+
+
+_data_root: Path | None = None
+
+
+def hub_data_root() -> Path:
+    """Where the hub keeps its own files.
+
+    Not elevated (dev run, test run): %LOCALAPPDATA%\\Mr-Aurevo-X, as before.
+    Elevated: elevated_data_dir(), checked once, then kept. Raises FolderError.
+    """
+    global _data_root
+    if not is_elevated():
+        return local_appdata() / "Mr-Aurevo-X"
+    if _data_root is None:
+        _data_root = elevated_data_dir()
+    return _data_root
+
+
+def data_subdir(name: str, root: Path | None = None) -> Path:
+    """A folder of the hub's own files (RoadWay-X, hosts-backups...), created if missing.
+
+    Elevated it sits in the protected folder, where only administrators can create
+    anything: a plain mkdir there cannot meet a link. It is checked anyway.
+    """
+    if not name or any(c in name for c in "\\/:") or name in (".", ".."):
+        raise FolderError(f"bad folder name: {name!r}")
+    root = hub_data_root() if root is None else root
+    folder = root / name
+    if is_elevated():
+        try:
+            folder.mkdir(exist_ok=True)
+        except OSError as exc:
+            raise FolderError(f"cannot create {folder} ({exc.strerror})") from None
+        attrs = _kernel32().GetFileAttributesW(str(folder))
+        if attrs == _INVALID_ATTRIBUTES or not attrs & _DIRECTORY or attrs & _REPARSE_POINT:
+            raise FolderError(f"not a plain folder: {folder}")
+    else:
+        folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def write_protected_file(path: Path, data: bytes) -> None:
+    """Write a file of the hub: new temp file next to it, then replace.
+
+    The temp file is always a new file (exclusive create): a file or link left there
+    by someone else is never opened. A crash never leaves half a file.
+    """
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{secrets.token_hex(8)}.tmp")
+    with open(tmp, "xb") as fh:  # raises if the name exists: nothing is opened or removed
+        try:
+            fh.write(data)
+        except BaseException:
+            fh.close()
+            tmp.unlink()
+            raise
+    try:
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink()
+        raise
+
+
+def write_text_file(path: Path, text: str) -> None:
+    write_protected_file(path, text.encode("utf-8"))
+
+
+def _final_path(k, handle) -> str:
+    buf = ctypes.create_unicode_buffer(1024)
+    n = k.GetFinalPathNameByHandleW(handle, buf, len(buf), 0)
+    if not n or n >= len(buf):
+        raise FolderError("path unreadable")
+    return buf.value
+
+
+def _expected_path(k, root: Path, parts: tuple[str, ...]) -> str | None:
+    root_h = k.CreateFileW(str(root), 0, _SHARE_ALL, None, _OPEN_EXISTING, _FLAG_BACKUP_SEMANTICS, None)
+    if root_h in (None, _INVALID_HANDLE):
+        return None
+    try:
+        return "\\".join([_final_path(k, root_h).rstrip("\\"), *parts])
+    finally:
+        k.CloseHandle(root_h)
+
+
+def _check_parts(parts: tuple[str, ...]) -> None:
+    for part in parts:
+        if not part or part in (".", "..") or any(c in part for c in "\\/:"):
+            raise FolderError("bad path")
+
+
+def read_file_no_link(root: Path, parts: tuple[str, ...], max_bytes: int) -> bytes | None:
+    """Read root/parts... without following a link below root (elevated reads of user files).
+
+    None when the file does not exist. FolderError when a folder or the file on the
+    way is a link or junction, the file has other hard links, or is too big.
+    """
+    _check_parts(parts)
+    k = _kernel32()
+    expected = _expected_path(k, root, parts)
+    if expected is None:
+        return None
+    h = k.CreateFileW(str(root.joinpath(*parts)), _GENERIC_READ, 0x1, None, _OPEN_EXISTING,
+                      _FLAG_OPEN_REPARSE_POINT, None)
+    if h in (None, _INVALID_HANDLE):
+        return None
+    try:
+        info = _FILE_INFO()
+        if not k.GetFileInformationByHandle(h, ctypes.byref(info)):
+            raise FolderError("file unreadable")
+        if info.attrs & (_DIRECTORY | _REPARSE_POINT) or info.links != 1:
+            raise FolderError("link refused")
+        size = (info.size_hi << 32) | info.size_lo
+        if size > max_bytes:
+            raise FolderError("file too big")
+        if _final_path(k, h).lower() != expected.lower():
+            raise FolderError("link refused")
+        buf = ctypes.create_string_buffer(max(size, 1))
+        got = wintypes.DWORD()
+        if size and not k.ReadFile(h, buf, size, ctypes.byref(got), None):
+            raise FolderError("file unreadable")
+        return buf.raw[:got.value]
+    finally:
+        k.CloseHandle(h)
+
+
+def list_dir_no_link(root: Path, parts: tuple[str, ...]) -> list[str]:
+    """Names in root/parts... when it is a plain folder reached without a link, else [].
+
+    Only names: every file is then read with read_file_no_link, which checks again.
+    """
+    _check_parts(parts)
+    k = _kernel32()
+    expected = _expected_path(k, root, parts)
+    if expected is None:
+        return []
+    folder = root.joinpath(*parts)
+    h = k.CreateFileW(str(folder), 0, _SHARE_ALL, None, _OPEN_EXISTING,
+                      _FLAG_BACKUP_SEMANTICS | _FLAG_OPEN_REPARSE_POINT, None)
+    if h in (None, _INVALID_HANDLE):
+        return []
+    try:
+        info = _FILE_INFO()
+        if not k.GetFileInformationByHandle(h, ctypes.byref(info)):
+            return []
+        if not info.attrs & _DIRECTORY or info.attrs & _REPARSE_POINT:
+            raise FolderError("link refused")
+        if _final_path(k, h).lower() != expected.lower():
+            raise FolderError("link refused")
+        return sorted(e.name for e in os.scandir(folder) if e.is_file(follow_symlinks=False))
+    finally:
+        k.CloseHandle(h)
 
 
 def user_profile_dir(local_appdata: Path | None = None) -> Path:

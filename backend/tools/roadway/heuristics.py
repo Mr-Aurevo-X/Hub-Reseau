@@ -5,11 +5,11 @@
 from __future__ import annotations
 
 import json
-import os
 import time
 from pathlib import Path
 from typing import Any
 
+import admin_folders
 from .collector import COMMON_PORTS, SENSITIVE_LISTEN_PORTS, TrafficCollector
 
 DEFAULT_RULES: dict[str, dict[str, Any]] = {
@@ -69,10 +69,8 @@ DEFAULT_RULES: dict[str, dict[str, Any]] = {
 
 
 def data_dir() -> Path:
-    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-    path = Path(local) / "Mr-Aurevo-X" / "RoadWay-X"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+    """Traffic's files: %LOCALAPPDATA%, or the protected folder when elevated (admin_folders)."""
+    return admin_folders.data_subdir("RoadWay-X")
 
 
 class HeuristicsEngine:
@@ -105,10 +103,7 @@ class HeuristicsEngine:
     def _load_blocklist(self) -> list[str]:
         path = self._blocklist_path()
         if not path.is_file():
-            path.write_text(
-                "# One host/domain/IP substring per line\n",
-                encoding="utf-8",
-            )
+            admin_folders.write_text_file(path, "# One host/domain/IP substring per line\n")
             return []
         out: list[str] = []
         try:
@@ -127,10 +122,7 @@ class HeuristicsEngine:
                 if key in self._rules and isinstance(val, dict):
                     self._rules[key].update(val)
         try:
-            self._rules_path().write_text(
-                json.dumps(self._rules, indent=2, ensure_ascii=False),
-                encoding="utf-8",
-            )
+            admin_folders.write_text_file(self._rules_path(), json.dumps(self._rules, indent=2, ensure_ascii=False))
         except OSError as exc:
             return {"ok": False, "error": str(exc), "rules": self._rules}
         return {"ok": True, "rules": self._rules}
@@ -158,7 +150,7 @@ class HeuristicsEngine:
                 cleaned.append(s)
                 lines.append(s)
         try:
-            self._blocklist_path().write_text("\n".join(lines) + "\n", encoding="utf-8")
+            admin_folders.write_text_file(self._blocklist_path(), "\n".join(lines) + "\n")
         except OSError as exc:
             return {"ok": False, "error": str(exc)}
         self._blocklist = cleaned
