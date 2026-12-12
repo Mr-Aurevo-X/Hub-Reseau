@@ -19,8 +19,9 @@ const DICT = {
     collapseTitle: "Réduire la barre",
     expandTitle: "Étendre la barre",
     privacy:
-      "100 % local-first. Seule connexion hors machine : vérif. version GitHub (si activée dans À propos). Sinon zéro réseau hors actions explicites des modules.",
+      "100 % local, pas de télémétrie. Connexions automatiques : la vérif. de version GitHub (désactivable dans À propos) et, si tu les actives, les vérifs de réputation de Traffic. Le reste seulement quand tu le demandes.",
     supportAria: "Soutien optionnel",
+    supportCrypto: "Dons crypto",
     supportNote: "Si le boulot te plaît, un café — sinon profite.",
     aboutBtn: "À propos",
     aboutTitle: "À propos — Hub Network",
@@ -442,8 +443,9 @@ const DICT = {
     collapseTitle: "Collapse sidebar",
     expandTitle: "Expand sidebar",
     privacy:
-      "100% local-first. Only outbound connection: optional GitHub version check (About). Otherwise no network except explicit module actions.",
+      "100% local, no telemetry. Automatic connections: the GitHub version check (turn it off in About) and, if you turn them on, Traffic reputation lookups. Everything else only when you ask.",
     supportAria: "Optional support",
+    supportCrypto: "Crypto tips",
     supportNote: "If you like the work, a coffee — otherwise just enjoy.",
     aboutBtn: "About",
     aboutTitle: "About — Hub Network",
