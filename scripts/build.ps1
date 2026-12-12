@@ -3,18 +3,22 @@
 # Copyright (C) 2026 Mr-Aurevo-X
 <#
 .SYNOPSIS
-  Build dist\Launch-Hub-Reseau.exe and dist\Launch-Hub-Reseau.zip from a clean checkout.
+  Build dist\Launch-Hub-Reseau\ (exe + _internal) and dist\Launch-Hub-Reseau.zip from a clean checkout.
 
 .DESCRIPTION
   1. Creates .venv (gitignored) from the base Python and installs ONLY requirements.txt,
      so nothing from the global site-packages ends up in the exe.
   2. Copies the git-tracked files of ui\ and backend\ to build\stage (local logs, caches
-     and settings never ship), then runs PyInstaller (--onefile --noconsole --uac-admin).
+     and settings never ship), then runs PyInstaller (--onedir --noconsole --uac-admin).
+     The hub runs as administrator: a onefile build would unpack its UI to %TEMP%, a folder
+     that programs without admin rights can write to. The installer puts this folder in
+     Program Files instead.
   3. Regenerates THIRD_PARTY_NOTICES.md from .venv (scripts\third_party_notices.py).
-  4. Packs the portable zip: exe + version.json + LICENSE, NOTICE, THIRD_PARTY_NOTICES.md,
-     TRADEMARK.md.
+  4. Packs the portable zip: the Launch-Hub-Reseau folder + version.json + LICENSE, NOTICE,
+     THIRD_PARTY_NOTICES.md, TRADEMARK.md. Prefer the installer: a portable copy runs as
+     administrator from a folder you can write to without admin rights.
 
-  Then "installer\Build-Installer.ps1" turns dist\Launch-Hub-Reseau.exe into the setup.
+  Then "installer\Build-Installer.ps1" turns dist\Launch-Hub-Reseau\ into the setup.
 
 .PARAMETER Python
   Base interpreter used to create .venv. Default: "py -3.12" when available, else "python".
@@ -92,7 +96,7 @@ foreach ($sub in @("ui", "backend")) {
 $pyiArgs = @(
     "-m", "PyInstaller",
     "--noconfirm", "--clean",
-    "--onefile", "--noconsole", "--uac-admin", "--noupx",
+    "--onedir", "--noconsole", "--uac-admin", "--noupx",
     "--name", $OutName,
     "--paths", $Root,
     "--paths", (Join-Path $Root "backend"),
@@ -116,20 +120,23 @@ $pyiArgs += (Join-Path $Root "host.py")
 
 $env:PYINSTALLER_CONFIG_DIR = Join-Path $Work "config"
 Invoke-Native "PyInstaller" $venvPy $pyiArgs
-$exe = Join-Path $Dist "$OutName.exe"
+$appOut = Join-Path $Dist $OutName
+$exe = Join-Path $appOut "$OutName.exe"
 if (-not (Test-Path -LiteralPath $exe)) { throw "Expected output missing: $exe" }
-Write-Host ("OK {0} ({1:N1} MB)" -f $exe, ((Get-Item -LiteralPath $exe).Length / 1MB))
+$appSize = (Get-ChildItem -LiteralPath $appOut -Recurse -File | Measure-Object -Property Length -Sum).Sum
+Write-Host ("OK {0} ({1:N1} MB)" -f $appOut, ($appSize / 1MB))
 
 Invoke-Native "third-party notices" $venvPy @((Join-Path $PSScriptRoot "third_party_notices.py"))
 
 # ---- portable zip ----------------------------------------------------------------------
 if (-not $NoZip) {
+    $zipApp = Join-Path $ZipStage $OutName
     New-Item -ItemType Directory -Force -Path $ZipStage | Out-Null
-    Copy-Item -LiteralPath $exe -Destination $ZipStage -Force
+    Copy-Item -LiteralPath $appOut -Destination $ZipStage -Recurse -Force
     foreach ($name in $ZipExtras) {
         $src = Join-Path $Root $name
         if (-not (Test-Path -LiteralPath $src)) { throw "$name missing: it must ship in the zip" }
-        Copy-Item -LiteralPath $src -Destination $ZipStage -Force
+        Copy-Item -LiteralPath $src -Destination $zipApp -Force
     }
     $zip = Join-Path $Dist "$OutName.zip"
     if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }

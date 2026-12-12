@@ -33,6 +33,9 @@
 #ifndef CloseRunningApp
   #define CloseRunningApp 0
 #endif
+#ifndef ProgramFilesOnly
+  #define ProgramFilesOnly 0
+#endif
 
 ; AppId must be "{{GUID}" in [Setup] ("{{" = literal "{").
 #define AppIdEsc "{{" + AppGuid + "}"
@@ -57,8 +60,14 @@ VersionInfoCopyright=(c) {#Publisher}
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
+#if ProgramFilesOnly
+; Admin app: always {autopf}\<AppName>, a folder programs without admin rights cannot change.
+DisableDirPage=yes
+UsePreviousAppDir=no
+#else
 DisableDirPage=auto
 UsePreviousAppDir=yes
+#endif
 UsePreviousLanguage=yes
 ShowLanguageDialog=auto
 

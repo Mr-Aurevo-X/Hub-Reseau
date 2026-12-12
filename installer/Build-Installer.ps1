@@ -138,6 +138,8 @@ $icon = Resolve-AppPath $AppRoot ([string](Get-Prop $cfg 'icon' 'brand-icon.ico'
 $privileges = ([string](Get-Prop $cfg 'privileges' 'lowest')).ToLowerInvariant()
 if ($privileges -notin 'lowest', 'admin') { throw "installer.json: privileges must be 'lowest' or 'admin'" }
 $url = [string](Get-Prop $cfg 'url' '')
+$programFilesOnly = [bool](Get-Prop $cfg 'programFilesOnly' $false)
+if ($programFilesOnly -and $privileges -ne 'admin') { throw "installer.json: programFilesOnly needs privileges 'admin'" }
 $publisher = [string](Get-Prop $cfg 'publisher' 'Mr-Aurevo-X')
 $prereq = Get-Prop $cfg 'prerequisites' $null
 $webview2 = [bool](Get-Prop $prereq 'webview2' $false)
@@ -233,6 +235,7 @@ $lines.Add(('#define PrereqWebView2 {0}' -f [int]$webview2))
 $lines.Add(('#define DesktopIconChecked {0}' -f [int][bool](Get-Prop $cfg 'desktopIconChecked' $false)))
 $lines.Add(('#define RunAfterInstall {0}' -f [int][bool](Get-Prop $cfg 'runAfterInstall' $true)))
 $lines.Add(('#define CloseRunningApp {0}' -f [int][bool](Get-Prop $cfg 'closeRunningApp' $false)))
+$lines.Add(('#define ProgramFilesOnly {0}' -f [int]$programFilesOnly))
 $paramsFile = Join-Path $workDir 'params.iss'
 [IO.File]::WriteAllText($paramsFile, (($lines -join "`r`n") + "`r`n"), (New-Object System.Text.UTF8Encoding($true)))
 
