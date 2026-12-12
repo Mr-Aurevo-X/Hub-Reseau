@@ -53,7 +53,7 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` | A shortcut, only if you turn on "start with Windows" in Traffic. |
 | `%TEMP%\netmap-connections.csv` or a path you choose | Connection exports you request. |
 
-Changes the app makes to Windows **only when you confirm them**: the `hosts` file, DNS servers, firewall rules, network adapter settings, user proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`). WifiKey only displays Wi-Fi keys that Windows already stores; it does not copy them elsewhere.
+Changes the app makes to Windows **only when you confirm them**: the `hosts` file, DNS servers, firewall rules, IP and Winsock reset, ending a process, user proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`). WifiKey only displays Wi-Fi keys that Windows already stores; it does not copy them elsewhere.
 
 ## How to remove everything
 
