@@ -142,3 +142,24 @@ def test_webview2_data_folder_is_set_by_the_hub_itself(monkeypatch, tmp_path):
     (data_dir / "EBWebView").mkdir(parents=True)
     host.remove_webview_data_dir(data_dir)
     assert not data_dir.exists()
+
+
+@windows_only
+def test_metrics_port_cannot_be_shared_with_another_program():
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    from metrics_server import MetricsServer
+
+    other = ThreadingHTTPServer(("127.0.0.1", 0), BaseHTTPRequestHandler)
+    try:
+        with pytest.raises(OSError):
+            MetricsServer(("127.0.0.1", other.server_address[1]), BaseHTTPRequestHandler)
+    finally:
+        other.server_close()
+
+    ours = MetricsServer(("127.0.0.1", 0), BaseHTTPRequestHandler)
+    try:
+        with pytest.raises(OSError):
+            ThreadingHTTPServer(("127.0.0.1", ours.server_address[1]), BaseHTTPRequestHandler)
+    finally:
+        ours.server_close()

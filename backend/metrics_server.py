@@ -52,7 +52,7 @@ except Exception:
 _hw_cache: dict | None = None
 _hw_lock = threading.Lock()
 _nvml_ok = False
-_httpd: ThreadingHTTPServer | None = None
+_httpd: MetricsServer | None = None
 _thread: threading.Thread | None = None
 
 
@@ -447,6 +447,22 @@ def collect_metrics() -> dict:
     }
 
 
+class MetricsServer(ThreadingHTTPServer):
+    """HTTP server that owns its port alone.
+
+    ThreadingHTTPServer sets SO_REUSEADDR, which on Windows lets another program bind the
+    same port and receive the page's requests, access key included. Bind exclusively; when
+    the port is taken, binding fails and the hub falls back to a free port.
+    """
+
+    allow_reuse_address = False
+
+    def server_bind(self) -> None:
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 class MetricsHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt: str, *args) -> None:
         # Silent when embedded in pythonw / PCCommand.exe — never print to a console.
@@ -531,7 +547,7 @@ def start_metrics_server(host: str = HOST, port: int = PORT) -> tuple[str, int]:
         threading.Thread(target=hardware_info, daemon=True).start()
         psutil.cpu_percent(interval=None)
 
-    httpd = ThreadingHTTPServer((host, port), MetricsHandler)
+    httpd = MetricsServer((host, port), MetricsHandler)
     httpd.daemon_threads = True
     _httpd = httpd
 
