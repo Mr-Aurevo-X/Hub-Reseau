@@ -7,6 +7,8 @@ from __future__ import annotations
 import ctypes
 import subprocess
 
+from security import system_exe
+
 
 def is_admin() -> bool:
     try:
@@ -42,7 +44,7 @@ def normalize_profile(profile: str) -> str | None:
 def list_profiles() -> dict:
     try:
         proc = subprocess.run(
-            ["netsh", "wlan", "show", "profiles"],
+            [system_exe("netsh.exe"), "wlan", "show", "profiles"],
             capture_output=True,
             timeout=30,
             creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
@@ -70,7 +72,7 @@ def get_key(profile: str) -> dict:
         return {"ok": False, "error": "Profil invalide"}
     try:
         proc = subprocess.run(
-            ["netsh", "wlan", "show", "profile", f"name={name}", "key=clear"],
+            [system_exe("netsh.exe"), "wlan", "show", "profile", f"name={name}", "key=clear"],
             capture_output=True,
             timeout=30,
             creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,

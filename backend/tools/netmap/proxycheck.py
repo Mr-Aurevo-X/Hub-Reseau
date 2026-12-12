@@ -6,11 +6,12 @@ from __future__ import annotations
 from typing import Any
 
 from ps_args import ps_env, ps_var
+from security import PS_TRUSTED_MODULES, powershell_exe, system_exe
 
 def _ps_json(script: str, timeout: int = 90, args: dict[str, object] | None = None):
     import json, subprocess
     proc = subprocess.run(
-        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
+        [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_TRUSTED_MODULES + script],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
         creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
         env=ps_env(args or {}),
@@ -45,7 +46,7 @@ def _run_cmd_text(args, timeout=120):
 
 def read_proxies() -> dict[str, Any]:
     try:
-        winhttp, _rc = _run_cmd_text(["netsh", "winhttp", "show", "proxy"])
+        winhttp, _rc = _run_cmd_text([system_exe("netsh.exe"), "winhttp", "show", "proxy"])
         script = r"""
 $ErrorActionPreference = 'SilentlyContinue'
 $paths = @(

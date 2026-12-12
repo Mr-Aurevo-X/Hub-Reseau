@@ -7,6 +7,8 @@ from __future__ import annotations
 import ctypes
 import subprocess
 
+from security import system_exe
+
 
 def is_admin() -> bool:
     try:
@@ -33,8 +35,8 @@ def reset_ip() -> dict:
     if not is_admin():
         return {"ok": False, "error": "Administrateur requis", "needsAdmin": True}
     try:
-        release_out, release_rc = _run_cmd(["ipconfig", "/release"], timeout=60)
-        renew_out, renew_rc = _run_cmd(["ipconfig", "/renew"], timeout=120)
+        release_out, release_rc = _run_cmd([system_exe("ipconfig.exe"), "/release"], timeout=60)
+        renew_out, renew_rc = _run_cmd([system_exe("ipconfig.exe"), "/renew"], timeout=120)
         output = f"=== ipconfig /release ===\n{release_out}\n\n=== ipconfig /renew ===\n{renew_out}"
         ok = renew_rc == 0 or release_rc == 0
         return {
@@ -53,7 +55,7 @@ def reset_winsock() -> dict:
     if not is_admin():
         return {"ok": False, "error": "Administrateur requis", "needsAdmin": True}
     try:
-        out, rc = _run_cmd(["netsh", "winsock", "reset"], timeout=60)
+        out, rc = _run_cmd([system_exe("netsh.exe"), "winsock", "reset"], timeout=60)
         return {
             "ok": rc == 0,
             "output": out,

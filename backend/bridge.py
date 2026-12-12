@@ -33,7 +33,7 @@ from tools.netmap import proxycheck as mod_proxy
 from tools.netmap import shareview as mod_share
 from tools.netmap.sitecheck import SiteCheckService
 from tools.wifikey import service as mod_wifi
-from security import ConfirmGate
+from security import PS_TRUSTED_MODULES, ConfirmGate, open_unelevated, powershell_exe
 from suite_launch import launch_suite_app, resolve_suite_accent, resolve_suite_language
 
 class NetAdminApi:
@@ -398,15 +398,17 @@ class NetMapApi:
         try:
             import tempfile
 
-            tmp = Path(tempfile.gettempdir()) / "netmap-connections.csv"
-            tmp.write_text(content, encoding="utf-8-sig")
-            os.startfile(str(tmp))  # type: ignore[attr-defined]
+            fd, name = tempfile.mkstemp(prefix="netmap-connections-", suffix=".csv")
+            with os.fdopen(fd, "w", encoding="utf-8-sig") as fh:
+                fh.write(content)
+            tmp = Path(name)
+            open_unelevated(str(tmp))
             return {"ok": True, "path": str(tmp), "count": len(items), "opened": True}
         except OSError as exc:
             return {"ok": False, "error": str(exc)}
 
     def open_path(self, path: str = "") -> dict:
-        """Open process folder in Explorer — SoT NetMap."""
+        """Open a process folder in Explorer."""
         path_n = (path or "").strip()
         if not path_n:
             return {"ok": False, "error": "Chemin vide"}
@@ -417,7 +419,7 @@ class NetMapApi:
         if not folder.is_dir():
             return {"ok": False, "error": "Dossier introuvable"}
         try:
-            os.startfile(str(folder))  # type: ignore[attr-defined]
+            open_unelevated(str(folder))
             return {"ok": True, "path": str(folder)}
         except OSError as exc:
             return {"ok": False, "error": str(exc)}
@@ -487,12 +489,12 @@ def is_admin() -> bool:
 
 def _ps_json(script: str, timeout: int = 20) -> Any:
     cmd = [
-        "powershell",
+        powershell_exe(),
         "-NoProfile",
         "-ExecutionPolicy",
         "Bypass",
         "-Command",
-        script,
+        PS_TRUSTED_MODULES + script,
     ]
     flags = subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0
     proc = subprocess.run(cmd, capture_output=True, timeout=timeout, creationflags=flags, text=True)

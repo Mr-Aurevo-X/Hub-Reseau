@@ -4,10 +4,13 @@
 # Hosts-file domain checks and host-side confirmation tokens.
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import hmac
+import os
 import re
 import secrets
+import subprocess
 import time
 from typing import Any
 
@@ -140,3 +143,46 @@ class ConfirmGate:
             hashlib.sha256,
         ).hexdigest()
         return hmac.compare_digest(sig, want)
+
+
+def system32() -> str:
+    """Windows' System32 folder, asked from Windows (not from environment variables)."""
+    buf = ctypes.create_unicode_buffer(260)
+    try:
+        n = ctypes.windll.kernel32.GetSystemDirectoryW(buf, 260)
+    except (AttributeError, OSError):
+        n = 0
+    return buf.value if 0 < n < 260 else r"C:\Windows\System32"
+
+
+def system_exe(name: str) -> str:
+    """Full path of a System32 program, so a same-named file in the current
+    folder is never started with the hub's admin rights."""
+    return os.path.join(system32(), name)
+
+
+def powershell_exe() -> str:
+    return os.path.join(system32(), "WindowsPowerShell", "v1.0", "powershell.exe")
+
+
+# PowerShell 5.1 always puts the user's Documents module folder first in
+# PSModulePath; an elevated script must not auto-load a module from there.
+PS_TRUSTED_MODULES = "$env:PSModulePath = Join-Path $PSHOME 'Modules'\n"
+
+
+def open_unelevated(target: str) -> None:
+    """Open a file, folder or https URL with its default app, without admin rights.
+
+    explorer.exe hands the request to the desktop shell, which runs with the
+    user's normal rights; os.startfile from the elevated hub would start the
+    browser or the spreadsheet app as admin.
+    """
+    try:
+        elevated = bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except (AttributeError, OSError):
+        elevated = False
+    if not elevated:
+        os.startfile(target)  # type: ignore[attr-defined]
+        return
+    explorer = os.path.join(os.path.dirname(system32()), "explorer.exe")
+    subprocess.Popen([explorer, target], shell=False)

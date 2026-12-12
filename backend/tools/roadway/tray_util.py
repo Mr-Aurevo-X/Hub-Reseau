@@ -10,6 +10,8 @@ import threading
 from pathlib import Path
 from typing import Any, Callable
 
+from security import PS_TRUSTED_MODULES, powershell_exe
+
 
 def app_dir() -> Path:
     if getattr(sys, "frozen", False):
@@ -67,7 +69,7 @@ $s.Save()
         import subprocess
 
         subprocess.run(
-            ["powershell", "-NoProfile", "-Command", ps],
+            [powershell_exe(), "-NoProfile", "-Command", PS_TRUSTED_MODULES + ps],
             capture_output=True,
             timeout=15,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),

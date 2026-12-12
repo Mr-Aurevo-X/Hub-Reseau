@@ -9,13 +9,15 @@ import time
 from collections import deque
 from typing import Any
 
+from security import PS_TRUSTED_MODULES, powershell_exe
+
 _recent: deque[dict[str, Any]] = deque(maxlen=200)
 
 
 def _run_ps(script: str, timeout: float = 8.0) -> str:
     try:
         proc = subprocess.run(
-            ["powershell", "-NoProfile", "-Command", script],
+            [powershell_exe(), "-NoProfile", "-Command", PS_TRUSTED_MODULES + script],
             capture_output=True,
             text=True,
             timeout=timeout,

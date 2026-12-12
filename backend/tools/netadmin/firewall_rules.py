@@ -10,6 +10,7 @@ import subprocess
 from typing import Any
 
 from ps_args import ps_env, ps_var
+from security import PS_TRUSTED_MODULES, powershell_exe
 
 
 def is_admin() -> bool:
@@ -21,12 +22,12 @@ def is_admin() -> bool:
 
 def _ps_json(script: str, timeout: int = 60) -> Any:
     cmd = [
-        "powershell",
+        powershell_exe(),
         "-NoProfile",
         "-ExecutionPolicy",
         "Bypass",
         "-Command",
-        script,
+        PS_TRUSTED_MODULES + script,
     ]
     proc = subprocess.run(
         cmd,
@@ -130,7 +131,7 @@ def set_rule_enabled(name: str, enabled: bool) -> dict:
             f"catch {{ $_.Exception.Message }}"
         )
         proc = subprocess.run(
-            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
+            [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_TRUSTED_MODULES + script],
             capture_output=True,
             text=True,
             encoding="utf-8",

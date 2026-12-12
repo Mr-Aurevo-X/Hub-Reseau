@@ -15,6 +15,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from security import open_unelevated
+
 # Where this build comes from; sent as the User-Agent of the app's own requests.
 BUILD_ORIGIN = "https://github.com/Mr-Aurevo-X/Hub-Reseau"
 _UA_CACHE: str | None = None
@@ -493,7 +495,7 @@ def open_release_url(url: str) -> dict[str, Any]:
     ):
         return {"ok": False, "error": "release URL rejected"}
     try:
-        os.startfile(raw)  # type: ignore[attr-defined]
+        open_unelevated(raw)
         return {"ok": True, "url": raw}
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "error": str(exc), "url": raw}
@@ -511,7 +513,7 @@ def open_support_url(kind: str) -> dict[str, Any]:
     if parsed.scheme != "https" or host not in _ALLOWED_SUPPORT_HOSTS:
         return {"ok": False, "error": "support URL rejected"}
     try:
-        os.startfile(url)  # type: ignore[attr-defined]
+        open_unelevated(url)
         return {"ok": True, "kind": key, "url": url}
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "error": str(exc), "url": url}

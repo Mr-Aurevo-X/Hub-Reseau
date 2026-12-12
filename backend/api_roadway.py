@@ -35,7 +35,7 @@ from tools.roadway.collector import TrafficCollector  # noqa: E402
 from tools.roadway.heuristics import HeuristicsEngine  # noqa: E402
 from tools.roadway.reputation import ReputationService  # noqa: E402
 from tools.roadway.trust import TrustStore  # noqa: E402
-from security import ConfirmGate  # noqa: E402
+from security import ConfirmGate, open_unelevated  # noqa: E402
 
 DEFAULT_ACCENT = "#e03545"
 ENV_ACCENT = "MRAUREVOX_ACCENT"
@@ -326,7 +326,7 @@ class RoadwayApi:
 
         path = data_dir()
         try:
-            os.startfile(str(path))  # type: ignore[attr-defined]
+            open_unelevated(str(path))
             return {"ok": True, "path": str(path)}
         except OSError as exc:
             return {"ok": False, "error": str(exc), "path": str(path)}
@@ -472,9 +472,12 @@ class RoadwayApi:
         try:
             import tempfile
 
-            tmp = Path(tempfile.gettempdir()) / filename
-            tmp.write_text(content, encoding="utf-8-sig")
-            os.startfile(str(tmp))  # type: ignore[attr-defined]
+            stem, _, ext = filename.rpartition(".")
+            fd, name = tempfile.mkstemp(prefix=stem + "-", suffix="." + ext)
+            with os.fdopen(fd, "w", encoding="utf-8-sig") as fh:
+                fh.write(content)
+            tmp = Path(name)
+            open_unelevated(str(tmp))
             return {"ok": True, "path": str(tmp), "opened": True}
         except OSError as exc:
             return {"ok": False, "error": str(exc)}

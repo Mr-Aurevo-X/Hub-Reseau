@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from ps_args import ps_env, ps_var
+from security import PS_TRUSTED_MODULES, powershell_exe
 
 
 def data_dir() -> Path:
@@ -170,12 +171,12 @@ class AlertStore:
             try:
                 subprocess.Popen(
                     [
-                        "powershell",
+                        powershell_exe(),
                         "-NoProfile",
                         "-WindowStyle",
                         "Hidden",
                         "-Command",
-                        script,
+                        PS_TRUSTED_MODULES + script,
                     ],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,

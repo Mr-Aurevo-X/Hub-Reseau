@@ -51,7 +51,7 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 | `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\` and `hosts-profiles\` | Backups of your `hosts` file made before each change, and saved hosts profiles. |
 | `%LOCALAPPDATA%\PCCommand\` | Version metadata left by older versions. This version only reads it. |
 | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` | A shortcut, only if you turn on "start with Windows" in Traffic. |
-| `%TEMP%\netmap-connections.csv` or a path you choose | Connection exports you request. |
+| `%TEMP%\netmap-connections-*.csv`, `%TEMP%\traffic-*` or a path you choose | Exports you request. |
 
 Changes the app makes to Windows **only when you confirm them**: the `hosts` file, DNS servers, firewall rules, IP and Winsock reset, ending a process, user proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`). WifiKey only displays Wi-Fi keys that Windows already stores; it does not copy them elsewhere.
 

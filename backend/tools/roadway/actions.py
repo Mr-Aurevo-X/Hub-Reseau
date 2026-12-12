@@ -5,12 +5,13 @@
 from __future__ import annotations
 
 import ipaddress
-import os
 import subprocess
 from pathlib import Path
 from typing import Any
 
 import psutil
+
+from security import open_unelevated, system_exe
 
 _PROTECTED_PIDS = frozenset({0, 4})
 _PROTECTED_NAMES = frozenset(
@@ -51,7 +52,7 @@ def open_process_folder(pid: int = 0, path: str = "") -> dict[str, Any]:
     if not folder.is_dir():
         return {"ok": False, "error": "Dossier introuvable"}
     try:
-        os.startfile(str(folder))  # type: ignore[attr-defined]
+        open_unelevated(str(folder))
         return {"ok": True, "path": str(folder)}
     except OSError as exc:
         return {"ok": False, "error": str(exc)}
@@ -123,7 +124,7 @@ def block_remote(
     name = "".join(c if c.isalnum() or c in " ._-" else "_" for c in name)[:60]
     remote = f"{ip_n},{port_n}" if port_n > 0 else ip_n
     cmd = [
-        "netsh",
+        system_exe("netsh.exe"),
         "advfirewall",
         "firewall",
         "add",

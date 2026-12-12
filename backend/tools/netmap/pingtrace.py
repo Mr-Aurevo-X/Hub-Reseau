@@ -7,6 +7,8 @@ import re
 import subprocess
 from typing import Any
 
+from security import system_exe
+
 def _run_cmd(args: list[str], timeout: int = 120) -> tuple[str, int]:
     proc = subprocess.run(
         args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
@@ -39,9 +41,9 @@ def _parse_ping_stats(text: str) -> dict[str, Any]:
 def run_ping_trace(host: str = "") -> dict[str, Any]:
     try:
         host_n = _sanitize_host(host)
-        ping_out, ping_rc = _run_cmd(["ping", "-n", "4", host_n], timeout=90)
+        ping_out, ping_rc = _run_cmd([system_exe("ping.exe"), "-n", "4", host_n], timeout=90)
         try:
-            trace_out, trace_rc = _run_cmd(["tracert", "-d", host_n], timeout=180)
+            trace_out, trace_rc = _run_cmd([system_exe("tracert.exe"), "-d", host_n], timeout=180)
         except subprocess.TimeoutExpired:
             trace_out, trace_rc = "(tracert timeout)", 1
         stats = _parse_ping_stats(ping_out)

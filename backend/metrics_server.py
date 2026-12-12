@@ -19,6 +19,8 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
+from security import PS_TRUSTED_MODULES, powershell_exe
+
 HOST = "127.0.0.1"
 PORT = 8765
 
@@ -57,7 +59,7 @@ _thread: threading.Thread | None = None
 def _run_ps(cmd: str, timeout: float = 4.0) -> str:
     try:
         r = subprocess.run(
-            ["powershell", "-NoProfile", "-NonInteractive", "-Command", cmd],
+            [powershell_exe(), "-NoProfile", "-NonInteractive", "-Command", PS_TRUSTED_MODULES + cmd],
             capture_output=True,
             timeout=timeout,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
