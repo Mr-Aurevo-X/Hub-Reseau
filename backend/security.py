@@ -167,7 +167,11 @@ def powershell_exe() -> str:
 
 # PowerShell 5.1 always puts the user's Documents module folder first in
 # PSModulePath; an elevated script must not auto-load a module from there.
-PS_TRUSTED_MODULES = "$env:PSModulePath = Join-Path $PSHOME 'Modules'\n"
+PS_PRELUDE = (
+    "$env:PSModulePath = Join-Path $PSHOME 'Modules'\n"
+    # Windows PowerShell writes redirected output in the console code page otherwise.
+    "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8\n"
+)
 
 
 def open_unelevated(target: str) -> None:

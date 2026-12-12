@@ -10,7 +10,7 @@ import threading
 from pathlib import Path
 from typing import Any, Callable
 
-from security import PS_TRUSTED_MODULES, powershell_exe
+from security import PS_PRELUDE, powershell_exe
 
 
 def app_dir() -> Path:
@@ -69,7 +69,7 @@ $s.Save()
         import subprocess
 
         subprocess.run(
-            [powershell_exe(), "-NoProfile", "-Command", PS_TRUSTED_MODULES + ps],
+            [powershell_exe(), "-NoProfile", "-Command", PS_PRELUDE + ps],
             capture_output=True,
             timeout=15,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from ps_args import ps_env, ps_var
-from security import PS_TRUSTED_MODULES, powershell_exe
+from security import PS_PRELUDE, powershell_exe
 
 
 def data_dir() -> Path:
@@ -183,7 +183,7 @@ class AlertStore:
                         "-WindowStyle",
                         "Hidden",
                         "-Command",
-                        PS_TRUSTED_MODULES + script,
+                        PS_PRELUDE + script,
                     ],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,

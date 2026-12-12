@@ -6,12 +6,12 @@ from __future__ import annotations
 from typing import Any
 
 from ps_args import ps_env, ps_var
-from security import PS_TRUSTED_MODULES, powershell_exe, system_exe
+from security import PS_PRELUDE, powershell_exe, system_exe
 
 def _ps_json(script: str, timeout: int = 90, args: dict[str, object] | None = None):
     import json, subprocess
     proc = subprocess.run(
-        [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_TRUSTED_MODULES + script],
+        [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_PRELUDE + script],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
         creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
         env=ps_env(args or {}),
@@ -37,7 +37,7 @@ def _normalize_rows(data):
 def _run_cmd_text(args, timeout=120):
     import subprocess
     proc = subprocess.run(
-        args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
+        args, capture_output=True, text=True, encoding="oem", errors="replace", timeout=timeout,
         creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
     )
     out = (proc.stdout or "") + (proc.stderr or "")

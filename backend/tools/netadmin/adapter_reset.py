@@ -22,7 +22,7 @@ def _run_cmd(args: list[str], timeout: int = 120) -> tuple[str, int]:
         args,
         capture_output=True,
         text=True,
-        encoding="utf-8",
+        encoding="oem",
         errors="replace",
         timeout=timeout,
         creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,

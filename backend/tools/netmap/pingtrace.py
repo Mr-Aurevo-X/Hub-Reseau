@@ -11,7 +11,7 @@ from security import system_exe
 
 def _run_cmd(args: list[str], timeout: int = 120) -> tuple[str, int]:
     proc = subprocess.run(
-        args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
+        args, capture_output=True, text=True, encoding="oem", errors="replace", timeout=timeout,
         creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
     )
     out = (proc.stdout or "") + (proc.stderr or "")

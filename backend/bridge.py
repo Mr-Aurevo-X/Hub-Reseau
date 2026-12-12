@@ -32,7 +32,7 @@ from tools.netmap import pingtrace as mod_ping
 from tools.netmap import proxycheck as mod_proxy
 from tools.netmap import shareview as mod_share
 from tools.wifikey import service as mod_wifi
-from security import PS_TRUSTED_MODULES, ConfirmGate, open_unelevated, powershell_exe
+from security import PS_PRELUDE, ConfirmGate, open_unelevated, powershell_exe
 
 class NetAdminApi:
     """NetAdmin in-process — ConfirmGate on mutators."""
@@ -455,10 +455,12 @@ def _ps_json(script: str, timeout: int = 20) -> Any:
         "-ExecutionPolicy",
         "Bypass",
         "-Command",
-        PS_TRUSTED_MODULES + script,
+        PS_PRELUDE + script,
     ]
     flags = subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0
-    proc = subprocess.run(cmd, capture_output=True, timeout=timeout, creationflags=flags, text=True)
+    proc = subprocess.run(
+        cmd, capture_output=True, timeout=timeout, creationflags=flags, text=True, encoding="utf-8", errors="replace"
+    )
     out = (proc.stdout or "").strip()
     if not out:
         return None

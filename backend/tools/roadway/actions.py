@@ -142,6 +142,8 @@ def block_remote(
             cmd,
             capture_output=True,
             text=True,
+            encoding="oem",
+            errors="replace",
             timeout=20,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )

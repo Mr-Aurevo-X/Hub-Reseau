@@ -10,7 +10,7 @@ import subprocess
 from typing import Any
 
 from ps_args import ps_env, ps_var
-from security import PS_TRUSTED_MODULES, powershell_exe
+from security import PS_PRELUDE, powershell_exe
 
 _CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
@@ -65,7 +65,7 @@ def _decode(data: bytes | str | None) -> str:
 
 def _ps_json(script: str, timeout: int = 90, args: dict[str, object] | None = None) -> Any:
     proc = subprocess.run(
-        [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_TRUSTED_MODULES + script],
+        [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_PRELUDE + script],
         capture_output=True,
         timeout=timeout,
         creationflags=_CREATE_NO_WINDOW,

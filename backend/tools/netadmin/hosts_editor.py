@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from ps_args import ps_env, ps_var
-from security import PS_TRUSTED_MODULES, powershell_exe, system_exe, sanitize_domains
+from security import PS_PRELUDE, powershell_exe, system_exe, sanitize_domains
 
 HOSTS_PATH = Path(r"C:\Windows\System32\drivers\etc\hosts")
 _SAFE_PROFILE = re.compile(r"^[A-Za-z0-9._\- ]{1,64}$")
@@ -165,7 +165,7 @@ def flush_dns() -> dict:
             [system_exe("ipconfig.exe"), "/flushdns"],
             capture_output=True,
             text=True,
-            encoding="utf-8",
+            encoding="oem",
             errors="replace",
             timeout=30,
             creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
@@ -198,7 +198,7 @@ try {{
 }}
 """
         proc = subprocess.run(
-            [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_TRUSTED_MODULES + script],
+            [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_PRELUDE + script],
             capture_output=True,
             text=True,
             encoding="utf-8",
