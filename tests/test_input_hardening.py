@@ -176,3 +176,18 @@ def test_metrics_port_cannot_be_shared_with_another_program():
             ThreadingHTTPServer(("127.0.0.1", ours.server_address[1]), BaseHTTPRequestHandler)
     finally:
         ours.server_close()
+
+
+def test_setup_launches_the_app_as_the_original_user():
+    root = Path(__file__).resolve().parents[1] / "installer"
+    launches = [
+        line
+        for iss in sorted(root.glob("*.iss"))
+        for line in iss.read_text(encoding="utf-8-sig").splitlines()
+        if line.startswith("Filename:") and "postinstall" in line
+    ]
+    assert launches, "no launch entry after setup"
+    for line in launches:
+        flags = line.split("Flags:", 1)[1].split()
+        assert "runasoriginaluser" in flags and "shellexec" in flags, line
+        assert "runascurrentuser" not in flags, line

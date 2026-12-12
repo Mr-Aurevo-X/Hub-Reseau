@@ -126,8 +126,10 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#ExeName}"; WorkingDir: "{ap
 #if RunAfterInstall
 ; shellexec: an exe with a requireAdministrator manifest started from a per-user
 ; (non-elevated) setup needs ShellExecute to get its UAC prompt; harmless otherwise.
+; runasoriginaluser: the setup runs as administrator; the app starts as the user who ran
+; it and asks for elevation itself, without the setup's admin token or environment.
 [Run]
-Filename: "{app}\{#ExeName}"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent shellexec
+Filename: "{app}\{#ExeName}"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent shellexec runasoriginaluser
 #endif
 
 ; ---- optional includes -------------------------------------------------------
