@@ -28,11 +28,10 @@ Run the setup inside the sandbox. Windows Sandbox includes WebView2 on current W
 
 ## 3. Running from source
 
-Use a dedicated Python interpreter (3.12.x) and the exact pins of `requirements.txt`:
+Use a dedicated virtual environment with the exact pins of `requirements.txt`. `Build.cmd` creates it in `.venv` (Python 3.12 or later), and `Lancer.cmd` uses it when it exists:
 
 ```bat
-py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
+Build.cmd
 Lancer.cmd
 ```
 

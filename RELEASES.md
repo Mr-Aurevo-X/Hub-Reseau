@@ -23,7 +23,7 @@ Prerelease tags named `*-beta.*` (GitHub prerelease flag). Expect breakage. Not 
 
 ## Nightly / Dev
 
-Convention only: `nightly-YYYYMMDD`. No public automated nightly pipeline in this inner-source model. Dev builds stay with the owner.
+Convention only: `nightly-YYYYMMDD`. There is no automated nightly build; build from source to try the latest commit.
 
 ## Isolation
 
@@ -31,6 +31,10 @@ Keep the installer of a known-good version and use Windows Sandbox when you want
 
 ## Release history
 
+- **v2.1.0**: License changed to GPL-3.0-or-later (versions 2.0.6 and earlier stay under the
+  PolyForm Noncommercial License 1.0.0); source and build script in the repository. Values from
+  the network or the user no longer go into PowerShell code, the local metrics API needs a
+  per-session key, and the About page shows the version, the license and the source link.
 - **v2.0.6**: clean build from a dedicated virtual environment (smaller exe, only the hub's own
   dependencies; scapy is no longer bundled, so the optional PCAP capture is unavailable in the
   Windows build). The portable zip now ships `LICENSE` and `NOTICE`. The installer refuses to
