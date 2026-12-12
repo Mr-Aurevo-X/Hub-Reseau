@@ -40,8 +40,8 @@ from other sources, and the SmartScreen warning on unsigned builds.
   (`backend/ps_args.py`).
 - System-changing actions need a short-lived confirmation token issued by the backend
   (`ConfirmGate` in `backend/security.py`), not only a dialog in the page.
-- The metrics server listens on `127.0.0.1` only, needs a per-session key and refuses other
-  `Host` names.
+- The metrics server listens on `127.0.0.1` only, needs a per-session key, refuses other
+  `Host` names and binds its port exclusively, so no other program can listen on it too.
 - Links opened in the browser are allowlisted in `backend/hub_update.py`.
 - The page can call only the methods listed in `tests/test_js_api_surface.py`. The bridge refuses
   any other name, private attributes included (`backend/js_api_guard.py`).
