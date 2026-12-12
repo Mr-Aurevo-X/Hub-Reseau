@@ -116,6 +116,10 @@ def test_bridge_refuses_names_that_are_not_listed(monkeypatch: pytest.MonkeyPatc
     install_bridge_guard(Api())
     bridge = webview_util.js_bridge_call
     for name in (
+        "_x.y",
+        "__class__",
+        "not_a_method",
+        "netadmin.not_a_method",
         "_window.load_url",
         "_window.evaluate_js",
         "netadmin._confirm.issue",
@@ -128,6 +132,6 @@ def test_bridge_refuses_names_that_are_not_listed(monkeypatch: pytest.MonkeyPatc
     ):
         bridge(None, name, [], "1")
     assert calls == []
-    for name in ("get_app_version", "netadmin.read_hosts", *sorted(PYWEBVIEW_BRIDGE_CALLS)):
+    for name in (*sorted(EXPECTED), *sorted(PYWEBVIEW_BRIDGE_CALLS)):
         bridge(None, name, [], "1")
-    assert calls == ["get_app_version", "netadmin.read_hosts", *sorted(PYWEBVIEW_BRIDGE_CALLS)]
+    assert calls == [*sorted(EXPECTED), *sorted(PYWEBVIEW_BRIDGE_CALLS)]
