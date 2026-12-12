@@ -44,6 +44,8 @@ Keep the installer of a known-good version and use Windows Sandbox when you want
   other suite apps. The installer now always installs to Program Files and the app no longer
   unpacks to `%TEMP%` (folder build instead of a single exe); an older install in another
   folder must be uninstalled first. The portable zip now holds a `Launch-Hub-Reseau` folder.
+  WebView2 keeps its data in the app's folder, set through its API, and its browser is no
+  longer started without administrator rights (it could not use that folder).
 - **v2.0.6**: clean build from a dedicated virtual environment (smaller exe, only the hub's own
   dependencies; scapy is no longer bundled, so the optional PCAP capture is unavailable in the
   Windows build). The portable zip now ships `LICENSE` and `NOTICE`. The installer refuses to
