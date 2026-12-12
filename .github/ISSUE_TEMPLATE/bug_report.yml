@@ -24,7 +24,7 @@ body:
       label: Build
       options:
         - Installer (Hub-Reseau-Setup-<version>.exe)
-        - Portable zip (Launch-Hub-Reseau.zip)
+        - Portable zip (Launch-Hub-Reseau.zip, v2.0.6 and earlier)
         - Built from source
     validations:
       required: true

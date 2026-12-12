@@ -24,7 +24,7 @@ A local network toolbox for Windows: adapters, hosts file, firewall and DNS; liv
 Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/Hub-Reseau/releases/latest):
 
 - **`Hub-Reseau-Setup-<version>.exe`**: the installer, recommended. It asks for administrator rights, installs to `C:\Program Files\Hub-Reseau\` (always there: a folder that programs without administrator rights cannot change) and adds a Start menu shortcut (desktop shortcut optional). Uninstall it from Windows Settings › Apps. To update, run the newer installer: a running copy is closed first and your settings are kept.
-- **`Launch-Hub-Reseau.zip`**: the portable version. Unzip it and run `Launch-Hub-Reseau\Launch-Hub-Reseau.exe`. **Use the installer if you can:** the app runs as administrator, and a portable copy sits in a folder that any program of your session can change, so a malicious program could alter it to get administrator rights.
+Only the installer is published. Releases up to v2.0.6 also carried a portable `Launch-Hub-Reseau.zip`; you can still build one from source (below). **Use the installer if you can:** the app runs as administrator, and a portable copy sits in a folder that any program of your session can change, so a malicious program could alter it to get administrator rights.
 
 Check the download against the SHA-256 published with the release:
 

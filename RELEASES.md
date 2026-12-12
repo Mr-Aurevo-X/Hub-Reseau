@@ -9,7 +9,8 @@ Each release carries:
 | Asset | What it is |
 |:--|:--|
 | `Hub-Reseau-Setup-<version>.exe` | **Recommended.** Inno Setup installer: Start-menu shortcut, uninstaller. The app is a self-contained build (PyInstaller): no Python install needed. |
-| `Launch-Hub-Reseau.zip` | Portable pack of the same version (extract and run). The in-app update check also uses this file. |
+
+Since v2.1.0 only the installer is published; releases up to v2.0.6 also carried a portable `Launch-Hub-Reseau.zip`. A portable folder and zip can still be built from source (`Build.cmd`, see the README).
 
 Updates are never installed silently: when the optional version check finds a newer release, the app tells you and you choose what to do. Each release note lists the SHA-256 of every asset.
 
@@ -43,7 +44,8 @@ Keep the installer of a known-good version and use Windows Sandbox when you want
   Removed: the packet capture (scapy, Npcap), SiteCheck (it had no interface) and launching
   other suite apps. The installer now always installs to Program Files and the app no longer
   unpacks to `%TEMP%` (folder build instead of a single exe); an older install in another
-  folder must be uninstalled first. The portable zip now holds a `Launch-Hub-Reseau` folder.
+  folder must be uninstalled first. The portable zip is no longer published (it can still be built
+  from source).
   The elevated app keeps the WebView2 profile in
   `%ProgramData%\Mr-Aurevo-X\Hub-Reseau\WebView2\<user SID>`, in folders only
   administrators can change, set through the WebView2 API. It no longer writes in

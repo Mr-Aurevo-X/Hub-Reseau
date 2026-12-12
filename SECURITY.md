@@ -68,6 +68,7 @@ from other sources, and the SmartScreen warning on unsigned builds.
   size limit, and checked; the old data is copied once and never changed. Exports go to the
   protected folder, and the "start with Windows" shortcut is refused when elevated.
   `tests/test_elevated_writes.py` lists every write left in the code.
-- The portable zip runs as administrator from a folder you can change without administrator
-  rights: a program already running in your session could alter it. Use the installer.
-  Reports that only apply to the portable copy are out of scope.
+- A portable copy (built from source, or the zip of v2.0.6 and earlier) runs as administrator
+  from a folder you can change without administrator rights: a program already running in your
+  session could alter it. Use the installer. Reports that only apply to a portable copy are out
+  of scope.

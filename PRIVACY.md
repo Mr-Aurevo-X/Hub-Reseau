@@ -61,7 +61,7 @@ Changes the app makes to Windows **only when you confirm them**: the `hosts` fil
 ## How to remove everything
 
 1. Undo system changes you made with the app (DNS, hosts, firewall rules, proxy variables) from the app itself, or from Windows settings. Your `hosts` backups are in `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\Data\<your user SID>\hosts-backups\` (from older versions: `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`).
-2. Uninstall the app from Windows Settings → Apps (installer version), or delete the `Launch-Hub-Reseau` folder (portable version).
+2. Uninstall the app from Windows Settings → Apps (installer version), or delete the `Launch-Hub-Reseau` folder (a portable copy built from source, or from the zip of v2.0.6 and earlier).
 3. As administrator, delete `C:\ProgramData\Mr-Aurevo-X\Hub-Reseau\` (the app's data and its WebView2 folder). Then delete `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-profiles\` and `%LOCALAPPDATA%\PCCommand\` (and `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\`, an empty folder made by earlier versions).
 4. If you use no other Mr-Aurevo-X app, also delete `%LOCALAPPDATA%\Mr-Aurevo-X\`.
 5. Delete the startup shortcut if you created one, and any copy of an export you saved elsewhere.
