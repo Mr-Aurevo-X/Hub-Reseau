@@ -43,3 +43,10 @@ from other sources, and the SmartScreen warning on unsigned builds.
 - The metrics server listens on `127.0.0.1` only, needs a per-session key and refuses other
   `Host` names.
 - Links opened in the browser are allowlisted in `backend/hub_update.py`.
+- The installer puts the whole app (exe, interface, Python runtime and DLLs) in
+  `C:\Program Files\Hub-Reseau\`, which programs without administrator rights cannot change.
+  Nothing is unpacked to `%TEMP%`. The elevated app keeps its WebView2 data in that folder
+  and ignores the `WEBVIEW2_*` environment variables, which any program of the session can set.
+- The portable zip runs as administrator from a folder you can change without administrator
+  rights: a program already running in your session could alter it. Use the installer.
+  Reports that only apply to the portable copy are out of scope.

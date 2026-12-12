@@ -40,7 +40,9 @@ Keep the installer of a known-good version and use Windows Sandbox when you want
   Accented text from Windows (firewall rule names, ping replies) is no longer garbled on
   non-English systems.
   Removed: the packet capture (scapy, Npcap), SiteCheck (it had no interface) and launching
-  other suite apps.
+  other suite apps. The installer now always installs to Program Files and the app no longer
+  unpacks to `%TEMP%` (folder build instead of a single exe); an older install in another
+  folder must be uninstalled first. The portable zip now holds a `Launch-Hub-Reseau` folder.
 - **v2.0.6**: clean build from a dedicated virtual environment (smaller exe, only the hub's own
   dependencies; scapy is no longer bundled, so the optional PCAP capture is unavailable in the
   Windows build). The portable zip now ships `LICENSE` and `NOTICE`. The installer refuses to

@@ -38,7 +38,7 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 ### Local only
 
 - The dashboard reads live metrics from a small server bound to `127.0.0.1` (this PC only). It needs a random key created at each start, so other programs and web pages cannot read it.
-- The interface is shown by Microsoft Edge WebView2 in private mode: cookies and site storage are not kept between runs. Its working folder is a temporary folder under `%TEMP%`, removed when the app closes; the app itself also unpacks to `%TEMP%\_MEI…` while it runs.
+- The interface is shown by Microsoft Edge WebView2 in private mode: cookies and site storage are not kept between runs. Its working folder is `WebView2\` in the app's folder (`C:\Program Files\Hub-Reseau\WebView2\` for the installed version), removed when the app closes.
 
 ## What is stored on your PC
 
@@ -56,7 +56,7 @@ Changes the app makes to Windows **only when you confirm them**: the `hosts` fil
 ## How to remove everything
 
 1. Undo system changes you made with the app (DNS, hosts, firewall rules, proxy variables) from the app itself, or from Windows settings. Your `hosts` backups are in `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`.
-2. Uninstall the app from Windows Settings → Apps (installer version), or delete the folder that contains `Launch-Hub-Reseau.exe` (portable version).
+2. Uninstall the app from Windows Settings → Apps (installer version), or delete the `Launch-Hub-Reseau` folder (portable version).
 3. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-profiles\` and `%LOCALAPPDATA%\PCCommand\` (and `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\`, an empty folder made by earlier versions).
 4. If you use no other Mr-Aurevo-X app, also delete `%LOCALAPPDATA%\Mr-Aurevo-X\`.
 5. Delete the startup shortcut if you created one, and any CSV export you saved.

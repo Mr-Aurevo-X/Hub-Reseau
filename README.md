@@ -23,8 +23,8 @@ A local network toolbox for Windows: adapters, hosts file, firewall and DNS; liv
 
 Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/Hub-Reseau/releases/latest):
 
-- **`Hub-Reseau-Setup-<version>.exe`**: the installer. It asks for administrator rights, installs to `C:\Program Files\Hub-Reseau\` and adds a Start menu shortcut (desktop shortcut optional). Uninstall it from Windows Settings › Apps. To update, run the newer installer: a running copy is closed first and your settings are kept.
-- **`Launch-Hub-Reseau.zip`**: the portable version. Unzip it anywhere and run `Launch-Hub-Reseau.exe`.
+- **`Hub-Reseau-Setup-<version>.exe`**: the installer, recommended. It asks for administrator rights, installs to `C:\Program Files\Hub-Reseau\` (always there: a folder that programs without administrator rights cannot change) and adds a Start menu shortcut (desktop shortcut optional). Uninstall it from Windows Settings › Apps. To update, run the newer installer: a running copy is closed first and your settings are kept.
+- **`Launch-Hub-Reseau.zip`**: the portable version. Unzip it and run `Launch-Hub-Reseau\Launch-Hub-Reseau.exe`. **Use the installer if you can:** the app runs as administrator, and a portable copy sits in a folder that any program of your session can change, so a malicious program could alter it to get administrator rights.
 
 Check the download against the SHA-256 published with the release:
 
@@ -36,7 +36,7 @@ Get-FileHash .\Hub-Reseau-Setup-2.1.0.exe -Algorithm SHA256
 sha256sum Hub-Reseau-Setup-2.1.0.exe
 ```
 
-The binaries are not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher: choose "More info" › "Run anyway", or build the app from source. The app needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11 normally include; the installer fetches it if it is missing.
+The binaries are not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher: choose "More info" › "Run anyway", or build the app from source. The app needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11 normally include; if it is missing, install the Evergreen WebView2 Runtime from Microsoft.
 
 Requirements: Windows 10 or 11, 64-bit. The app runs as administrator, because most network tools need it.
 
@@ -58,7 +58,7 @@ You need Windows 10 or 11, Python 3.12 or later (64-bit) and, for the installer,
 .\Build.cmd
 ```
 
-This creates `.venv` from `requirements.txt`, then builds `dist\Launch-Hub-Reseau.exe` and `dist\Launch-Hub-Reseau.zip` with PyInstaller, and regenerates `THIRD_PARTY_NOTICES.md`. Add the installer:
+This creates `.venv` from `requirements.txt`, then builds `dist\Launch-Hub-Reseau\` (the app folder) and `dist\Launch-Hub-Reseau.zip` with PyInstaller, and regenerates `THIRD_PARTY_NOTICES.md`. Add the installer:
 
 ```powershell
 .\Build.cmd setup
