@@ -29,7 +29,7 @@ const DICT = {
       "PC Command Network (Mr-Aurevo-X). NetAdmin · NetMap · Traffic · WifiKey. Gratuit, sans compte. Accueil lecture seule ; mutators ConfirmGate.",
     aboutLegalLocal: "100 % local-first — pas de télémétrie",
     aboutLegalGh: "Connexions sortantes automatiques : la vérif. de version GitHub (option ci-dessous) et, seulement si tu les actives, les vérifs de réputation de Traffic (URLhaus, AbuseIPDB)",
-    aboutLegalOff: "Les autres outils (ping, SiteCheck, DNS…) ne contactent que ce que tu demandes. Détails : Confidentialité",
+    aboutLegalOff: "Les autres outils (ping, test de port, DNS…) ne contactent que ce que tu demandes. Détails : Confidentialité",
     aboutToggle: "Vérifier les nouvelles versions sur GitHub",
     aboutHintOn:
       "Quand activé : un appel API GitHub au démarrage (lecture seule, pas de téléchargement).",
@@ -453,7 +453,7 @@ const DICT = {
       "PC Command Network (Mr-Aurevo-X). NetAdmin · NetMap · Traffic · WifiKey. Free, no account. Home is read-only; mutators use ConfirmGate.",
     aboutLegalLocal: "100% local-first — no telemetry",
     aboutLegalGh: "Automatic outbound connections: the GitHub version check (option below) and, only if you turn them on, Traffic reputation lookups (URLhaus, AbuseIPDB)",
-    aboutLegalOff: "Other tools (ping, SiteCheck, DNS…) only contact what you ask for. Details: Privacy",
+    aboutLegalOff: "Other tools (ping, port test, DNS…) only contact what you ask for. Details: Privacy",
     aboutToggle: "Check for new versions on GitHub",
     aboutHintOn: "When on: one GitHub API call at startup (read-only, no download).",
     aboutHintOff: "Off: no GitHub requests. Strict local-first outside module actions.",

@@ -31,7 +31,6 @@ from tools.netadmin import hosts_editor as mod_hosts
 from tools.netmap import pingtrace as mod_ping
 from tools.netmap import proxycheck as mod_proxy
 from tools.netmap import shareview as mod_share
-from tools.netmap.sitecheck import SiteCheckService
 from tools.wifikey import service as mod_wifi
 from security import PS_TRUSTED_MODULES, ConfirmGate, open_unelevated, powershell_exe
 
@@ -192,7 +191,6 @@ class NetMapApi:
 
     def __init__(self, gate: ConfirmGate) -> None:
         self._confirm = gate
-        self._sitecheck = SiteCheckService()
         self._window: Any = None
 
     def prepare_action(self, action: str, payload: dict | None = None) -> dict:
@@ -230,33 +228,6 @@ class NetMapApi:
 
     def list_shares(self) -> dict:
         return mod_share.list_shares()
-
-    def get_favorites(self) -> dict:
-        return self._sitecheck.get_favorites()
-
-    def add_favorite(self, url: str, label: str = "", interval_minutes: int = 0) -> dict:
-        return self._sitecheck.add_favorite(url, label, interval_minutes)
-
-    def remove_favorite(self, item_id: str) -> dict:
-        return self._sitecheck.remove_favorite(item_id)
-
-    def get_history(self, limit: int = 40) -> dict:
-        return self._sitecheck.get_history(limit)
-
-    def check_site(self, url: str) -> dict:
-        return self._sitecheck.check_site(url)
-
-    def check_all_favorites(self) -> dict:
-        return self._sitecheck.check_all_favorites()
-
-    def get_watch_status(self) -> dict:
-        return self._sitecheck.get_watch_status()
-
-    def start_watch(self, interval_minutes: int = 5) -> dict:
-        return self._sitecheck.start_watch(interval_minutes)
-
-    def stop_watch(self) -> dict:
-        return self._sitecheck.stop_watch()
 
     def tcp_probe(self, host: str = "127.0.0.1", port: int = 80, timeout: float = 2.0) -> dict:
         host_n = (host or "").strip() or "127.0.0.1"

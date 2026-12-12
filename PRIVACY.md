@@ -28,7 +28,6 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 
 | Feature | Host contacted |
 |---------|----------------|
-| SiteCheck (NetMap) | The site you type: DNS lookup, TCP connection, an HTTPS request to the page, and a request to `/cdn-cgi/trace` on that same site (to detect Cloudflare). |
 | Ping, traceroute, TCP port test, DNS resolution | The host or IP address you type. |
 | DNS presets (NetAdmin) | No request by the app itself, but it sets the Windows DNS servers to the provider you choose (Cloudflare, Google or Quad9). From then on, **all** DNS queries of your PC go to that provider, until you change it back. |
 
@@ -47,7 +46,6 @@ This page describes exactly what PC Command | Network (repository `Mr-Aurevo-X/H
 |----------|---------|
 | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Language, accent colour, theme, update check on/off. Shared with other Mr-Aurevo-X apps. |
 | `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\` | Traffic data: alert settings and history, rules, blocklist, trusted hosts, reputation settings and cache, `secrets.json` (your AbuseIPDB key, stored **in plain text**), the optional GeoLite2 database you add, and packet captures in `captures\`. |
-| `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\` | SiteCheck favourites and history. |
 | `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\` and `hosts-profiles\` | Backups of your `hosts` file made before each change, and saved hosts profiles. |
 | `%LOCALAPPDATA%\PCCommand\` | Version metadata left by older versions. This version only reads it. |
 | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` | A shortcut, only if you turn on "start with Windows" in Traffic. |
@@ -59,7 +57,7 @@ Changes the app makes to Windows **only when you confirm them**: the `hosts` fil
 
 1. Undo system changes you made with the app (DNS, hosts, firewall rules, proxy variables) from the app itself, or from Windows settings. Your `hosts` backups are in `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`.
 2. Uninstall the app from Windows Settings → Apps (installer version), or delete the folder that contains `Launch-Hub-Reseau.exe` (portable version).
-3. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\`, `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-profiles\` and `%LOCALAPPDATA%\PCCommand\`.
+3. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\RoadWay-X\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-backups\`, `%LOCALAPPDATA%\Mr-Aurevo-X\hosts-profiles\` and `%LOCALAPPDATA%\PCCommand\` (and `%LOCALAPPDATA%\Mr-Aurevo-X\SiteCheck\`, an empty folder made by earlier versions).
 4. If you use no other Mr-Aurevo-X app, also delete `%LOCALAPPDATA%\Mr-Aurevo-X\`.
 5. Delete the startup shortcut if you created one, and any CSV export you saved.
 

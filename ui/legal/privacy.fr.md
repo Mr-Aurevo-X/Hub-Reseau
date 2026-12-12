@@ -10,7 +10,6 @@ Seulement si tu les actives (Traffic, vérifs de réputation, désactivées par 
 - api.abuseipdb.com : l’adresse IPv4 vérifiée et ta propre clé API, seulement si tu en as saisi une.
 
 Seulement quand tu les lances
-- SiteCheck : le site que tu saisis (DNS, TCP, HTTPS, et /cdn-cgi/trace sur ce site).
 - Ping, traceroute, test de port, résolution DNS : l’hôte que tu saisis.
 - Préréglages DNS : règlent le DNS de Windows sur Cloudflare, Google ou Quad9 ; ton PC y envoie ensuite toutes ses requêtes DNS.
 
@@ -18,6 +17,6 @@ Ouverts dans ton navigateur : github.com, discord.com, et pour un hôte dans Tra
 
 Local uniquement : le serveur de métriques du tableau de bord écoute sur 127.0.0.1 et demande une clé créée à chaque démarrage. WebView2 tourne en mode privé.
 
-Stocké sur ton PC : %LOCALAPPDATA%\Mr-Aurevo-X\ (user-settings.json, RoadWay-X\ avec les données Traffic et ta clé AbuseIPDB en clair, SiteCheck\, hosts-backups\, hosts-profiles\). Les anciennes versions écrivaient aussi %LOCALAPPDATA%\PCCommand\. Les chemins sont listés plus haut avec un bouton de copie.
+Stocké sur ton PC : %LOCALAPPDATA%\Mr-Aurevo-X\ (user-settings.json, RoadWay-X\ avec les données Traffic et ta clé AbuseIPDB en clair, hosts-backups\, hosts-profiles\). Les anciennes versions écrivaient aussi %LOCALAPPDATA%\PCCommand\ et un dossier SiteCheck\ vide. Les chemins sont listés plus haut avec un bouton de copie.
 
 Pour tout effacer : annule les changements système que tu as faits (DNS, hosts, pare-feu, proxy), désinstalle ou supprime le dossier de l’app, puis supprime les dossiers ci-dessus. Détails complets : PRIVACY.md.
