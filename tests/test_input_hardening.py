@@ -19,10 +19,11 @@ from ps_args import ps_env, ps_var  # noqa: E402
 windows_only = pytest.mark.skipif(sys.platform != "win32", reason="PowerShell on Windows")
 
 # U+2019 closes a single-quoted PowerShell string just like '.
-HOSTILE = "x’+(New-Item -ItemType File -Path $env:HUBNET_ARG_MARKER)+’y'; calc; '"
+HOSTILE = "x’+(New-Item -ItemType File -Path $env:HUBNET_ARG_MARKER)+’y'; Write-Output injected; '"
 
 
 @windows_only
+@pytest.mark.runs_process("powershell")
 def test_value_passed_by_environment_is_not_executed(tmp_path: Path) -> None:
     marker = tmp_path / "pwned.txt"
     proc = subprocess.run(
@@ -39,6 +40,7 @@ def test_value_passed_by_environment_is_not_executed(tmp_path: Path) -> None:
 
 
 @windows_only
+@pytest.mark.runs_process("powershell")
 def test_old_quote_doubling_was_not_enough(tmp_path: Path) -> None:
     """Documents why ps_args exists: doubling ' leaves U+2019 open."""
     marker = tmp_path / "pwned.txt"

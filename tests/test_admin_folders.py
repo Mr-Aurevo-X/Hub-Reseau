@@ -82,6 +82,7 @@ class ElevatedProfileTests(unittest.TestCase):
             with self.subTest(sid=sid), self.assertRaises(af.FolderError):
                 af.elevated_profile_dir(self.base, sid, self.me, self.parent)
 
+    @pytest.mark.real_program_data
     def test_program_data_comes_from_the_windows_api(self) -> None:
         with unittest.mock.patch.dict("os.environ", {"ProgramData": str(self.base), "PROGRAMDATA": str(self.base)}):
             self.assertNotEqual(af.program_data(), self.base)

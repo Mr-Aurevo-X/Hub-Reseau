@@ -295,8 +295,11 @@ def test_data_folder_rights(tmp_path):
     sid = af.current_user_sid()
     parent = af.PARENT_SDDL + f"(A;OICI;FA;;;{sid})"
     leaf = af.elevated_data_dir(tmp_path, sid, frozenset({sid}), parent, sid)
-    assert leaf == tmp_path / "Mr-Aurevo-X" / "Hub-Reseau" / "Data" / sid
-    assert af.dacl_sddl(leaf) == af.DATA_LEAF_SDDL.format(sid=sid)
+    try:
+        assert leaf == tmp_path / "Mr-Aurevo-X" / "Hub-Reseau" / "Data" / sid
+        assert af.dacl_sddl(leaf) == af.DATA_LEAF_SDDL.format(sid=sid)
+    finally:
+        leaf.rmdir()  # the user may only read the leaf: removed through the parent's rights
     # The user only reads (0x1200a9) the hub's files; other users get nothing.
     assert af.DATA_LEAF_SDDL == "D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;{sid})"
     with pytest.raises(af.FolderError):
