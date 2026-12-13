@@ -6,6 +6,8 @@ A local network toolbox for Windows: adapters, hosts file, firewall and DNS; liv
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational?style=flat-square)
 
+![PC Command | Network: the Home screen](docs/screenshots/ui.png)
+
 ## Features
 
 - **Home**: download and upload rates, established TCP connections and network adapters, read-only.
