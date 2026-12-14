@@ -92,6 +92,39 @@ foreach ($sub in @("ui", "backend")) {
     }
 }
 
+# ---- Version resource (Windows "Details" tab of the exe), generated from version.json ----
+function New-VersionFile {
+    $tag = [string]((Get-Content -LiteralPath (Join-Path $Root "version.json") -Raw | ConvertFrom-Json).tag)
+    $parts = @(($tag.TrimStart("v") -split "[.-]") | Select-Object -First 3 | ForEach-Object { [int]$_ })
+    while ($parts.Count -lt 4) { $parts += 0 }
+    $tuple = ($parts -join ", ")
+    $dotted = ($parts -join ".")
+    New-Item -ItemType Directory -Force -Path $Work | Out-Null
+    $path = Join-Path $Work "version-info.txt"
+    $text = @"
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=($tuple), prodvers=($tuple), mask=0x3f, flags=0x0, OS=0x40004,
+                    fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([StringTable('040904B0', [
+      StringStruct('CompanyName', 'Mr-Aurevo-X'),
+      StringStruct('FileDescription', 'PC Command | Network'),
+      StringStruct('FileVersion', '$dotted'),
+      StringStruct('InternalName', '$OutName'),
+      StringStruct('LegalCopyright', 'Copyright (C) 2026 Mr-Aurevo-X. GPL-3.0-or-later.'),
+      StringStruct('OriginalFilename', '$OutName.exe'),
+      StringStruct('ProductName', 'PC Command | Network'),
+      StringStruct('ProductVersion', '$dotted'),
+      StringStruct('Comments', 'Source: https://github.com/Mr-Aurevo-X/Hub-Reseau')])]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)
+"@
+    # No BOM: PyInstaller evaluates this file as Python.
+    [IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))
+    return $path
+}
+
 # ---- PyInstaller ------------------------------------------------------------------------
 $pyiArgs = @(
     "-m", "PyInstaller",
@@ -107,7 +140,7 @@ $pyiArgs = @(
     "--hidden-import", "clr",
     "--collect-all", "webview",
     "--icon", (Join-Path $Root "ui\brand-icon.ico"),
-    "--version-file", (Join-Path $Root "scripts\version-info.txt"),
+    "--version-file", (New-VersionFile),
     "--distpath", $Dist,
     "--workpath", $Work,
     "--specpath", $Work
