@@ -38,7 +38,7 @@ def refresh_cache() -> list[dict[str, Any]]:
         "ConvertTo-Csv -NoTypeInformation"
     )
     raw = _run_ps(script)
-    lines = [l for l in raw.splitlines() if l.strip()]
+    lines = [line for line in raw.splitlines() if line.strip()]
     if len(lines) < 2:
         return list(_recent)
     # skip header

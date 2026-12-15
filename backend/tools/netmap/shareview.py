@@ -8,7 +8,8 @@ from typing import Any
 from security import PS_PRELUDE, powershell_exe
 
 def _ps_json(script: str, timeout: int = 90):
-    import json, subprocess
+    import json
+    import subprocess
     proc = subprocess.run(
         [powershell_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_PRELUDE + script],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,

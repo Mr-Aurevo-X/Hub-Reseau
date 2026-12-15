@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
+target-version = "py311"
+line-length = 120
+extend-exclude = ["build", "dist", "ui/vendor"]
+
+[lint.per-file-ignores]
+# Adds its own folder to sys.path before importing the tool modules.
+"backend/bridge.py" = ["E402"]
