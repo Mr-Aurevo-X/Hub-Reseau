@@ -70,8 +70,9 @@ Run from source and run the tests:
 
 ```powershell
 .\Lancer.cmd
-.\.venv\Scripts\python -m pip install pytest
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python -m pytest -q tests
+.\.venv\Scripts\ruff check .
 ```
 
 More: [RELEASES.md](RELEASES.md), [ISOLATION.md](ISOLATION.md).
