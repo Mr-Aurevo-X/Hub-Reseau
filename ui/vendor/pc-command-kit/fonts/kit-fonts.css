@@ -1,4 +1,8 @@
-﻿@import url("../fonts/fonts.css");
+﻿/*
+ * Copyright (C) 2026 Mr-Aurevo-X
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+@import url("../fonts/fonts.css");
 
 :root {
   --font-ui: "Outfit", "Trebuchet MS", "Gill Sans", sans-serif;
