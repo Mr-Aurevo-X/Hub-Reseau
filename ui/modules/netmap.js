@@ -416,7 +416,7 @@ export async function mount(root) {
         </div>
       </div>
       <div class="panel">
-        <h3 style="font-size:.85rem;font-weight:600;margin-bottom:10px">${esc(t("nmProxySetTitle"))}</h3>
+        <h3 style="font-size:.85rem;font-weight:600;margin-bottom:10px">${esc(t("nmProxySetHeading"))}</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
           <div>
             <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:4px">HTTP_PROXY</label>

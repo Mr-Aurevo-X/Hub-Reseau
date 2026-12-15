@@ -80,7 +80,6 @@ const DICT = {
     commonError: "Erreur : {err}",
     commonLoading: "Chargement…",
     commonRefresh: "Actualiser",
-    commonSave: "Enregistrer",
     commonApiUnavailable: "API indisponible.",
     commonNoResult: "Aucun résultat",
     dashTitle: "Accueil",
@@ -252,7 +251,7 @@ const DICT = {
     nmProxyRead: "Lire proxies actuels",
     nmProxyClear: "Effacer env. proxy",
     nmProxyHint: "Cliquer « Lire proxies actuels ».",
-    nmProxySetTitle: "Définir proxy (variables d'environnement utilisateur)",
+    nmProxySetHeading: "Définir proxy (variables d'environnement utilisateur)",
     nmProxyApply: "Appliquer les variables",
     nmProxyNone: "Aucun proxy configuré dans les variables d'environnement.",
     nmProxyClearConfirm:
@@ -555,7 +554,6 @@ const DICT = {
     commonError: "Error: {err}",
     commonLoading: "Loading…",
     commonRefresh: "Refresh",
-    commonSave: "Save",
     commonApiUnavailable: "API unavailable.",
     commonNoResult: "No result",
     dashTitle: "Home",
@@ -727,7 +725,7 @@ const DICT = {
     nmProxyRead: "Read current proxies",
     nmProxyClear: "Clear proxy env",
     nmProxyHint: "Click “Read current proxies”.",
-    nmProxySetTitle: "Set proxy (user environment variables)",
+    nmProxySetHeading: "Set proxy (user environment variables)",
     nmProxyApply: "Apply variables",
     nmProxyNone: "No proxy configured in environment variables.",
     nmProxyClearConfirm:
