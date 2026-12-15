@@ -1,0 +1,17 @@
+# Changelog — PC Command | Network
+
+## 2.1.1
+
+- Security: the app run as administrator refuses whole drives, `C:\Users` and `ProgramData` as targets, and never opens a shortcut or script file (`.lnk`, `.url`, `.hta`, `.reg`…).
+- Window: it finds its own window instead of the one in front, gets its normal size back after minimise or maximise, and can no longer be resized by its edges while maximised; the resize edges no longer get in the way of the window buttons, and dialogs are centred.
+- Installer: the app starts after setup with your normal user rights.
+- Installer: a copy installed elsewhere by an older version is reported and its desktop shortcut removed; it is no longer uninstalled by the setup.
+- French: the proxy section title is shown in full again (it was overwritten by the confirmation text).
+- The exe file properties now always show the right version.
+- Legal: the in-app terms now say they are governed by Belgian law, like `TERMS.md`; About states the GPL, the source link and the absence of warranty.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
+## 2.1.0 and earlier
+
+See the GitHub releases.
