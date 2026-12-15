@@ -5,7 +5,6 @@
   "exeName": "Launch-Hub-Reseau.exe",
   "layout": "onedir",
   "source": "dist/Launch-Hub-Reseau",
-  "programFilesOnly": true,
   "customIss": "installer/hub-reseau.iss",
   "icon": "brand-icon.ico",
   "privileges": "admin",

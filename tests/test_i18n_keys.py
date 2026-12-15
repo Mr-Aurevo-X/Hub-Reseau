@@ -17,6 +17,7 @@ SCRIPTS = sorted(p for p in UI.rglob("*.js") if "vendor" not in p.parts and p.na
 # Messages only a modified page could trigger (bad call arguments, internal states).
 TECHNICAL = {
     "no window",
+    "maximized",
     "no hwnd",
     "GetWindowRect failed",
     "bad edge: {}",

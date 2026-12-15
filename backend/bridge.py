@@ -503,8 +503,8 @@ class Api(WindowChromeMixin):
         self.wifikey = WifiKeyApi(self._confirm)
         self.roadway = RoadwayApi()
 
-    def _bind_window(self, window: Any) -> None:
-        WindowChromeMixin._bind_window(self, window)
+    def _set_window(self, window: Any) -> None:
+        WindowChromeMixin._set_window(self, window)
         # Traffic / NetMap export dialogs need the HWND
         try:
             self.roadway._window = window  # noqa: SLF001

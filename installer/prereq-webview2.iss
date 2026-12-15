@@ -1,5 +1,5 @@
-; SPDX-License-Identifier: GPL-3.0-or-later
 ; Copyright (C) 2026 Mr-Aurevo-X
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; =============================================================================
 ;  Optional prerequisite: Microsoft Edge WebView2 Runtime (Evergreen)
 ;  Included by app.iss when installer.json has  "prerequisites": { "webview2": true }
