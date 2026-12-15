@@ -22,4 +22,4 @@ Les dons sont volontaires. Ce ne sont pas le prix d’une licence et ils n’ach
 Les issues sont bienvenues. Les pull requests ne sont pas acceptées. Problèmes de sécurité : SECURITY.md (signalement privé).
 
 7. Droit applicable
-Droit français, sous réserve des règles impératives de protection des consommateurs de ton pays.
+Droit belge, sous réserve des règles impératives de protection des consommateurs de ton pays.
