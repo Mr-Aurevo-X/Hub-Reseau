@@ -146,8 +146,8 @@ export async function mount(root) {
           `<td>${esc(f.pid || "")}</td>` +
           `<td title="${esc(f.path || "")}">${esc(f.name || "—")}</td>` +
           `<td>${esc(f.country || "")}</td>` +
-          `<td>${f.bps_up != null ? f.bps_up : "—"}</td>` +
-          `<td>${f.bps_down != null ? f.bps_down : "—"}</td>` +
+          `<td>${f.bps_up != null ? esc(f.bps_up) : "—"}</td>` +
+          `<td>${f.bps_down != null ? esc(f.bps_down) : "—"}</td>` +
           `<td style="white-space:nowrap">` +
           `<button type="button" class="action-btn danger" data-action="kill" data-pid="${esc(String(f.pid || 0))}" ${!f.pid ? "disabled" : ""}>${esc(t("rwKill"))}</button>` +
           `<button type="button" class="action-btn" data-action="block" data-raddr="${esc(f.raddr || "")}" ${!f.raddr ? "disabled" : ""}>${esc(t("rwBlock"))}</button>` +
