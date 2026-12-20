@@ -326,7 +326,7 @@ class NetMapApi:
             if not isinstance(raw, dict):
                 continue
             writer.writerow(
-                [
+                exports.csv_row([
                     raw.get("proto") or "",
                     raw.get("laddr") or "",
                     raw.get("raddr") or "",
@@ -334,7 +334,7 @@ class NetMapApi:
                     raw.get("pid") or "",
                     raw.get("name") or "",
                     raw.get("path") or "",
-                ]
+                ])
             )
         content = buf.getvalue()
         result = exports.save_export(

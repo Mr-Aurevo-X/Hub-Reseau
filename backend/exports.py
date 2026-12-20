@@ -23,6 +23,22 @@ import admin_folders
 from security import open_unelevated
 
 KEEP_EXPORTS = 20
+
+# A spreadsheet runs a cell that starts with one of these as a formula. Process names, paths
+# and remote hosts come from other programs, so a crafted name could run a formula (or a DDE
+# command) when the user opens the export in Excel.
+_FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+
+
+def csv_cell(value: Any) -> Any:
+    """Make a text cell inert for spreadsheets; numbers and empty values pass unchanged."""
+    if isinstance(value, str) and value.startswith(_FORMULA_START):
+        return "'" + value
+    return value
+
+
+def csv_row(values: list[Any]) -> list[Any]:
+    return [csv_cell(v) for v in values]
 _SAFE_NAME = re.compile(r"^[A-Za-z0-9_-]{1,40}\.(csv|json)$")
 _EXPORT_FILE = re.compile(r"^[A-Za-z0-9_-]{1,40}-\d{8}-\d{6}-\d{4}\.(csv|json)$")
 

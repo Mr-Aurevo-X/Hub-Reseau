@@ -359,7 +359,7 @@ class RoadwayApi:
                 if not isinstance(r, dict):
                     continue
                 w.writerow(
-                    [
+                    exports.csv_row([
                         r.get("proto"),
                         r.get("laddr"),
                         r.get("raddr"),
@@ -370,7 +370,7 @@ class RoadwayApi:
                         r.get("country"),
                         r.get("bps_up"),
                         r.get("bps_down"),
-                    ]
+                    ])
                 )
             content = buf.getvalue()
             filename = "traffic-flows.csv"
@@ -389,7 +389,9 @@ class RoadwayApi:
             w.writerow(["ts", "severity", "rule", "detail", "pid", "name", "remote"])
             for a in alerts:
                 w.writerow(
-                    [a.get("ts"), a.get("severity"), a.get("rule"), a.get("detail"), a.get("pid"), a.get("name"), a.get("remote")]
+                    exports.csv_row(
+                        [a.get("ts"), a.get("severity"), a.get("rule"), a.get("detail"), a.get("pid"), a.get("name"), a.get("remote")]
+                    )
                 )
             content = buf.getvalue()
             filename = "traffic-alerts.csv"

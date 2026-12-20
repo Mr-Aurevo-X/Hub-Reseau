@@ -200,3 +200,13 @@ def test_setup_launches_the_app_as_the_original_user():
         flags = line.split("Flags:", 1)[1].split()
         assert "runasoriginaluser" in flags and "shellexec" in flags, line
         assert "runascurrentuser" not in flags, line
+
+
+def test_csv_export_cells_cannot_run_as_formulas():
+    """A process name or remote host is text from other programs: a spreadsheet must not
+    run it as a formula when the user opens the CSV export."""
+    import exports
+
+    row = exports.csv_row(["=cmd|' /C calc'!A0", "+1", "-2+3", "@SUM(A1)", "\tx", "chrome.exe", 443, None, ""])
+    assert row[:5] == ["'=cmd|' /C calc'!A0", "'+1", "'-2+3", "'@SUM(A1)", "'\tx"]
+    assert row[5:] == ["chrome.exe", 443, None, ""]
