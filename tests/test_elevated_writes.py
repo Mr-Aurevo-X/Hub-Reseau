@@ -356,3 +356,6 @@ def test_alert_changes_that_cannot_be_saved_are_reported(elevated, monkeypatch):
     for result in (store.set_toasts(False), store.mute_rule("beacon", True), store.clear()):
         assert result["ok"] is False
         assert result["error"] == "Alertes non enregistrées"
+    # What the app applies stays what is on disk.
+    settings = store.get_settings()
+    assert settings["toasts_enabled"] is True and settings["muted_rules"] == []

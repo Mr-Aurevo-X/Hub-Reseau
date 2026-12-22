@@ -121,19 +121,25 @@ class AlertStore:
         if not rule_n:
             return {"ok": False, "error": "rule vide"}
         with self._lock:
+            before = set(self._muted_rules)
             if muted:
                 self._muted_rules.add(rule_n)
             else:
                 self._muted_rules.discard(rule_n)
             saved = self._persist_settings()
+            if not saved:
+                self._muted_rules = before
         if not saved:
             return dict(_NOT_SAVED)
         return {"ok": True, "muted_rules": sorted(self._muted_rules)}
 
     def set_toasts(self, enabled: bool = True) -> dict[str, Any]:
         with self._lock:
+            before = self._toasts_enabled
             self._toasts_enabled = bool(enabled)
             saved = self._persist_settings()
+            if not saved:
+                self._toasts_enabled = before
         if not saved:
             return dict(_NOT_SAVED)
         return {"ok": True, "toasts_enabled": self._toasts_enabled}
