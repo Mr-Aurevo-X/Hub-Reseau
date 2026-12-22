@@ -342,3 +342,17 @@ def test_startup_copies_old_data_before_the_api_reads_it():
     assert main.index("prepare_admin_data()") < main.index("api = Api()")
     assert "legacy_data.import_legacy_data()" in text
     shutil.which("cmd")  # junction tests use cmd /c mklink
+
+
+def test_alert_changes_that_cannot_be_saved_are_reported(elevated, monkeypatch):
+    from tools.roadway import alerts as alerts_mod
+
+    store = alerts_mod.AlertStore()
+
+    def refuse(*_args, **_kwargs):
+        raise PermissionError("denied")
+
+    monkeypatch.setattr(alerts_mod.admin_folders, "write_text_file", refuse)
+    for result in (store.set_toasts(False), store.mute_rule("beacon", True), store.clear()):
+        assert result["ok"] is False
+        assert result["error"] == "Alertes non enregistrées"

@@ -23,6 +23,9 @@ def data_dir() -> Path:
     return admin_folders.data_subdir("RoadWay-X")
 
 
+_NOT_SAVED = {"ok": False, "error": "Alertes non enregistrées"}
+
+
 class AlertStore:
     def __init__(self, max_items: int = 500, language: Callable[[], str] | None = None) -> None:
         self._items: deque[dict[str, Any]] = deque(maxlen=max(50, max_items))
@@ -60,18 +63,20 @@ class AlertStore:
             except (OSError, json.JSONDecodeError, TypeError):
                 pass
 
-    def _persist_settings(self) -> None:
+    def _persist_settings(self) -> bool:
         try:
             settings = {"muted_rules": sorted(self._muted_rules), "toasts_enabled": self._toasts_enabled}
             admin_folders.write_text_file(self._settings_path(), json.dumps(settings, indent=2, ensure_ascii=False))
         except OSError:
-            pass
+            return False
+        return True
 
-    def _persist_history(self) -> None:
+    def _persist_history(self) -> bool:
         try:
             admin_folders.write_text_file(self._history_path(), json.dumps(list(self._items), indent=2, ensure_ascii=False))
         except OSError:
-            pass
+            return False
+        return True
 
     def ingest(self, alerts: list[dict[str, Any]]) -> list[dict[str, Any]]:
         accepted: list[dict[str, Any]] = []
@@ -108,8 +113,8 @@ class AlertStore:
     def clear(self) -> dict[str, Any]:
         with self._lock:
             self._items.clear()
-            self._persist_history()
-        return {"ok": True}
+            saved = self._persist_history()
+        return {"ok": True} if saved else dict(_NOT_SAVED)
 
     def mute_rule(self, rule: str, muted: bool = True) -> dict[str, Any]:
         rule_n = str(rule or "").strip()
@@ -120,13 +125,17 @@ class AlertStore:
                 self._muted_rules.add(rule_n)
             else:
                 self._muted_rules.discard(rule_n)
-            self._persist_settings()
+            saved = self._persist_settings()
+        if not saved:
+            return dict(_NOT_SAVED)
         return {"ok": True, "muted_rules": sorted(self._muted_rules)}
 
     def set_toasts(self, enabled: bool = True) -> dict[str, Any]:
         with self._lock:
             self._toasts_enabled = bool(enabled)
-            self._persist_settings()
+            saved = self._persist_settings()
+        if not saved:
+            return dict(_NOT_SAVED)
         return {"ok": True, "toasts_enabled": self._toasts_enabled}
 
     def get_settings(self) -> dict[str, Any]:

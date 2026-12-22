@@ -518,7 +518,8 @@ export async function mount(root) {
     }
 
     toastEl.addEventListener("change", async () => {
-      if (api?.set_toasts) await api.set_toasts(!!toastEl.checked).catch(() => {});
+      const r = api?.set_toasts ? await api.set_toasts(!!toastEl.checked).catch(() => null) : null;
+      if (r && r.ok === false) return setStatus(t("commonError", { err: r.error || "?" }), "error");
       setStatus(toastEl.checked ? t("rwToastsOn") : t("rwToastsOff"));
     });
 
@@ -537,8 +538,9 @@ export async function mount(root) {
     });
     body.querySelector("#rwAlertClear").addEventListener("click", async () => {
       if (!(await askConfirm(t("rwAlertClearConfirm"), t("rwAlertClearTitle")))) return;
-      if (api?.clear_alerts) await api.clear_alerts();
+      const r = api?.clear_alerts ? await api.clear_alerts() : null;
       await loadAlerts();
+      if (r && r.ok === false) return setStatus(t("commonError", { err: r.error || "?" }), "error");
       setStatus(t("rwAlertCleared"), "ok");
     });
 
