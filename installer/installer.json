@@ -1,7 +1,8 @@
 {
-  "_comment": "Inno Setup settings read by installer/Build-Installer.ps1. appId is permanent: never change it. The source exe is built by scripts/build.ps1 (Build.cmd).",
+  "_comment": "Inno Setup settings read by installer/Build-Installer.ps1. appId and testAppId (\"(Test)\" variant, see the kit's -TestBuild) are permanent: never change them. The source exe is built by scripts/build.ps1 (Build.cmd).",
   "appName": "Hub-Reseau",
   "appId": "90454359-EEBA-4248-948A-7FC35870D426",
+  "testAppId": "662B8F17-7544-4B78-BA2E-96C9C20D38D8",
   "exeName": "Launch-Hub-Reseau.exe",
   "layout": "onedir",
   "source": "dist/Launch-Hub-Reseau",

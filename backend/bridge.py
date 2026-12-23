@@ -33,6 +33,7 @@ from tools.netmap import shareview as mod_share
 from tools.wifikey import service as mod_wifi
 from security import PS_PRELUDE, ConfirmGate, open_unelevated, powershell_exe
 import exports  # noqa: E402
+import test_build  # noqa: E402
 
 class NetAdminApi:
     """NetAdmin in-process — ConfirmGate on mutators."""
@@ -407,7 +408,7 @@ class NetMapApi:
                 continue
         return {"ok": True, "connections": rows, "count": len(rows)}
 
-HUB_TITLE = "PC Command | Network"
+HUB_TITLE = test_build.label("PC Command | Network")
 HUB_ID = "reseau"
 _HUB_ROOT = _BACKEND.parent
 from window_chrome import WindowChromeMixin  # noqa: E402
@@ -575,7 +576,7 @@ class Api(WindowChromeMixin):
         return {"ok": True, "host": self._metrics_host, "port": self._metrics_port}
 
     def set_window_title(self, title: str = "") -> dict:
-        title = (title or "").strip() or HUB_TITLE
+        title = test_build.label((title or "").strip() or HUB_TITLE)
         try:
             if self._window is not None:
                 self._window.set_title(title)

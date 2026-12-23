@@ -44,8 +44,12 @@ import uuid
 from ctypes import wintypes
 from pathlib import Path
 
-APP_FOLDERS = ("Mr-Aurevo-X", "Hub-Reseau", "WebView2")
-DATA_FOLDERS = ("Mr-Aurevo-X", "Hub-Reseau", "Data")
+import test_build
+
+# The "(Test)" variant has its own folders.
+APP_NAME = test_build.label("Hub-Reseau")
+APP_FOLDERS = ("Mr-Aurevo-X", APP_NAME, "WebView2")
+DATA_FOLDERS = ("Mr-Aurevo-X", APP_NAME, "Data")
 
 SYSTEM_SID = "S-1-5-18"
 ADMINS_SID = "S-1-5-32-544"
@@ -502,4 +506,4 @@ def user_profile_dir(local_appdata: Path | None = None) -> Path:
     """Profile folder for a hub running without admin rights (dev run, test run)."""
     if local_appdata is None:
         local_appdata = Path(os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local"))
-    return local_appdata / "Mr-Aurevo-X" / "Hub-Reseau" / "WebView2"
+    return local_appdata / "Mr-Aurevo-X" / APP_NAME / "WebView2"

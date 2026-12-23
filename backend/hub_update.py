@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import admin_folders
+import test_build
 from security import open_unelevated
 
 # Where this build comes from; sent as the User-Agent of the app's own requests.
@@ -175,7 +176,9 @@ def write_user_settings_merge(patch: dict[str, Any]) -> dict[str, Any]:
 
 
 def is_github_update_check_enabled() -> bool:
-    """Default True — opt-out via user-settings.checkGithubUpdates = false."""
+    """Default True — opt-out via user-settings.checkGithubUpdates = false. Never for a "(Test)" variant."""
+    if test_build.is_test_build():
+        return False
     val = read_user_settings().get("checkGithubUpdates")
     if val is None:
         return True

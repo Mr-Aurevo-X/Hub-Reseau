@@ -18,6 +18,7 @@ Not copied: reputation-cache.json (rebuilt by lookups; a planted cache would fak
 verdicts) and hosts-backups (copies of the hosts file kept for the user, never read
 back by the hub). The shared user-settings.json is not copied either: it is read at
 each start (hub_update.read_user_settings).
+The "(Test)" variant starts with empty data: nothing is copied.
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ from pathlib import Path
 from typing import Any
 
 import admin_folders
+import test_build
 
 MARKER = "imported-from-localappdata"
 JSON_MAX_BYTES = 4 * 1024 * 1024
@@ -61,6 +63,8 @@ def _valid(data: bytes, kind: type) -> bool:
 def import_legacy_data(local: Path | None = None, root: Path | None = None) -> dict[str, Any]:
     """Copy once; returns what was copied, refused and left (for tests and logs)."""
     report: dict[str, Any] = {"copied": [], "refused": [], "kept": [], "done_before": False}
+    if test_build.is_test_build():
+        return report
     root = admin_folders.hub_data_root() if root is None else root
     marker = root / MARKER
     if marker.exists():
