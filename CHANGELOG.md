@@ -1,5 +1,14 @@
 # Changelog — PC Command | Network
 
+## 2.1.6
+
+- New app icon.
+- WifiKey: the list now shows the security and connection mode of each network.
+- Traffic: readable rates with units; quiz questions say what they are about, and the result message stays visible.
+- Window buttons follow the language.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.1.5
 
 - Traffic alerts: when a muted rule, the pop-up setting or the clearing of the history cannot be saved, the Hub now
