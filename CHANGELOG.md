@@ -1,5 +1,14 @@
 # Changelog — PC Command | Network
 
+## 2.1.5
+
+- Traffic alerts: when a muted rule, the pop-up setting or the clearing of the history cannot be saved, the Hub now
+  says so. It used to show a success message.
+- About, "check for updates" box: when the choice cannot be saved, the box goes back to its previous state and a
+  message says so. It used to look saved, then came back at the next start.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.1.4
 
 Security patch release.
