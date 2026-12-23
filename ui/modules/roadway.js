@@ -27,6 +27,23 @@ function parseRemote(raw) {
   return { ip: s, port: 0 };
 }
 
+/** Rate in bytes per second, short, with the units of the UI language. */
+function fmtRate(value) {
+  const bps = value == null || value === "" ? NaN : Number(value);
+  if (Number.isNaN(bps)) return "—";
+  if (bps >= 1024 * 1024) return t("rwRateMB", { n: (bps / (1024 * 1024)).toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) });
+  if (bps >= 1024) return t("rwRateKB", { n: Math.round(bps / 1024) });
+  return t("rwRateB", { n: Math.round(bps) });
+}
+
+/** What a question of the quiz is about. */
+function quizKind(kind) {
+  if (kind === "new_host") return t("rwQuizKindHost");
+  if (kind === "new_process") return t("rwQuizKindProcess");
+  if (kind === "loose_exe") return t("rwQuizKindLoose");
+  return kind || "";
+}
+
 export async function mount(root) {
   const { body, setStatus, askConfirm, setSegment } = mountModuleShell(root, {
     title: t("rwTitle"),
@@ -146,8 +163,8 @@ export async function mount(root) {
           `<td>${esc(f.pid || "")}</td>` +
           `<td title="${esc(f.path || "")}">${esc(f.name || "—")}</td>` +
           `<td>${esc(f.country || "")}</td>` +
-          `<td>${f.bps_up != null ? esc(f.bps_up) : "—"}</td>` +
-          `<td>${f.bps_down != null ? esc(f.bps_down) : "—"}</td>` +
+          `<td>${esc(fmtRate(f.bps_up))}</td>` +
+          `<td>${esc(fmtRate(f.bps_down))}</td>` +
           `<td style="white-space:nowrap">` +
           `<button type="button" class="action-btn danger" data-action="kill" data-pid="${esc(String(f.pid || 0))}" ${!f.pid ? "disabled" : ""}>${esc(t("rwKill"))}</button>` +
           `<button type="button" class="action-btn" data-action="block" data-raddr="${esc(f.raddr || "")}" ${!f.raddr ? "disabled" : ""}>${esc(t("rwBlock"))}</button>` +
@@ -162,12 +179,6 @@ export async function mount(root) {
       const nic = snap?.nic || {};
       const upBps = rm.total_bps_up != null ? Number(rm.total_bps_up) : Number(nic.bps_up);
       const dnBps = rm.total_bps_down != null ? Number(rm.total_bps_down) : Number(nic.bps_down);
-      const fmtRate = (bps) => {
-        if (bps == null || Number.isNaN(bps)) return "—";
-        if (bps >= 1024 * 1024) return `${(bps / (1024 * 1024)).toFixed(2)} MB/s`;
-        if (bps >= 1024) return `${Math.round(bps / 1024)} KB/s`;
-        return `${Math.round(bps)} B/s`;
-      };
       rateCards.innerHTML =
         `<div class="card"><span class="label">${esc(t("rwRateUp"))}</span><span class="value">${esc(fmtRate(upBps))}</span></div>` +
         `<div class="card"><span class="label">${esc(t("rwRateDown"))}</span><span class="value">${esc(fmtRate(dnBps))}</span></div>` +
@@ -364,7 +375,8 @@ export async function mount(root) {
     const banner = body.querySelector("#rwQuizBanner");
     const learnBtn = body.querySelector("#rwLearnStart");
 
-    async function loadQuiz() {
+    /** `after`: arguments of setStatus for the message left once the list is reloaded. */
+    async function loadQuiz(after = [""]) {
       if (!api?.list_questions) {
         feed.innerHTML = `<div class="empty-state">${esc(t("commonApiUnavailable"))}</div>`;
         return;
@@ -389,7 +401,7 @@ export async function mount(root) {
         }
         if (!questions.length) {
           feed.innerHTML = `<div class="empty-state">${esc(t("rwQuizEmpty"))}</div>`;
-          setStatus("");
+          setStatus(...after);
           return;
         }
         feed.innerHTML = questions
@@ -398,7 +410,7 @@ export async function mount(root) {
             const repLine = rep ? esc(t("rwRepVerdict", { verdict: rep.verdict || "unknown" })) : "";
             return `<div class="panel" style="margin-bottom:8px;padding:12px">
             <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
-              <span class="meta" style="min-width:72px;font-weight:600">${esc(q.kind || "")}</span>
+              <span class="meta" style="min-width:72px;font-weight:600">${esc(quizKind(q.kind))}</span>
               <div style="flex:1;min-width:180px">
                 <div style="font-weight:600">${esc(q.name || q.hostname || q.remote || "?")}</div>
                 <div class="meta wrap">${esc(trBackend(q.detail || ""))}</div>
@@ -414,7 +426,7 @@ export async function mount(root) {
           </div>`;
           })
           .join("");
-        setStatus("");
+        setStatus(...after);
       } catch (err) {
         feed.innerHTML = `<div class="empty-state">${esc(String(err))}</div>`;
         setStatus(t("commonError", { err: String(err) }), "error");
@@ -428,6 +440,7 @@ export async function mount(root) {
       const qa = btn.dataset.qa;
       try {
         const res = await api.answer_question(qid, qa);
+        let after;
         if (res?.needs_confirm_block && res.block_hint) {
           const hint = res.block_hint;
           const { ip, port } = parseRemote(hint.remote || "");
@@ -440,10 +453,10 @@ export async function mount(root) {
             { ip: ip || hint.remote || "", port },
             (token) => api.block_remote(ip || hint.remote || "", port, token, true, "")
           );
-          if (r?.ok) setStatus(t("rwQuizBlocked"), "ok");
-          else if (r) setStatus(t("commonError", { err: r.error || "?" }), "error");
+          if (r?.ok) after = [t("rwQuizBlocked"), "ok"];
+          else if (r) after = [t("commonError", { err: r.error || "?" }), "error"];
         }
-        await loadQuiz();
+        await loadQuiz(after);
       } catch (err) {
         setStatus(t("commonError", { err: String(err) }), "error");
       }
@@ -455,13 +468,12 @@ export async function mount(root) {
       try {
         const res = await api.start_learn(10.0);
         if (res?.ok) {
-          setStatus(
+          await loadQuiz([
             (res.seeded || 0) === 0 && (res.queue_count || 0) === 0
               ? t("rwLearnStartedWait")
               : t("rwLearnStarted"),
-            "ok"
-          );
-          await loadQuiz();
+            "ok",
+          ]);
         } else setStatus(t("commonError", { err: res?.error || "?" }), "error");
       } catch (err) {
         setStatus(t("commonError", { err: String(err) }), "error");
@@ -471,11 +483,10 @@ export async function mount(root) {
     body.querySelector("#rwLearnStop").addEventListener("click", async () => {
       if (!api?.stop_learn) return;
       await api.stop_learn().catch(() => {});
-      setStatus(t("rwLearnStopped"), "ok");
-      await loadQuiz();
+      await loadQuiz([t("rwLearnStopped"), "ok"]);
     });
 
-    body.querySelector("#rwQuizRefresh").addEventListener("click", loadQuiz);
+    body.querySelector("#rwQuizRefresh").addEventListener("click", () => loadQuiz());
     await loadQuiz();
   }
 

@@ -41,6 +41,49 @@ def normalize_profile(profile: str) -> str | None:
     return name
 
 
+def parse_profile_details(out: str) -> dict:
+    """Security and connection mode of a ``netsh wlan show profile name=...`` answer.
+
+    Windows writes it in its own language (French and English are read). A profile can list
+    several authentication / encryption pairs: each distinct value is kept.
+    """
+    auth: list[str] = []
+    cipher: list[str] = []
+    mode = ""
+    for line in out.splitlines():
+        label, sep, value = line.partition(":")
+        label, value = label.strip().lower(), value.strip()
+        if not sep or not value:
+            continue
+        if label in ("authentication", "authentification"):
+            if value not in auth:
+                auth.append(value)
+        elif label in ("cipher", "chiffrement"):
+            if value not in cipher:
+                cipher.append(value)
+        elif label in ("connection mode", "mode de connexion"):
+            low = value.lower()
+            mode = "auto" if "auto" in low else "manual" if "manu" in low else value
+    return {"auth": " / ".join(auth), "cipher": " / ".join(cipher), "mode": mode}
+
+
+def _profile_details(profile: str) -> dict:
+    """Never asks for the key (no ``key=clear``): this only fills the list."""
+    name = normalize_profile(profile)
+    if not name:
+        return parse_profile_details("")
+    try:
+        proc = subprocess.run(
+            [system_exe("netsh.exe"), "wlan", "show", "profile", f"name={name}"],
+            capture_output=True,
+            timeout=10,
+            creationflags=subprocess.CREATE_NO_WINDOW if hasattr(subprocess, "CREATE_NO_WINDOW") else 0,
+        )
+        return parse_profile_details(_decode_cli(proc.stdout))
+    except (OSError, subprocess.SubprocessError):
+        return parse_profile_details("")
+
+
 def list_profiles() -> dict:
     try:
         proc = subprocess.run(
@@ -58,7 +101,7 @@ def list_profiles() -> dict:
                     names.append(name)
         return {
             "ok": True,
-            "profiles": [{"name": n} for n in names],
+            "profiles": [{"name": n, **_profile_details(n)} for n in names],
             "count": len(names),
             "admin": is_admin(),
         }

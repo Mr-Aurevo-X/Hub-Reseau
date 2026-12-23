@@ -10,6 +10,12 @@
 import { t } from "../i18n.js";
 import { mountModuleShell, waitNs, esc } from "./_in_hub.js";
 
+function modeLabel(mode) {
+  if (mode === "auto") return t("wkModeAuto");
+  if (mode === "manual") return t("wkModeManual");
+  return mode || "—";
+}
+
 export async function mount(root) {
   const { body, setStatus, askConfirm, setSegment } = mountModuleShell(root, {
     title: t("wkTitle"),
@@ -94,9 +100,9 @@ export async function mount(root) {
         const tr = document.createElement("tr");
         tr.innerHTML =
           `<td>${esc(p.name || "")}</td>` +
-          `<td>${esc(p.auth || p.authentication || "")}</td>` +
-          `<td>${esc(p.cipher || p.encryption || "")}</td>` +
-          `<td>${esc(p.mode || "")}</td>` +
+          `<td>${esc(p.auth || "—")}</td>` +
+          `<td>${esc(p.cipher || "—")}</td>` +
+          `<td>${esc(modeLabel(p.mode))}</td>` +
           `<td><button type="button" class="action-btn" data-profile="${esc(p.name || "")}">` +
           `${esc(t("wkShowKey"))}</button></td>`;
         frag.appendChild(tr);
