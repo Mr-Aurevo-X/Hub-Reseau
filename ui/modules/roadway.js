@@ -798,11 +798,12 @@ export async function mount(root) {
     body.querySelector("#rwSaveRules").addEventListener("click", async () => {
       if (!api?.save_rules) return;
       const patch = {};
+      const mutes = [];
       body.querySelectorAll("[data-rule]").forEach((row) => {
         const id = row.getAttribute("data-rule");
         patch[id] = { enabled: row.querySelector(".rule-en")?.checked !== false };
         const mute = row.querySelector(".rule-mute")?.checked;
-        if (api.mute_rule) api.mute_rule(id, !!mute);
+        if (api.mute_rule) mutes.push([id, !!mute]);
       });
       patch.bandwidth_spike = {
         ...(rulesCache.bandwidth_spike || {}),
@@ -824,10 +825,13 @@ export async function mount(root) {
       }
       setStatus(t("rwRulesSaving"));
       try {
+        const muted = await Promise.all(mutes.map(([id, on]) => api.mute_rule(id, on)));
+        const refused = muted.find((m) => m?.ok === false);
         const r = await api.save_rules(patch);
         if (r?.ok !== false) {
-          setStatus(t("rwRulesSaved"), "ok");
           await loadRules();
+          if (refused) setStatus(t("commonError", { err: refused.error || "?" }), "error");
+          else setStatus(t("rwRulesSaved"), "ok");
         } else setStatus(t("commonError", { err: r?.error || "?" }), "error");
       } catch (err) {
         setStatus(t("commonError", { err: String(err) }), "error");

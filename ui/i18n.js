@@ -33,6 +33,7 @@ const DICT = {
     aboutToggle: "Vérifier les nouvelles versions sur GitHub",
     aboutHintOn:
       "Quand activé : un appel API GitHub au démarrage (lecture seule, pas de téléchargement).",
+    aboutNotSaved: "Réglage non enregistré : le fichier user-settings.json est illisible ou protégé.",
     aboutHintOff: "Désactivé : aucune requête GitHub. Local-first strict hors actions modules.",
     aboutRepoLabel: "Code source et versions (GitHub)",
     aboutVersion: "Version {ver}",
@@ -509,6 +510,7 @@ const DICT = {
     aboutLegalOff: "Other tools (ping, port test, DNS…) only contact what you ask for. Details: Privacy",
     aboutToggle: "Check for new versions on GitHub",
     aboutHintOn: "When on: one GitHub API call at startup (read-only, no download).",
+    aboutNotSaved: "Setting not saved: the user-settings.json file is unreadable or protected.",
     aboutHintOff: "Off: no GitHub requests. Strict local-first outside module actions.",
     aboutRepoLabel: "Source code and releases (GitHub)",
     aboutVersion: "Version {ver}",

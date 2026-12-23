@@ -103,7 +103,7 @@ def settings_write_path() -> Path:
 
 
 def _parse_settings(raw: bytes | None) -> dict[str, Any]:
-    if raw is None:
+    if raw is None or not raw.strip():  # an empty file holds nothing to lose
         return {}
     try:
         data = json.loads(raw.decode("utf-8-sig"))

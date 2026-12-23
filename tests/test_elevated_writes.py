@@ -202,6 +202,9 @@ def test_not_elevated_settings_keep_other_keys_and_never_erase_a_bad_file(tmp_pa
     with pytest.raises(hub_update.SettingsUnreadable):
         hub_update.write_user_settings_merge({"language": "fr"})
     assert shared.read_text(encoding="utf-8") == "{broken"
+    shared.write_bytes(b"")  # an empty file holds nothing to lose
+    hub_update.write_user_settings_merge({"language": "fr"})
+    assert json.loads(shared.read_text(encoding="utf-8")) == {"language": "fr"}
     assert not [p for p in shared.parent.iterdir() if p.suffix == ".tmp"]
 
 
