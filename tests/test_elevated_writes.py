@@ -312,8 +312,9 @@ def test_data_folder_rights(tmp_path):
 # Every place left in the code that creates, writes, replaces or deletes a file or a
 # folder, and why it is allowed. A new one fails this test until it is reviewed.
 ALLOWED_WRITES = {
-    # protected folder (elevated) or %LOCALAPPDATA% (not elevated); exclusive temp + replace
-    "backend/admin_folders.py": 6,
+    # protected folder (elevated) or %LOCALAPPDATA% (not elevated); exclusive temp + replace;
+    # one rename: a folder the user made first, already taken over, is set aside
+    "backend/admin_folders.py": 7,
     # exports: elevated -> protected folder (pruned there); dialog and temp file: not elevated only
     "backend/exports.py": 4,
     # shared user-settings.json folder: not elevated only

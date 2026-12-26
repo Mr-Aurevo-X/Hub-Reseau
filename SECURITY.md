@@ -55,7 +55,7 @@ from other sources, and the SmartScreen warning on unsigned builds.
   `%ProgramData%\Mr-Aurevo-X\Hub-Reseau\WebView2\<user SID>` (`backend/admin_folders.py`):
   ProgramData comes from the Windows API, each folder is created with its rights already set
   (SYSTEM and administrators full control, users read), a link or a folder owned by anyone else
-  is refused, a folder the user created first is taken over without following links, and only
+  is refused, a folder the user created first is set aside (`<name>.old-…`) and made anew, and only
   the last folder lets the user write inside it. The elevated app never writes or deletes in
   that folder itself. Never `%TEMP%`.
 - The elevated app never creates, writes, replaces or deletes anything in a folder that

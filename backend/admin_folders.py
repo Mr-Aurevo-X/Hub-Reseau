@@ -29,7 +29,7 @@ write elsewhere. So:
   (SYSTEM and administrators full control, users read), and refused if it is a link or
   is owned by anyone other than SYSTEM or administrators. A folder the user created
   first (any program of the user can create it under %ProgramData%) is taken over
-  without following links. Only the last folder lets the user (for WebView2) write
+  without following links, set aside (<name>.old-...) and made anew. Only the last folder lets the user (for WebView2) write
   inside it; the user cannot delete, rename or re-permission it. The hub itself never
   writes or deletes inside it.
 Never %TEMP%.
@@ -305,7 +305,18 @@ def _protected_dir(path: Path, sddl: str, trusted: frozenset[str],
         return
     if user_sid is None:
         raise FolderError(f"folder not owned by administrators: {path}")
+    # Taken over, nobody else can swap it any more. What it holds was chosen by the user's
+    # programs: never used, kept next to it under another name, and a new folder is made.
     take_over_dir(path, sddl, user_sid, new_owner)
+    aside = path.with_name(f"{path.name}.old-{secrets.token_hex(4)}")
+    try:
+        os.rename(path, aside)
+    except OSError as exc:
+        raise FolderError(f"folder not owned by administrators: {path} ({exc.strerror})") from None
+    _create_dir(path, f"O:{new_owner}{sddl}")
+    attrs = k.GetFileAttributesW(str(path))
+    if attrs == _INVALID_ATTRIBUTES or not attrs & _DIRECTORY or attrs & _REPARSE_POINT:
+        raise FolderError(f"not a plain folder: {path}")
     if owner_sid(path) not in trusted:
         raise FolderError(f"folder not owned by administrators: {path}")
 

@@ -147,14 +147,18 @@ class TakeOverTests(unittest.TestCase):
     def test_protected_dir_takes_over_only_for_the_user(self) -> None:
         folder = self.base / "x"
         folder.mkdir()
+        (folder / "planted.json").write_bytes(b"x")
         with unittest.mock.patch.object(af, "take_over_dir") as took, \
              unittest.mock.patch.object(af, "owner_sid", side_effect=[self.sid, "S-1-5-32-544"]):
-            af._protected_dir(folder, self.sddl, af.TRUSTED_OWNERS, self.sid)
-        took.assert_called_once_with(folder, self.sddl, self.sid, "BA")
+            af._protected_dir(folder, self.sddl, af.TRUSTED_OWNERS, self.sid, self.sid)
+        took.assert_called_once_with(folder, self.sddl, self.sid, self.sid)
+        # What a program of the user had put there is never used: kept aside, in a new folder.
+        self.assertEqual(list(folder.iterdir()), [])
+        self.assertEqual([p.read_bytes() for p in self.base.glob("x.old-*/planted.json")], [b"x"])
         with unittest.mock.patch.object(af, "take_over_dir"), \
              unittest.mock.patch.object(af, "owner_sid", return_value=self.sid), \
              self.assertRaises(af.FolderError):
-            af._protected_dir(folder, self.sddl, af.TRUSTED_OWNERS, self.sid)  # still not admin-owned
+            af._protected_dir(folder, self.sddl, af.TRUSTED_OWNERS, self.sid, self.sid)  # still not admin-owned
         with self.assertRaises(af.FolderError):
             af._protected_dir(folder, self.sddl, af.TRUSTED_OWNERS)  # no user given: refused
 
