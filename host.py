@@ -15,13 +15,19 @@ import sys
 import time
 from pathlib import Path
 
-import webview
-
 _HUB_ROOT = Path(__file__).resolve().parent
 _BACKEND = _HUB_ROOT / "backend"
 for _p in (_HUB_ROOT, _BACKEND):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
+
+import trusted_env  # noqa: E402
+
+# Before webview (.NET, OpenSSL): variables any program of the session can set must not choose
+# what this administrator process loads.
+trusted_env.apply()
+
+import webview  # noqa: E402
 
 import admin_folders  # noqa: E402
 import legacy_data  # noqa: E402
