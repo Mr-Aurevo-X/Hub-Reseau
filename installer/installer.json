@@ -9,6 +9,7 @@
   "customIss": "installer/hub-reseau.iss",
   "icon": "brand-icon.ico",
   "privileges": "admin",
+  "publisher": "Mr-Aurevo",
   "url": "https://github.com/Mr-Aurevo-X/Hub-Reseau",
   "extraFiles": [
     "LICENSE",

@@ -6,7 +6,7 @@ Code source : https://github.com/Mr-Aurevo-X/Hub-Reseau
 Les versions publiées avant la 2.1.0 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 
 2. Aucune garantie
-Fourni « tel quel », sans aucune garantie, dans les limites permises par la loi (articles 15 et 16 de la GPL). Mr-Aurevo-X n’est pas responsable des versions modifiées diffusées par d’autres.
+Fourni « tel quel », sans aucune garantie, dans les limites permises par la loi (articles 15 et 16 de la GPL). Mr-Aurevo n’est pas responsable des versions modifiées diffusées par d’autres.
 
 3. Pas de mise à jour garantie
 Aucune obligation de publier de futures versions. La vérification de version facultative affiche seulement un lien vers la page de la version ; tu installes les mises à jour toi-même.
