@@ -2,7 +2,7 @@
 
 A local network toolbox for Windows: adapters, hosts file, firewall and DNS; live connections, ping and port checks; live traffic with alerts; Wi-Fi profiles. Everything runs on your PC, with a confirmation before anything changes.
 
-[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Reseau?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Hub-Reseau/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/MrAurevo/Hub-Reseau?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/Hub-Reseau/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational?style=flat-square)
 
@@ -21,7 +21,7 @@ A local network toolbox for Windows: adapters, hosts file, firewall and DNS; liv
 
 ## Download
 
-Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/Hub-Reseau/releases/latest):
+Get the latest version from [Releases](https://github.com/MrAurevo/Hub-Reseau/releases/latest):
 
 - **`Hub-Reseau-Setup-<version>.exe`**: the installer, recommended. It asks for administrator rights, installs to `C:\Program Files\Hub-Reseau\` (always there: a folder that programs without administrator rights cannot change) and adds a Start menu shortcut (desktop shortcut optional). Uninstall it from Windows Settings › Apps. To update, run the newer installer: a running copy is closed first and your settings are kept.
 Only the installer is published. Releases up to v2.0.6 also carried a portable `Launch-Hub-Reseau.zip`; you can still build one from source (below). **Use the installer if you can:** the app runs as administrator, and a portable copy sits in a folder that any program of your session can change, so a malicious program could alter it to get administrator rights.
@@ -79,7 +79,7 @@ More: [RELEASES.md](RELEASES.md), [ISOLATION.md](ISOLATION.md).
 
 ## Support the project
 
-If the app saves you time, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
+If the app saves you time, you can support the author: https://mraurevo.com/#support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
 
 ## Security
 
@@ -99,4 +99,4 @@ PC Command | Network is provided as is, without warranty of any kind.
 
 ---
 
-https://mr-aurevo-x.github.io
+https://mraurevo.com
