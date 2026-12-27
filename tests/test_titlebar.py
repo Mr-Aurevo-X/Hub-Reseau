@@ -27,7 +27,7 @@ def test_title_bar_shows_name_then_version():
 def test_title_bar_has_no_brand_mark():
     page = (UI / "index.html").read_text(encoding="utf-8-sig")
     body = page[page.index("<body"):page.index(">", page.index("<body"))]
-    assert f'data-tool-title="PC Command | Network"' in body
+    assert 'data-tool-title="PC Command | Network"' in body
     assert 'data-tool-subtitle=""' in body
     assert "Mr-Aurevo" not in body
     assert ">MX<" not in page
