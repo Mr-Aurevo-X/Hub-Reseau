@@ -117,11 +117,12 @@ class TrustStore:
         for e in self._entries:
             ep = e.get("path") or ""
             en = (e.get("name") or "").lower()
-            if path_n and ep and path_n == ep:
-                return True
-            if name_n and en and name_n == en:
-                return True
-            if path_n and ep and Path(path_n).name == Path(ep).name and en and name_n == en:
+            # A name alone proves nothing (any program can take it): it only counts when neither
+            # the entry nor the connection has a path, such as the System process.
+            if path_n or ep:
+                if path_n == ep:
+                    return True
+            elif name_n and name_n == en:
                 return True
         return False
 

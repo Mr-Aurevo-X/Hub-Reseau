@@ -478,7 +478,7 @@ class MetricsHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self) -> None:  # noqa: N802
         try:
             self.send_response(204)
-            self.send_header("Access-Control-Allow-Origin", "*")
+            self._allow_origin()
             self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.end_headers()
@@ -494,6 +494,11 @@ class MetricsHandler(BaseHTTPRequestHandler):
     def _key_ok(self) -> bool:
         given = parse_qs(urlparse(self.path).query).get("k", [""])[0]
         return hmac.compare_digest(given.encode("utf-8"), ACCESS_KEY.encode("utf-8"))
+
+    def _allow_origin(self) -> None:
+        # Only the Hub page knows the key: any other site cannot even read that the Hub is there.
+        if self._key_ok():
+            self.send_header("Access-Control-Allow-Origin", "*")
 
     def _deny(self) -> None:
         body = b"Forbidden"
@@ -520,14 +525,14 @@ class MetricsHandler(BaseHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_header("Cache-Control", "no-store")
-                self.send_header("Access-Control-Allow-Origin", "*")
+                self._allow_origin()
                 self.send_header("Content-Length", str(len(payload)))
                 self.end_headers()
                 self._safe_write(payload)
                 return
             self.send_response(404)
             self.send_header("Content-Type", "text/plain; charset=utf-8")
-            self.send_header("Access-Control-Allow-Origin", "*")
+            self._allow_origin()
             body = b"Not found"
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()

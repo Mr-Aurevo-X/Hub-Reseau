@@ -24,10 +24,12 @@ SENSITIVE_LISTEN_PORTS = frozenset(
 )
 
 SYSTEM_PATH_PREFIXES = (
-    r"c:\windows\\",
-    r"c:\program files\\",
-    r"c:\program files (x86)\\",
+    "c:\\windows\\",
+    "c:\\program files\\",
+    "c:\\program files (x86)\\",
 )
+# Any user can put a program here.
+OPEN_PATH_PREFIXES = ("c:\\windows\\temp\\",)
 
 
 def _fmt_addr(addr: Any) -> str:
@@ -76,10 +78,7 @@ def _is_loose_path(path: str) -> bool:
     p = (path or "").strip().lower().replace("/", "\\")
     if not p:
         return False
-    for prefix in SYSTEM_PATH_PREFIXES:
-        if p.startswith(prefix):
-            return False
-    return True
+    return p.startswith(OPEN_PATH_PREFIXES) or not p.startswith(SYSTEM_PATH_PREFIXES)
 
 
 @dataclass
