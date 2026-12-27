@@ -1,5 +1,19 @@
 # Changelog — PC Command | Network
 
+## 2.1.7
+
+- Security: serious actions now also ask for a Yes in a Windows message box: stopping a program, blocking an address, changing the hosts file, the DNS servers or a firewall rule, showing a Wi-Fi key.
+- Security: the app, which runs as administrator, is better separated from the other programs of your session, and its window runs only the app's own scripts.
+- Security: live figures can be read only by the app.
+- Traffic: trusting a program now applies to that exact program file. You may have to trust some programs again.
+- Traffic: programs in the Windows and Program Files folders are no longer reported as outside the usual folders.
+- The title bar shows the app name and version.
+- The author's name is now shown as Mr-Aurevo.
+- Updates: release pages are also accepted from the project's new GitHub home, MrAurevo. Install this version so that the
+  button of an update notice keeps opening the release page after the move; earlier versions refuse the new address.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.1.6
 
 - New app icon.
