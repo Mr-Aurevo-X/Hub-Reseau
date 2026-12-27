@@ -40,6 +40,8 @@ from other sources, and the SmartScreen warning on unsigned builds.
   (`backend/ps_args.py`).
 - System-changing actions need a short-lived confirmation token issued by the backend
   (`ConfirmGate` in `backend/security.py`), not only a dialog in the page.
+- Serious actions (listed in `backend/grave_actions.py`) also need a Yes in a Windows message box
+  opened by the Hub itself: the page can neither answer it nor choose its text.
 - The metrics server listens on `127.0.0.1` only, needs a per-session key, refuses other
   `Host` names and binds its port exclusively, so no other program can listen on it too.
 - Links opened in the browser are allowlisted in `backend/hub_update.py`.

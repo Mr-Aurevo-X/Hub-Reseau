@@ -25,6 +25,7 @@ if str(_HOST_DIR) not in sys.path:
     sys.path.insert(0, str(_HOST_DIR))
 
 import exports  # noqa: E402
+import grave_actions  # noqa: E402
 import hub_update  # noqa: E402
 from tools.roadway import actions as mod_actions  # noqa: E402
 from tools.roadway import dns_watch as mod_dns  # noqa: E402
@@ -36,7 +37,7 @@ from tools.roadway.collector import TrafficCollector  # noqa: E402
 from tools.roadway.heuristics import HeuristicsEngine  # noqa: E402
 from tools.roadway.reputation import ReputationService  # noqa: E402
 from tools.roadway.trust import TrustStore  # noqa: E402
-from security import ConfirmGate, open_unelevated  # noqa: E402
+from security import open_unelevated  # noqa: E402
 
 DEFAULT_ACCENT = "#e03545"
 ENV_ACCENT = "MRAUREVOX_ACCENT"
@@ -79,7 +80,7 @@ class RoadwayApi:
     def __init__(self) -> None:
         self._window: Any = None
         self._maximized = False
-        self._confirm = ConfirmGate(ttl_seconds=90.0)
+        self._confirm = grave_actions.gate(self)
         self._collector = TrafficCollector()
         self._heuristics = HeuristicsEngine()
         self._alerts = AlertStore(language=resolve_suite_language)
@@ -109,7 +110,7 @@ class RoadwayApi:
     def _consume(self, action: str, payload: dict | None, token: str | None) -> dict | None:
         pl = payload if payload is not None else {}
         if not self._confirm.consume(str(token or ""), action, pl):
-            return {"ok": False, "error": "Jeton de confirmation invalide ou expire"}
+            return {"ok": False, "error": self._confirm.refusal() or "Jeton de confirmation invalide ou expire"}
         return None
 
 

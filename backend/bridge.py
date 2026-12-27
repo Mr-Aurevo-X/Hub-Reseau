@@ -33,6 +33,7 @@ from tools.netmap import shareview as mod_share
 from tools.wifikey import service as mod_wifi
 from security import PS_PRELUDE, ConfirmGate, open_unelevated, powershell_exe
 import exports  # noqa: E402
+import grave_actions  # noqa: E402
 import test_build  # noqa: E402
 
 class NetAdminApi:
@@ -64,7 +65,7 @@ class NetAdminApi:
     def _consume(self, action: str, payload: dict | None, token: str | None) -> dict | None:
         pl = payload if payload is not None else {}
         if not self._confirm.consume(str(token or ""), action, pl):
-            return {"ok": False, "error": "Jeton de confirmation invalide ou expire"}
+            return {"ok": False, "error": self._confirm.refusal() or "Jeton de confirmation invalide ou expire"}
         return None
 
     def reset_ip(self, token: str | None = None) -> dict:
@@ -157,7 +158,7 @@ class WifiKeyApi:
         if not name:
             return {"ok": False, "error": "Profil invalide"}
         if not self._confirm.consume(str(confirm_token or ""), "get_key", name):
-            return {"ok": False, "error": "Confirmation requise ou expirée"}
+            return {"ok": False, "error": self._confirm.refusal() or "Confirmation requise ou expirée"}
         return mod_wifi.get_key(name)
 
 def _fmt_addr(addr: Any) -> str:
@@ -204,7 +205,7 @@ class NetMapApi:
     def _consume(self, action: str, payload: dict | None, token: str | None) -> dict | None:
         pl = payload if payload is not None else {}
         if not self._confirm.consume(str(token or ""), action, pl):
-            return {"ok": False, "error": "Jeton de confirmation invalide ou expire"}
+            return {"ok": False, "error": self._confirm.refusal() or "Jeton de confirmation invalide ou expire"}
         return None
 
     def run_ping_trace(self, host: str = "") -> dict:
@@ -495,7 +496,7 @@ class Api(WindowChromeMixin):
     def __init__(self) -> None:
         self._window: Any = None
         self._maximized = False
-        self._confirm = ConfirmGate(ttl_seconds=90.0)
+        self._confirm = grave_actions.gate(self)
         self._metrics_host = "127.0.0.1"
         self._metrics_port = 0
         self.dashboard = DashboardApi(self)
