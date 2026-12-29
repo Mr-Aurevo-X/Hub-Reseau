@@ -1,5 +1,12 @@
 # Changelog — PC Command | Network
 
+## 2.1.8
+
+- About shows the current name, "PC Command | Network", and the project's new address, github.com/MrAurevo/Hub-Reseau.
+- About: the Copy, legal text and Close buttons have their normal look again.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.1.7
 
 - Security: serious actions now also ask for a Yes in a Windows message box: stopping a program, blocking an address, changing the hosts file, the DNS servers or a firewall rule, showing a Wi-Fi key.
