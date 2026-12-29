@@ -115,7 +115,7 @@ VSVersionInfo(
       StringStruct('OriginalFilename', '$OutName.exe'),
       StringStruct('ProductName', 'PC Command | Network'),
       StringStruct('ProductVersion', '$dotted'),
-      StringStruct('Comments', 'Source: https://github.com/Mr-Aurevo-X/Hub-Reseau')])]),
+      StringStruct('Comments', 'Source: https://github.com/MrAurevo/Hub-Reseau')])]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]
 )

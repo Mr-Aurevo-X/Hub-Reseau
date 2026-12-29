@@ -2,7 +2,7 @@ Conditions d’utilisation — PC Command | Network
 
 1. Licence
 PC Command | Network est un logiciel libre sous GNU GPL, version 3 ou toute version ultérieure (GPL-3.0-or-later, fichier LICENSE). Tu peux l’utiliser pour tout usage, l’étudier, le modifier et le partager selon cette licence. Ces conditions ne limitent pas ces droits.
-Code source : https://github.com/Mr-Aurevo-X/Hub-Reseau
+Code source : https://github.com/MrAurevo/Hub-Reseau
 Les versions publiées avant la 2.1.0 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 
 2. Aucune garantie

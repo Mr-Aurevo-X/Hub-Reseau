@@ -5,7 +5,7 @@ Copyright (C) 2026 Mr-Aurevo
 
 PC Command | Network est un logiciel libre sous licence GNU General Public License, version 3 ou toute version ultérieure (GPL-3.0-or-later). Il est fourni « tel quel », sans aucune garantie.
 
-Code source : https://github.com/Mr-Aurevo-X/Hub-Reseau
+Code source : https://github.com/MrAurevo/Hub-Reseau
 Versions officielles : GitHub Releases de ce dépôt (hébergement GitHub, Microsoft).
 Les versions publiées avant la 2.1.0 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 

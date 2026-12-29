@@ -20,7 +20,7 @@ import test_build
 from security import open_unelevated
 
 # Where this build comes from; sent as the User-Agent of the app's own requests.
-BUILD_ORIGIN = "https://github.com/Mr-Aurevo-X/Hub-Reseau"
+BUILD_ORIGIN = "https://github.com/MrAurevo/Hub-Reseau"
 _UA_CACHE: str | None = None
 
 def user_agent() -> str:
@@ -44,10 +44,10 @@ HUB_INSTALL_DIR = "PCCommand"
 _LEGACY_HUB_INSTALL_DIRS = ("MrAurevoX",)
 
 HUB_GITHUB_REPOS: dict[str, str] = {
-    "systeme": "Mr-Aurevo-X/Hub-Systeme",
-    "reseau": "Mr-Aurevo-X/Hub-Reseau",
-    "securite": "Mr-Aurevo-X/Hub-Securite",
-    "utilitaires": "Mr-Aurevo-X/Hub-Utilitaires",
+    "systeme": "MrAurevo/Hub-Systeme",
+    "reseau": "MrAurevo/Hub-Reseau",
+    "securite": "MrAurevo/Hub-Securite",
+    "utilitaires": "MrAurevo/Hub-Utilitaires",
 }
 
 HUB_ZIP_ASSETS: dict[str, str] = {

@@ -24,7 +24,7 @@ const DICT = {
     supportCrypto: "Dons crypto",
     supportNote: "Si le boulot te plaît, un café — sinon profite.",
     aboutBtn: "À propos",
-    aboutTitle: "À propos — Hub Network",
+    aboutTitle: "À propos — PC Command | Network",
     aboutIntro:
       "PC Command Network (Mr-Aurevo). NetAdmin · NetMap · Traffic · WifiKey. Gratuit, sans compte. Accueil lecture seule ; mutators ConfirmGate.",
     aboutLegalLocal: "100 % local-first — pas de télémétrie",
@@ -511,7 +511,7 @@ const DICT = {
     supportCrypto: "Crypto tips",
     supportNote: "If you like the work, a coffee — otherwise just enjoy.",
     aboutBtn: "About",
-    aboutTitle: "About — Hub Network",
+    aboutTitle: "About — PC Command | Network",
     aboutIntro:
       "PC Command Network (Mr-Aurevo). NetAdmin · NetMap · Traffic · WifiKey. Free, no account. Home is read-only; mutators use ConfirmGate.",
     aboutLegalLocal: "100% local-first — no telemetry",

@@ -522,7 +522,7 @@ function wireAboutDialog() {
   const copyHint = document.getElementById("aboutCopyHint");
   btnCopy?.addEventListener("click", async (ev) => {
     ev.preventDefault();
-    const url = (repoInput?.value || "https://github.com/Mr-Aurevo-X/Hub-Reseau").trim();
+    const url = (repoInput?.value || "https://github.com/MrAurevo/Hub-Reseau").trim();
     await copyText(url, copyHint, t("aboutCopiedLink"));
   });
   repoInput?.addEventListener("focus", () => repoInput.select());

@@ -2,7 +2,7 @@
 
 PC Command | Network ships through the GitHub Releases of this repository:
 
-**https://github.com/Mr-Aurevo-X/Hub-Reseau/releases**
+**https://github.com/MrAurevo/Hub-Reseau/releases**
 
 Each release carries:
 
