@@ -34,7 +34,7 @@ notice with a link to the release page. You install a newer build yourself.
 ## 4. Your responsibility
 
 The app runs with administrator rights and can change your network setup: DNS servers, the
-`hosts` file, firewall rules, Winsock / IP reset, user proxy variables, ending a process,
+`hosts` file, firewall rules, IP address renewal, Winsock reset, user proxy variables, ending a process,
 showing saved Wi-Fi keys. It asks for confirmation before these actions; the choice remains
 yours. Note your settings or take a restore point before changing them.
 

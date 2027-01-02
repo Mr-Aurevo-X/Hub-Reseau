@@ -11,11 +11,11 @@ A local network toolbox for Windows: adapters, hosts file, firewall and DNS; liv
 ## Features
 
 - **Home**: download and upload rates, established TCP connections and network adapters, read-only.
-- **NetAdmin**: IP and Winsock reset, hosts file editor with backups and profiles, Windows Firewall rules (turn on or off), DNS servers with presets (Cloudflare, Google, Quad9 or DHCP) and DNS cache flush.
+- **NetAdmin**: IP address renewal and Winsock reset, hosts file editor with backups and profiles, Windows Firewall rules (turn on or off), DNS servers with presets (Cloudflare, Google, Quad9 or DHCP) and DNS cache flush.
 - **NetMap**: TCP and UDP connections with their process, ping and traceroute, TCP port check, CSV export, proxy settings, shared folders.
 - **Traffic**: live connections per process (open the folder or end the process), questions about new remote hosts ("Decide"), alerts, block rules in Windows Firewall, DNS activity. Reputation lookups (URLhaus, AbuseIPDB) are off until you turn them on.
 - **WifiKey**: saved Wi-Fi profiles and their keys.
-- Every action that changes the system (hosts, DNS, firewall, IP and Winsock reset, proxy, ending a process) asks for confirmation first.
+- Every action that changes the system (hosts, DNS, firewall, IP address renewal, Winsock reset, proxy, ending a process) asks for confirmation first.
 - French and English interface, chosen in the app.
 - No account, no telemetry. The app's only local server listens on `127.0.0.1` and needs a per-session key.
 

@@ -154,3 +154,27 @@ def test_donation_window_is_complete_in_both_languages() -> None:
         fr_keys = set(re.findall(r"^      (\w+):", fr, re.MULTILINE))
         en_keys = set(re.findall(r"^      (\w+):", en, re.MULTILINE))
         assert fr_keys and fr_keys == en_keys, name
+
+
+def test_ip_button_says_what_it_does(monkeypatch) -> None:
+    """The action renews the address (ipconfig /release then /renew): no text may promise a reset."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "backend"))
+    from tools.netadmin import adapter_reset
+
+    ran: list[list[str]] = []
+    monkeypatch.setattr(adapter_reset, "is_admin", lambda: True)
+    monkeypatch.setattr(adapter_reset, "_run_cmd", lambda args, **kw: (ran.append(args[1:]) or "", 0))
+    assert adapter_reset.reset_ip()["ok"]
+    assert ran == [["/release"], ["/renew"]]
+
+    fr, en = (_values(block) for block in _pack_bodies())
+    assert fr["naResetIp"] == "Renouveler l'adresse IP"
+    assert en["naResetIp"] == "Renew IP address"
+    assert fr["naConfirmResetIp"] == "Renouveler l'adresse IP ? La connexion se coupe quelques secondes."
+    assert en["naConfirmResetIp"] == "Renew the IP address? The connection drops for a few seconds."
+    for name in ("README.md", "PRIVACY.md", "TERMS.md"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        assert not re.search(r"IP and Winsock reset|Winsock / IP reset", text), name
+        assert "IP address renewal" in text, name

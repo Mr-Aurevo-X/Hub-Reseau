@@ -56,7 +56,7 @@ The installed app runs as administrator. It then never writes in a folder that p
 | `%LOCALAPPDATA%\PCCommand\` | Version metadata left by older versions. This version only reads it. |
 | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` | A shortcut, only if you turn on "start with Windows" in Traffic when the app runs without administrator rights. As administrator, this option is refused. |
 
-Changes the app makes to Windows **only when you confirm them**: the `hosts` file, DNS servers, firewall rules, IP and Winsock reset, ending a process, user proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`). WifiKey only displays Wi-Fi keys that Windows already stores; it does not copy them elsewhere.
+Changes the app makes to Windows **only when you confirm them**: the `hosts` file, DNS servers, firewall rules, IP address renewal, Winsock reset, ending a process, user proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`). WifiKey only displays Wi-Fi keys that Windows already stores; it does not copy them elsewhere.
 
 ## How to remove everything
 

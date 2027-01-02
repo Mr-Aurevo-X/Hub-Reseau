@@ -118,12 +118,12 @@ const DICT = {
     naSegFirewall: "Pare-feu",
     naSegDns: "DNS",
     naAdaptersHint: "Actions sur la pile réseau Windows — confirmation requise pour chaque mutateur.",
-    naResetIp: "Réinitialiser IP / TCP",
+    naResetIp: "Renouveler l'adresse IP",
     naResetWinsock: "Réinitialiser Winsock",
     naFlushDns: "Vider cache DNS",
     naFlushDnsShort: "Vider DNS",
     naConfirmResetIp:
-      "Réinitialiser la configuration IP/TCP ? Cela peut interrompre brièvement toutes les connexions actives.",
+      "Renouveler l'adresse IP ? La connexion se coupe quelques secondes.",
     naConfirmWinsock:
       "Réinitialiser le catalogue Winsock ? Un redémarrage peut être nécessaire pour que les changements prennent effet.",
     naConfirmFlushDns: "Vider le cache DNS local du système ?",
@@ -603,12 +603,12 @@ const DICT = {
     naSegFirewall: "Firewall",
     naSegDns: "DNS",
     naAdaptersHint: "Windows network stack actions — confirmation required for every mutator.",
-    naResetIp: "Reset IP / TCP",
+    naResetIp: "Renew IP address",
     naResetWinsock: "Reset Winsock",
     naFlushDns: "Flush DNS cache",
     naFlushDnsShort: "Flush DNS",
     naConfirmResetIp:
-      "Reset IP/TCP configuration? This may briefly interrupt all active connections.",
+      "Renew the IP address? The connection drops for a few seconds.",
     naConfirmWinsock:
       "Reset the Winsock catalog? A reboot may be required for changes to take effect.",
     naConfirmFlushDns: "Flush the local system DNS cache?",
