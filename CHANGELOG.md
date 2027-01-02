@@ -1,5 +1,12 @@
 # Changelog — PC Command | Network
 
+## 2.1.9
+
+- NetAdmin: the "Reset IP / TCP" button is now called "Renew IP address". It releases and renews the IP address and
+  resets nothing; its confirmation now says the connection drops for a few seconds.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.1.8
 
 - About shows the current name, "PC Command | Network", and the project's new address, github.com/MrAurevo/Hub-Reseau.
